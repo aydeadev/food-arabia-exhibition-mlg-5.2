@@ -85,8 +85,15 @@ export function ExhibitorsPreview() {
               </Button>
               <Button
                 variant="outline"
-                onClick={() => openModal("brochure")}
+                onClick={() => openModal("exhibitor-directory")}
                 className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white font-medium"
+              >
+                Browse directory
+              </Button>
+              <Button
+                variant="ghost"
+                onClick={() => openModal("brochure")}
+                className="text-white/70 hover:text-white hover:bg-white/10 font-medium"
               >
                 Download Brochure
               </Button>

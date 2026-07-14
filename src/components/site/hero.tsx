@@ -7,26 +7,65 @@ import { heroContent, siteConfig } from "@/lib/content";
 import { useUI } from "@/components/site/ui-provider";
 import { Button } from "@/components/ui/button";
 
+function useCountdown(targetISO: string) {
+  const [timeLeft, setTimeLeft] = React.useState({ days: 0, hours: 0, mins: 0, secs: 0 });
+  React.useEffect(() => {
+    const target = new Date(targetISO).getTime();
+    const update = () => {
+      const diff = Math.max(0, target - Date.now());
+      setTimeLeft({
+        days: Math.floor(diff / 86400000),
+        hours: Math.floor((diff % 86400000) / 3600000),
+        mins: Math.floor((diff % 3600000) / 60000),
+        secs: Math.floor((diff % 60000) / 1000),
+      });
+    };
+    update();
+    const id = setInterval(update, 1000);
+    return () => clearInterval(id);
+  }, [targetISO]);
+  return timeLeft;
+}
+
 export function Hero() {
   const { openModal } = useUI();
+  const [scrollY, setScrollY] = React.useState(0);
+  const countdown = useCountdown(siteConfig.eventDateISO);
+
+  React.useEffect(() => {
+    const onScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Parallax — move background slightly slower than scroll
+  const bgTransform = `translate3d(0, ${scrollY * 0.3}px, 0) scale(1.05)`;
 
   return (
     <section
       id="top"
       className="relative min-h-[100svh] w-full overflow-hidden bg-ink"
     >
-      {/* Background image (poster fallback for cinematic video) */}
-      <div className="absolute inset-0">
-        <Image
-          src="/images/hero-exhibition.png"
-          alt="Food Arabia Exhibition hall"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+      {/* Background image with parallax (poster fallback for cinematic video) */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0" style={{ transform: bgTransform, willChange: "transform" }}>
+          <Image
+            src="/images/hero-exhibition.png"
+            alt="Food Arabia Exhibition hall"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
         {/* gradient overlay — keeps left side readable, right side lighter */}
         <div className="absolute inset-0 hero-overlay" aria-hidden />
+        {/* deep red tint for brand warmth */}
+        <div
+          className="absolute inset-0 opacity-20 mix-blend-multiply"
+          style={{ background: "radial-gradient(ellipse at 30% 50%, rgba(192,0,0,0.4), transparent 60%)" }}
+          aria-hidden
+        />
         {/* subtle bottom fade into next section */}
         <div
           className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background"
@@ -76,6 +115,32 @@ export function Hero() {
             </span>
           </div>
 
+          {/* Live countdown */}
+          <div
+            className="mt-7 flex items-center gap-3 animate-soft-rise"
+            style={{ animationDelay: "0.45s" }}
+          >
+            <div className="text-[10px] uppercase tracking-[0.18em] text-white/50 mr-1 hidden sm:block">
+              Starts in
+            </div>
+            {[
+              { label: "Days", value: countdown.days },
+              { label: "Hours", value: countdown.hours },
+              { label: "Mins", value: countdown.mins },
+              { label: "Secs", value: countdown.secs },
+            ].map((unit, i) => (
+              <React.Fragment key={unit.label}>
+                {i > 0 && <span className="text-white/30 text-sm">:</span>}
+                <div className="flex flex-col items-center min-w-[44px]">
+                  <div className="font-display text-2xl font-bold text-white tabular-nums tracking-tight">
+                    {String(unit.value).padStart(2, "0")}
+                  </div>
+                  <div className="text-[9px] uppercase tracking-wide text-white/50">{unit.label}</div>
+                </div>
+              </React.Fragment>
+            ))}
+          </div>
+
           <div
             className="mt-9 flex flex-col sm:flex-row gap-3 animate-soft-rise"
             style={{ animationDelay: "0.5s" }}
@@ -83,24 +148,24 @@ export function Hero() {
             <Button
               size="lg"
               onClick={() => openModal("visitor")}
-              className="bg-brand text-white hover:bg-brand-dark font-semibold shadow-lg shadow-brand/20"
+              className="bg-brand text-white hover:bg-brand-dark font-semibold shadow-lg shadow-brand/20 group"
             >
               {heroContent.primaryCta}
-              <ArrowRight className="ml-1 h-4 w-4" />
+              <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Button>
             <Button
               size="lg"
               variant="outline"
               onClick={() => openModal("exhibitor")}
-              className="border-white/30 bg-white/5 text-white hover:bg-white hover:text-ink backdrop-blur-sm font-semibold"
+              className="border-white/30 bg-white/5 text-white hover:bg-white hover:text-ink backdrop-blur-sm font-semibold transition-colors"
             >
               {heroContent.secondaryCta}
             </Button>
             <button
               onClick={() => openModal("brochure")}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-white/80 hover:text-white transition-colors px-2 py-2 sm:self-center"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-white/80 hover:text-white transition-colors px-2 py-2 sm:self-center group"
             >
-              <Download className="h-4 w-4" />
+              <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
               {heroContent.tertiaryCta}
             </button>
           </div>

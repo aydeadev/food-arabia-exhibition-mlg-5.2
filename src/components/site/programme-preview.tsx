@@ -86,16 +86,23 @@ export function ProgrammePreview() {
                 {siteConfig.openingHours}
               </div>
               <div className="mt-5 pt-5 border-t border-white/10">
-                <p className="text-xs text-white/60 leading-relaxed">
-                  The full schedule, speakers, and session times will be
-                  announced in the lead-up to the event.
+                <p className="text-xs text-white/60 leading-relaxed mb-4">
+                  An illustrative 3-day schedule is available — the full
+                  programme with confirmed speakers will follow.
                 </p>
                 <Button
+                  onClick={() => openModal("programme")}
+                  className="w-full bg-brand text-white hover:bg-brand-dark font-semibold"
+                >
+                  View full programme
+                  <ArrowRight className="ml-1.5 h-4 w-4" />
+                </Button>
+                <Button
                   onClick={() => openModal("visitor")}
-                  className="mt-4 w-full bg-brand text-white hover:bg-brand-dark font-semibold"
+                  variant="ghost"
+                  className="mt-2 w-full text-white/70 hover:text-white hover:bg-white/10 font-medium"
                 >
                   Get programme updates
-                  <ArrowRight className="ml-1.5 h-4 w-4" />
                 </Button>
               </div>
             </div>

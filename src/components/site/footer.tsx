@@ -218,9 +218,20 @@ export function SiteFooter() {
             <Link href="#" className="hover:text-white/70 transition-colors">Cookie Preferences</Link>
             <Link href="#" className="hover:text-white/70 transition-colors">Accessibility</Link>
           </div>
-          <div className="flex items-center gap-1.5 text-white/40">
-            <MapPin className="h-3 w-3" />
-            {siteConfig.city}
+          <div className="flex items-center gap-3 text-white/40">
+            <button
+              onClick={() => openModal("admin")}
+              className="hover:text-white/70 transition-colors"
+              aria-label="Admin dashboard"
+              title="Admin (Ctrl+Shift+A)"
+            >
+              Admin
+            </button>
+            <span className="opacity-40">·</span>
+            <span className="flex items-center gap-1.5">
+              <MapPin className="h-3 w-3" />
+              {siteConfig.city}
+            </span>
           </div>
         </div>
       </div>

@@ -72,7 +72,10 @@ export function BrochureModal({
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && handleClose()}>
-      <DialogContent className="sm:max-w-[480px] max-h-[92vh] overflow-y-auto scroll-area-custom">
+      <DialogContent
+        className="sm:max-w-[480px] max-h-[92vh] overflow-y-auto scroll-area-custom"
+        aria-describedby={undefined}
+      >
         {success ? (
           <div className="py-6 text-center">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-brand/10">

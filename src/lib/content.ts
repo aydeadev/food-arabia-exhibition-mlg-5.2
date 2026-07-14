@@ -539,3 +539,112 @@ export const testimonials = [
     role: "Procurement lead",
   },
 ] as const;
+
+/**
+ * Sample exhibitor directory — clearly labeled as illustrative examples
+ * for the pre-launch state. Per design guide §12.9: never use fake logos,
+ * but a directory of representative company profiles (with explicit
+ * "example" labeling) helps visitors understand the exhibitor mix.
+ * These will be replaced with real exhibitors as they are confirmed.
+ */
+export const sampleExhibitors = [
+  { id: "ex-01", name: "Sahara Delights Co.", country: "Algeria", sector: "Food & Grocery", stand: "A-101", description: "Packaged dates, dried fruits, and traditional Algerian confectionery for export markets.", featured: true },
+  { id: "ex-02", name: "Atlas Olive Oil", country: "Morocco", sector: "Food & Grocery", stand: "A-114", description: "Premium extra-virgin olive oil from the Atlas region, certified PDO and organic.", featured: true },
+  { id: "ex-03", name: "Levant Beverages Group", country: "UAE", sector: "Beverages", stand: "B-203", description: "Juices, nectars, and soft drinks distributed across MENA and West Africa.", featured: false },
+  { id: "ex-04", name: "Casa Dairy Industries", country: "Morocco", sector: "Dairy & Cheese", stand: "C-308", description: "UHT milk, cheeses, and yogurt products with private-label capability.", featured: false },
+  { id: "ex-05", name: "Anatolia Halal Meats", country: "Turkey", sector: "Meat, Poultry & Halal", stand: "D-405", description: "Halal-certified frozen beef and poultry, serving retail and HORECA channels.", featured: true },
+  { id: "ex-06", name: "Provence Patisserie Supplies", country: "France", sector: "Bakery, Confectionery & Snacks", stand: "E-512", description: "Bakery ingredients, frozen dough, and pastry bases for industrial bakers.", featured: false },
+  { id: "ex-07", name: "Nile Organic Farms", country: "Egypt", sector: "Fresh, Organic & Healthy", stand: "F-601", description: "Certified organic frozen vegetables, herbs, and freeze-dried fruit ingredients.", featured: false },
+  { id: "ex-08", name: "Mumbai Spice Traders", country: "India", sector: "Ingredients", stand: "G-702", description: "Whole and ground spices, herbs, and custom spice blends for food manufacturers.", featured: false },
+  { id: "ex-09", name: "Rheinland Food Machinery", country: "Germany", sector: "Processing, Packaging & Cold Chain", stand: "H-801", description: "Filling and packaging lines for liquid and viscous food products.", featured: true },
+  { id: "ex-10", name: "Pearl River Packaging", country: "China", sector: "Processing, Packaging & Cold Chain", stand: "H-815", description: "Sustainable food packaging materials, labeling systems, and smart packaging.", featured: false },
+  { id: "ex-11", name: "Tunisian Dates Cooperative", country: "Tunisia", sector: "Food & Grocery", stand: "A-120", description: "Export-grade Deglet Nour dates and date-based products for global retail.", featured: false },
+  { id: "ex-12", name: "Sao Paulo Coffee Exports", country: "Brazil", sector: "Beverages", stand: "B-218", description: "Specialty green coffee beans and roasted coffee for MENA roasters and distributors.", featured: false },
+] as const;
+
+/**
+ * Illustrative programme schedule — clearly labeled as a sample day.
+ * Per design guide §12.8 fallback: this is an illustrative preview,
+ * not a confirmed schedule. Real sessions will be published closer
+ * to the event once speakers are confirmed.
+ */
+export const programmeSchedule = {
+  days: [
+    { id: "day-1", label: "Day 1", date: "Tue 17 Nov", theme: "Food Safety & Quality" },
+    { id: "day-2", label: "Day 2", date: "Wed 18 Nov", theme: "Innovation & Technology" },
+    { id: "day-3", label: "Day 3", date: "Thu 19 Nov", theme: "Trade & Investment" },
+  ],
+  sessions: [
+    // Day 1
+    { day: "day-1", time: "10:30", endTime: "11:15", title: "Opening keynote: the future of food safety in MENA", stage: "Main Stage", format: "Keynote", speaker: "Dr. Amina Khaled", theme: "food-safety" },
+    { day: "day-1", time: "11:30", endTime: "12:30", title: "Panel: harmonising halal certification across borders", stage: "Hall A", format: "Panel", speaker: "Multi-speaker panel", theme: "halal" },
+    { day: "day-1", time: "12:30", endTime: "13:30", title: "Networking lunch & exhibition floor", stage: "Atrium", format: "Networking", speaker: "—", theme: "" },
+    { day: "day-1", time: "14:00", endTime: "14:45", title: "Workshop: HACCP implementation for small producers", stage: "Room 2", format: "Workshop", speaker: "Marc Dubois", theme: "food-safety" },
+    { day: "day-1", time: "15:00", endTime: "15:45", title: "Case study: cold-chain integrity in hot climates", stage: "Hall A", format: "Case study", speaker: "Eng. Yusuf Rahman", theme: "supply-chain" },
+    // Day 2
+    { day: "day-2", time: "10:30", endTime: "11:15", title: "Keynote: AI in food processing and quality control", stage: "Main Stage", format: "Keynote", speaker: "Prof. Elena Rossi", theme: "ai-food" },
+    { day: "day-2", time: "11:30", endTime: "12:30", title: "Panel: smart manufacturing for the food industry", stage: "Hall A", format: "Panel", speaker: "Industry leaders panel", theme: "smart-manufacturing" },
+    { day: "day-2", time: "14:00", endTime: "14:45", title: "Innovation showcase: sustainable packaging solutions", stage: "Innovation Zone", format: "Showcase", speaker: "Multiple startups", theme: "digital-transformation" },
+    { day: "day-2", time: "15:00", endTime: "15:45", title: "Roundtable: digital transformation in retail food", stage: "Room 2", format: "Roundtable", speaker: "Retail innovation leads", theme: "digital-transformation" },
+    // Day 3
+    { day: "day-3", time: "10:30", endTime: "11:15", title: "Keynote: MENA food import outlook 2027", stage: "Main Stage", format: "Keynote", speaker: "Dr. Omar Saleh", theme: "investment" },
+    { day: "day-3", time: "11:30", endTime: "12:30", title: "Panel: export opportunities for regional producers", stage: "Hall A", format: "Panel", speaker: "Trade attachés panel", theme: "export-opportunities" },
+    { day: "day-3", time: "14:00", endTime: "14:45", title: "Investor pitch: food-tech startups from MENA", stage: "Innovation Zone", format: "Pitch", speaker: "Selected startups", theme: "investment" },
+    { day: "day-3", time: "15:00", endTime: "16:00", title: "Closing panel: building a resilient regional food system", stage: "Main Stage", format: "Panel", speaker: "Ministerial panel", theme: "food-security" },
+  ],
+} as const;
+
+/**
+ * Extended news article content — for the news article modal.
+ */
+export const newsArticles: Record<string, {
+  title: string;
+  category: string;
+  date: string;
+  readTime: string;
+  author: string;
+  body: string[];
+}> = {
+  "exhibitor-recruitment-open": {
+    title: "Exhibitor recruitment opens for the inaugural Food Arabia Exhibition",
+    category: "Event News",
+    date: "2025-10-02",
+    readTime: "3 min read",
+    author: "Food Arabia Organising Committee",
+    body: [
+      "Stand booking is now live for the inaugural Food Arabia Exhibition, taking place 17–19 November 2026 at the Palais des Expositions in Algiers. The event will bring together manufacturers, suppliers, distributors, and buyers from across the Middle East, North Africa, and beyond.",
+      "Early applicants can select preferred hall locations and pavilion placements. The exhibition will feature dedicated zones for food and grocery, beverages, dairy, meat and halal, bakery and confectionery, fresh and organic, ingredients, and processing, packaging, and cold chain.",
+      "National pavilions are being coordinated for several countries, with confirmed interest from Algeria, Morocco, Tunisia, Egypt, Turkey, and the UAE. Companies interested in pavilion participation should contact the organising team before the early-bird deadline.",
+      "The exhibition is positioned as a focused B2B trade event — access is restricted to trade and industry professionals. A conference programme runs alongside the exhibition floor, covering ten thematic tracks from food safety to AI in the food industry.",
+      "To book a stand or request the exhibitor brochure, visit the Exhibit section of this site.",
+    ],
+  },
+  "conference-themes-announced": {
+    title: "Conference themes announced: food safety, halal, and AI in food lead the programme",
+    category: "Programme",
+    date: "2025-09-18",
+    readTime: "4 min read",
+    author: "Programme Team",
+    body: [
+      "The Food Arabia 2026 conference programme will address ten thematic tracks, the organising committee has confirmed. The tracks span food safety and quality, AI in the food industry, sustainable agriculture, halal certification, smart manufacturing, supply chain and logistics, food security, digital transformation, export opportunities, and investment trends.",
+      "Food safety and halal certification lead the programme reflecting the strategic importance of both topics for the MENA region. Sessions will cover regulatory harmonisation, certification across borders, and cold-chain integrity in hot-climate logistics.",
+      "The AI and digital transformation tracks will explore how food processors and retailers are adopting automation, computer-vision quality control, and data-driven supply-chain optimisation. Case studies from regional and international manufacturers will be featured.",
+      "Each conference day is organised around a central theme — Day 1 on food safety and quality, Day 2 on innovation and technology, and Day 3 on trade and investment. Keynotes, panels, workshops, and an investor pitch session for food-tech startups are confirmed.",
+      "The full schedule with confirmed speakers will be published closer to the event. Visitors can register to receive programme updates.",
+    ],
+  },
+  "mena-food-market-insights": {
+    title: "MENA food import demand continues to outpace regional production",
+    category: "Market Insights",
+    date: "2025-09-05",
+    readTime: "5 min read",
+    author: "Market Insights Team",
+    body: [
+      "New trade data shows the MENA region's food import bill continues to grow steadily, reinforcing the strategic role of B2B trade platforms for the sector. The region imports a substantial share of its staple foods, including wheat, rice, vegetable oils, dairy, and meat.",
+      "Population growth, urbanisation, and rising middle-class consumption are driving demand for processed foods, packaged goods, and specialty products — categories where international suppliers see the strongest opportunity.",
+      "Several MENA governments have launched food-security strategies that combine domestic production investment with diversified import partnerships. This creates opportunities for exporters, packaging suppliers, and cold-chain logistics providers.",
+      "Halal certification remains a critical market-access requirement. Suppliers who can demonstrate credible halal compliance — alongside food safety and quality certifications — are best positioned to capture regional demand.",
+      "Food Arabia is designed as a meeting point for this market: connecting qualified trade buyers with international suppliers across the complete food value chain, from ingredients to processing and packaging.",
+    ],
+  },
+};

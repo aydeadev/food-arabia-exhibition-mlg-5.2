@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { newsItems } from "@/lib/content";
 import { SectionHeading } from "@/components/site/section-heading";
+import { useUI } from "@/components/site/ui-provider";
 
 function formatDate(iso: string) {
   const d = new Date(iso);
@@ -16,6 +17,7 @@ function formatDate(iso: string) {
 }
 
 export function News() {
+  const { openModal } = useUI();
   return (
     <section id="news" className="py-20 md:py-28 bg-background scroll-mt-32">
       <div className="mx-auto max-w-frame container-px">
@@ -39,7 +41,8 @@ export function News() {
           {newsItems.map((item, i) => (
             <article
               key={item.id}
-              className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              onClick={() => openModal("news", item.id)}
+              className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card hover:shadow-lg hover:-translate-y-1 hover:border-brand/40 transition-all duration-300 cursor-pointer"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-muted">
                 <Image

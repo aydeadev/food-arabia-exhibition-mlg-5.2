@@ -6,15 +6,37 @@ import { VisitorModal } from "@/components/site/forms/visitor-modal";
 import { ExhibitorModal } from "@/components/site/forms/exhibitor-modal";
 import { ContactModal } from "@/components/site/forms/contact-modal";
 import { BrochureModal } from "@/components/site/forms/brochure-modal";
+import { SectorModal } from "@/components/site/forms/sector-modal";
+import { ExhibitorDirectoryModal } from "@/components/site/forms/exhibitor-directory-modal";
+import { NewsArticleModal } from "@/components/site/forms/news-article-modal";
+import { ProgrammeModal } from "@/components/site/forms/programme-modal";
+import { AdminDashboardModal } from "@/components/site/forms/admin-dashboard-modal";
 
 export function Modals() {
   const { activeModal, closeModal } = useUI();
+  const kind = activeModal.kind;
   return (
     <>
-      <VisitorModal open={activeModal === "visitor"} onClose={closeModal} />
-      <ExhibitorModal open={activeModal === "exhibitor"} onClose={closeModal} />
-      <ContactModal open={activeModal === "contact"} onClose={closeModal} />
-      <BrochureModal open={activeModal === "brochure"} onClose={closeModal} />
+      <VisitorModal open={kind === "visitor"} onClose={closeModal} />
+      <ExhibitorModal open={kind === "exhibitor"} onClose={closeModal} />
+      <ContactModal open={kind === "contact"} onClose={closeModal} />
+      <BrochureModal open={kind === "brochure"} onClose={closeModal} />
+      <SectorModal
+        open={kind === "sector"}
+        sectorId={activeModal.payload}
+        onClose={closeModal}
+      />
+      <ExhibitorDirectoryModal
+        open={kind === "exhibitor-directory"}
+        onClose={closeModal}
+      />
+      <NewsArticleModal
+        open={kind === "news"}
+        newsId={activeModal.payload}
+        onClose={closeModal}
+      />
+      <ProgrammeModal open={kind === "programme"} onClose={closeModal} />
+      <AdminDashboardModal open={kind === "admin"} onClose={closeModal} />
     </>
   );
 }

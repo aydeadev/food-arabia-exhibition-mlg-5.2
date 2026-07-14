@@ -229,14 +229,21 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-1 px-4 py-3 text-[13px] font-medium tracking-wide transition-colors",
+                    "group/nav relative flex items-center gap-1 px-4 py-3 text-[13px] font-medium tracking-wide transition-colors",
                     solid
                       ? "text-ink/80 hover:text-brand"
                       : "text-white/85 hover:text-white"
                   )}
                 >
                   {item.label}
-                  <ChevronDown className="h-3.5 w-3.5 opacity-60" />
+                  <ChevronDown className="h-3.5 w-3.5 opacity-60 transition-transform group-hover/nav:rotate-180" />
+                  {/* underline accent */}
+                  <span
+                    className={cn(
+                      "absolute bottom-1 left-4 right-4 h-px origin-left scale-x-0 transition-transform duration-300 group-hover/nav:scale-x-100",
+                      "bg-brand"
+                    )}
+                  />
                 </Link>
                 {openMenu === item.label && (
                   <MegaMenu item={item} solid={solid} />

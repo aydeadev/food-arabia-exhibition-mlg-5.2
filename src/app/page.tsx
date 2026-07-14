@@ -17,11 +17,13 @@ import { PartnerRail } from "@/components/site/partner-rail";
 import { SiteFooter } from "@/components/site/footer";
 import { Modals } from "@/components/site/modals";
 import { UIProvider } from "@/components/site/ui-provider";
+import { ScrollUtilities } from "@/components/site/scroll-utilities";
 
 export default function Home() {
   return (
     <UIProvider>
       <div className="min-h-screen flex flex-col bg-background">
+        <ScrollUtilities />
         <SiteHeader />
         <main className="flex-1">
           <Hero />

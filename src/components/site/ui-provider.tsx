@@ -2,11 +2,26 @@
 
 import * as React from "react";
 
-type ModalType = "visitor" | "exhibitor" | "contact" | "brochure" | null;
+type ModalKind =
+  | "visitor"
+  | "exhibitor"
+  | "contact"
+  | "brochure"
+  | "sector"
+  | "exhibitor-directory"
+  | "news"
+  | "programme"
+  | "admin"
+  | null;
+
+interface ModalState {
+  kind: ModalKind;
+  payload?: string; // sector id, news id, etc.
+}
 
 interface UIContextValue {
-  activeModal: ModalType;
-  openModal: (type: ModalType) => void;
+  activeModal: ModalState;
+  openModal: (kind: ModalKind, payload?: string) => void;
   closeModal: () => void;
   language: "en" | "fr" | "ar";
   setLanguage: (lang: "en" | "fr" | "ar") => void;
@@ -15,16 +30,16 @@ interface UIContextValue {
 const UIContext = React.createContext<UIContextValue | null>(null);
 
 export function UIProvider({ children }: { children: React.ReactNode }) {
-  const [activeModal, setActiveModal] = React.useState<ModalType>(null);
+  const [activeModal, setActiveModal] = React.useState<ModalState>({ kind: null });
   const [language, setLanguageState] = React.useState<"en" | "fr" | "ar">("en");
 
-  const openModal = React.useCallback((type: ModalType) => {
-    setActiveModal(type);
+  const openModal = React.useCallback((kind: ModalKind, payload?: string) => {
+    setActiveModal({ kind, payload });
     document.body.style.overflow = "hidden";
   }, []);
 
   const closeModal = React.useCallback(() => {
-    setActiveModal(null);
+    setActiveModal({ kind: null });
     document.body.style.overflow = "";
   }, []);
 
@@ -39,6 +54,12 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeModal();
+      // Ctrl+Shift+A → open admin dashboard
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "A" || e.key === "a")) {
+        e.preventDefault();
+        setActiveModal({ kind: "admin" });
+        document.body.style.overflow = "hidden";
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

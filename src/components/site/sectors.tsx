@@ -57,12 +57,12 @@ export function Sectors() {
             const Icon = sectorIcons[i] ?? Wheat;
             const gradient = sectorGradients[i] ?? sectorGradients[0];
             return (
-              <a
+              <button
                 key={sector.id}
-                href="#exhibit"
+                onClick={() => openModal("sector", sector.id)}
                 className={cn(
-                  "group relative overflow-hidden rounded-xl border border-border bg-card p-5 md:p-6 transition-all duration-300",
-                  "hover:border-brand/40 hover:shadow-lg hover:-translate-y-0.5"
+                  "group relative overflow-hidden rounded-xl border border-border bg-card p-5 md:p-6 transition-all duration-300 text-left",
+                  "hover:border-brand/40 hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
                 )}
               >
                 {/* gradient accent corner */}
@@ -100,21 +100,25 @@ export function Sectors() {
                     </span>
                   ))}
                 </div>
-              </a>
+              </button>
             );
           })}
         </div>
 
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Button
+            onClick={() => openModal("exhibitor-directory")}
+            variant="outline"
+            className="border-brand text-brand hover:bg-brand hover:text-white font-medium"
+          >
+            Browse exhibitor directory
+          </Button>
           <Button
             onClick={() => openModal("exhibitor")}
             className="bg-brand text-white hover:bg-brand-dark font-semibold"
           >
             Exhibit in your sector
           </Button>
-          <span className="text-sm text-muted-foreground">
-            Full sector taxonomy available in the exhibitor brochure.
-          </span>
         </div>
       </div>
     </section>
