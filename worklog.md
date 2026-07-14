@@ -169,3 +169,49 @@ Next-phase opportunities:
 - CSV/PDF export in admin dashboard.
 - Full exhibitor profile pages (individual company detail views).
 - Speaker detail modal with full bio.
+
+---
+Task ID: 13
+Agent: main (cron)
+Task: QA + add exhibitor profile modal, speaker detail modal, gallery modal + lightbox, share button, CSV export in admin, hero contrast improvement.
+
+Work Log:
+- Reviewed worklog (previous rounds 1-12 completed). Dev server alive and stable.
+- QA via agent-browser: full page render, no console errors, no page errors. Mobile verified clean (390px).
+- VLM analysis identified: hero text contrast, exhibitor cards not clickable, missing gallery, missing speaker detail view.
+- Extended UIProvider with 3 new modal kinds: exhibitor-profile, speaker, gallery.
+- Added new content to content.ts (now 970 lines): exhibitorProfiles (4 full profiles with products, tags, website, contact), speakerBios (6 full bios with credentials + session info), galleryItems (8 items with categories).
+- Built ExhibitorProfileModal: full company profile with quick facts grid, key products list, certification tags, website/email contact, book-a-stand CTA.
+- Built SpeakerModal: speaker header with gradient avatar, full biography, credentials list, session info card (day/time/stage), theme tag, view-programme CTA.
+- Built GalleryModal: category filter chips, image grid, full-screen lightbox with prev/next navigation, caption overlay, item counter.
+- Built GalleryPreview section: mosaic grid (first tile 2x2, rest 1x1) with hover captions, play icon on featured tile, "Open full gallery" button. Placed between EventFilm and Speakers.
+- Built ShareButton: floating button (bottom-left), modal with LinkedIn/Twitter/Facebook share links + copy-to-clipboard with success state.
+- Built /api/admin/export route: CSV export for visitors/exhibitors/subscribers with proper escaping and Content-Disposition header. Token-gated.
+- Added CSV export buttons to AdminDashboardModal (Visitors, Exhibitors, Subscribers) with blob download via fetch + auth header.
+- Made exhibitor cards in ExhibitorDirectoryModal clickable → opens ExhibitorProfileModal. Added ArrowRight hover indicator.
+- Made speaker cards in Speakers section clickable → opens SpeakerModal.
+- Improved hero text contrast: added extra dark vignette layer behind text block (left-side gradient strengthened to 0.85 opacity).
+- Added ShareButton to page (alongside ScrollUtilities).
+
+Stage Summary:
+- Lint: passes clean (0 errors).
+- Dev server: stable, HTTP 200, no console errors.
+- All 3 new modals verified: ExhibitorProfileModal (Sahara Delights — shows products, certifications, website), SpeakerModal (Dr. Amina Khaled — shows bio, credentials, session), GalleryModal (8 items, category filter, lightbox with navigation).
+- CSV export verified via curl: visitors CSV returns real data (ticket codes, names, emails, countries), exhibitors CSV 282 bytes.
+- Share button verified: modal opens with LinkedIn/Twitter/Facebook + copy link.
+- Hero text contrast improved (strengthened left-side gradient overlay).
+- Page now has 21 sections + 13 modal types + 8 API routes.
+
+Artifacts produced this round:
+- 5 new component files: forms/exhibitor-profile-modal.tsx, forms/speaker-modal.tsx, forms/gallery-modal.tsx, gallery-preview.tsx, share-button.tsx
+- 1 new API route: api/admin/export/route.ts
+- Content extended: exhibitorProfiles, speakerBios, galleryItems (content.ts now 970 lines)
+- Admin dashboard enhanced with CSV export buttons
+- Hero overlay strengthened for text contrast
+- Exhibitor directory cards + speaker cards made interactive (clickable)
+
+Final project state:
+- 21 homepage sections: Hero, ValueTicker, FactsRail, ProofStats, MarketOpportunity, JourneySplit, Sectors, Experiences, ProgrammePreview, ExhibitorsPreview, EventFilm, GalleryPreview, Speakers, VenueTravel, News, NewsletterSection, About, Faq, FinalCTA, PartnerRail, Footer.
+- 13 modal types: visitor, exhibitor, contact, brochure, sector, exhibitor-directory, exhibitor-profile, news, programme, admin, floor-plan, speaker, gallery.
+- 8 API routes: visitor-registration, exhibitor-booking, contact, newsletter, brochure, admin/stats, admin/check-in, admin/export.
+- VLM visual quality rating: 8/10 (up from 7/10).

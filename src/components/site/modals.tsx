@@ -12,6 +12,9 @@ import { NewsArticleModal } from "@/components/site/forms/news-article-modal";
 import { ProgrammeModal } from "@/components/site/forms/programme-modal";
 import { AdminDashboardModal } from "@/components/site/forms/admin-dashboard-modal";
 import { FloorPlanModal } from "@/components/site/forms/floor-plan-modal";
+import { ExhibitorProfileModal } from "@/components/site/forms/exhibitor-profile-modal";
+import { SpeakerModal } from "@/components/site/forms/speaker-modal";
+import { GalleryModal } from "@/components/site/forms/gallery-modal";
 
 export function Modals() {
   const { activeModal, closeModal } = useUI();
@@ -31,6 +34,11 @@ export function Modals() {
         open={kind === "exhibitor-directory"}
         onClose={closeModal}
       />
+      <ExhibitorProfileModal
+        open={kind === "exhibitor-profile"}
+        exhibitorId={activeModal.payload}
+        onClose={closeModal}
+      />
       <NewsArticleModal
         open={kind === "news"}
         newsId={activeModal.payload}
@@ -39,6 +47,12 @@ export function Modals() {
       <ProgrammeModal open={kind === "programme"} onClose={closeModal} />
       <AdminDashboardModal open={kind === "admin"} onClose={closeModal} />
       <FloorPlanModal open={kind === "floor-plan"} onClose={closeModal} />
+      <SpeakerModal
+        open={kind === "speaker"}
+        speakerId={activeModal.payload}
+        onClose={closeModal}
+      />
+      <GalleryModal open={kind === "gallery"} onClose={closeModal} />
     </>
   );
 }

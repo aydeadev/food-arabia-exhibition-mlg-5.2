@@ -17,7 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Search, MapPin, Building2, Star, X, Info } from "lucide-react";
+import { Search, MapPin, Building2, Star, X, Info, ArrowRight } from "lucide-react";
 import { sampleExhibitors, sectors } from "@/lib/content";
 import { useUI } from "@/components/site/ui-provider";
 
@@ -135,9 +135,10 @@ export function ExhibitorDirectoryModal({
             </div>
           ) : (
             filtered.map((ex) => (
-              <div
+              <button
                 key={ex.id}
-                className="group rounded-lg border border-border bg-card p-4 hover:border-brand/40 hover:shadow-sm transition-all"
+                onClick={() => openModal("exhibitor-profile", ex.id)}
+                className="group w-full text-left rounded-lg border border-border bg-card p-4 hover:border-brand/40 hover:shadow-sm transition-all cursor-pointer"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3 min-w-0 flex-1">
@@ -146,7 +147,7 @@ export function ExhibitorDirectoryModal({
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-display font-semibold text-ink text-sm">
+                        <h3 className="font-display font-semibold text-ink text-sm group-hover:text-brand transition-colors">
                           {ex.name}
                         </h3>
                         {ex.featured && (
@@ -170,8 +171,9 @@ export function ExhibitorDirectoryModal({
                       </div>
                     </div>
                   </div>
+                  <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-brand transition-all flex-shrink-0 mt-1" />
                 </div>
-              </div>
+              </button>
             ))
           )}
         </div>

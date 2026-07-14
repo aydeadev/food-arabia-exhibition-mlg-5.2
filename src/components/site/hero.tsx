@@ -58,8 +58,17 @@ export function Hero() {
             className="object-cover"
           />
         </div>
-        {/* gradient overlay — keeps left side readable, right side lighter */}
+        {/* gradient overlay — strengthened left side for text readability */}
         <div className="absolute inset-0 hero-overlay" aria-hidden />
+        {/* extra dark vignette behind text block */}
+        <div
+          className="absolute inset-0"
+          aria-hidden
+          style={{
+            background:
+              "linear-gradient(95deg, rgba(20,19,15,0.85) 0%, rgba(20,19,15,0.55) 35%, rgba(20,19,15,0.15) 60%, transparent 80%)",
+          }}
+        />
         {/* deep red tint for brand warmth */}
         <div
           className="absolute inset-0 opacity-20 mix-blend-multiply"

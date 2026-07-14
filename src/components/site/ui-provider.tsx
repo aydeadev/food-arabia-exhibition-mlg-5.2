@@ -9,10 +9,13 @@ type ModalKind =
   | "brochure"
   | "sector"
   | "exhibitor-directory"
+  | "exhibitor-profile"
   | "news"
   | "programme"
   | "admin"
   | "floor-plan"
+  | "speaker"
+  | "gallery"
   | null;
 
 interface ModalState {

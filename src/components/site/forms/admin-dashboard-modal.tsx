@@ -111,6 +111,26 @@ export function AdminDashboardModal({
     fetchData(token);
   };
 
+  const handleExport = async (type: "visitors" | "exhibitors" | "subscribers") => {
+    try {
+      const res = await fetch(`/api/admin/export?type=${type}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) return;
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `food-arabia-${type}-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      console.error("export failed", e);
+    }
+  };
+
   const statCards = [
     { key: "visitors", label: "Visitor Registrations", icon: Users, color: "text-brand" },
     { key: "exhibitors", label: "Exhibitor Enquiries", icon: Briefcase, color: "text-brand" },
@@ -296,10 +316,41 @@ export function AdminDashboardModal({
               </div>
             </div>
 
-            <div className="flex justify-end pt-2">
-              <Button variant="outline" size="sm" onClick={onClose} className="border-border">
-                Close
-              </Button>
+            {/* Export */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-4 border-t border-border">
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <Download className="h-3.5 w-3.5 text-brand" />
+                Export data as CSV
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleExport("visitors")}
+                  className="border-border text-xs h-8"
+                >
+                  Visitors
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleExport("exhibitors")}
+                  className="border-border text-xs h-8"
+                >
+                  Exhibitors
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleExport("subscribers")}
+                  className="border-border text-xs h-8"
+                >
+                  Subscribers
+                </Button>
+                <Button variant="ghost" size="sm" onClick={onClose} className="text-xs h-8 ml-2">
+                  Close
+                </Button>
+              </div>
             </div>
           </div>
         ) : (

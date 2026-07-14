@@ -33,9 +33,10 @@ export function Speakers() {
             const gradient = avatarGradients[i % avatarGradients.length];
             const theme = programmeThemes.find((t) => t.id === speaker.theme);
             return (
-              <div
+              <button
                 key={speaker.id}
-                className="group relative overflow-hidden rounded-xl border border-border bg-card p-5 hover:border-brand/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+                onClick={() => openModal("speaker", speaker.id)}
+                className="group relative overflow-hidden rounded-xl border border-border bg-card p-5 hover:border-brand/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 text-left cursor-pointer"
               >
                 {/* gradient accent */}
                 <div
@@ -78,7 +79,7 @@ export function Speakers() {
                     </span>
                   )}
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>

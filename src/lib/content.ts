@@ -805,3 +805,166 @@ export const floorPlan = {
     "Cloakroom",
   ],
 } as const;
+
+/**
+ * Full exhibitor profiles — extended data for the exhibitor profile modal.
+ * Maps exhibitor id → detailed profile. Clearly illustrative.
+ */
+export const exhibitorProfiles: Record<string, {
+  name: string;
+  country: string;
+  sector: string;
+  stand: string;
+  description: string;
+  products: string[];
+  website: string;
+  contactEmail: string;
+  established: string;
+  tags: string[];
+}> = {
+  "ex-01": {
+    name: "Sahara Delights Co.",
+    country: "Algeria",
+    sector: "Food & Grocery",
+    stand: "A-101",
+    description: "Family-owned producer of premium packaged dates, dried fruits, and traditional Algerian confectionery. Three generations of expertise in sourcing and processing the finest Deglet Nour and Ghars varieties from the Biskra and Tolga oases. Products are exported to retail chains across Europe, North America, and Asia.",
+    products: ["Deglet Nour dates (pitted & unpitted)", "Date paste for industrial bakery", "Stuffed dates (almond, walnut)", "Traditional makroud and gazelle horn pastries", "Organic date syrup"],
+    website: "https://example.com/sahara-delights",
+    contactEmail: "export@saharadelights.example",
+    established: "1987",
+    tags: ["Halal certified", "ISO 22000", "Export ready", "Private label"],
+  },
+  "ex-02": {
+    name: "Atlas Olive Oil",
+    country: "Morocco",
+    sector: "Food & Grocery",
+    stand: "A-114",
+    description: "Producer of premium extra-virgin olive oil from the Atlas mountain region. PDO-certified and organic, with a state-of-the-art cold-extraction facility processing Moroccan Picholine and Arbequina varieties. Supplies gourmet retailers and private-label programs across MENA and Europe.",
+    products: ["Extra-virgin olive oil (500ml–5L)", "PDO Atlas reserve oil", "Organic EVOO", "Flavored infused oils", "Bulk olive oil for food service"],
+    website: "https://example.com/atlas-olive",
+    contactEmail: "sales@atlasolive.example",
+    established: "2003",
+    tags: ["PDO certified", "Organic", "Cold extracted", "Private label"],
+  },
+  "ex-05": {
+    name: "Anatolia Halal Meats",
+    country: "Turkey",
+    sector: "Meat, Poultry & Halal",
+    stand: "D-405",
+    description: "Halal-certified frozen meat and poultry processor serving retail and HORECA channels across MENA, West Africa, and Southeast Asia. Modern slaughter and processing facilities with full cold-chain integration. Products comply with GCC and Indonesian halal standards.",
+    products: ["Frozen beef cuts (boneless)", "Frozen chicken (whole & parts)", "Lamb and mutton", "Marinated ready-to-cook range", "HORECA bulk packs"],
+    website: "https://example.com/anatolia-halal",
+    contactEmail: "trade@anatoliahalal.example",
+    established: "1995",
+    tags: ["Halal certified", "HACCP", "Cold chain", "HORECA"],
+  },
+  "ex-09": {
+    name: "Rheinland Food Machinery",
+    country: "Germany",
+    sector: "Processing, Packaging & Cold Chain",
+    stand: "H-801",
+    description: "Manufacturer of filling and packaging lines for liquid, viscous, and paste food products. Custom-engineered solutions for dairy, sauces, oils, and beverages. Over 1,200 lines installed across 40 countries with full after-sales support and spare-parts logistics.",
+    products: ["Linear filling lines", "Rotary fillers", "Capping and sealing systems", "Labeling machines", "Complete turnkey lines"],
+    website: "https://example.com/rheinland-machinery",
+    contactEmail: "info@rheinlandmachinery.example",
+    established: "1972",
+    tags: ["Made in Germany", "Turnkey lines", "After-sales support", "Industry 4.0"],
+  },
+};
+
+/**
+ * Speaker bios — extended data for the speaker detail modal.
+ */
+export const speakerBios: Record<string, {
+  name: string;
+  role: string;
+  organization: string;
+  topic: string;
+  theme: string;
+  initials: string;
+  bio: string;
+  credentials: string[];
+  session: { day: string; time: string; stage: string };
+}> = {
+  "sp-01": {
+    name: "Dr. Amina Khaled",
+    role: "Food Safety Director",
+    organization: "Regional Food Safety Authority",
+    topic: "Opening keynote: The future of food safety in MENA",
+    theme: "food-safety",
+    initials: "AK",
+    bio: "Dr. Amina Khaled is a leading authority on food safety regulation and policy in the MENA region. With over 20 years of experience in food safety inspection, laboratory management, and regulatory harmonisation, she has contributed to the development of national food safety frameworks across several Arab countries. She holds a PhD in Food Microbiology and has published extensively on HACCP implementation in emerging markets.",
+    credentials: ["PhD Food Microbiology", "20+ years regulatory experience", "Author of 40+ peer-reviewed papers", "Advisor to 5 national food safety agencies"],
+    session: { day: "Day 1 — Tue 17 Nov", time: "10:30 – 11:15", stage: "Main Stage" },
+  },
+  "sp-02": {
+    name: "Prof. Elena Rossi",
+    role: "Professor of Food Technology",
+    organization: "European Institute of Food Science",
+    topic: "AI in food processing and quality control",
+    theme: "ai-food",
+    initials: "ER",
+    bio: "Professor Elena Rossi researches applications of artificial intelligence and computer vision in food processing and quality control. Her work focuses on automated defect detection, process optimisation, and predictive maintenance in food manufacturing lines. She consults for several international food processors and has led EU-funded research projects on smart manufacturing.",
+    credentials: ["Professor of Food Technology", "EU research project lead", "Consultant to Fortune 500 food companies", "Holder of 3 AI-in-food patents"],
+    session: { day: "Day 2 — Wed 18 Nov", time: "10:30 – 11:15", stage: "Main Stage" },
+  },
+  "sp-03": {
+    name: "Eng. Yusuf Rahman",
+    role: "Head of Cold Chain Solutions",
+    organization: "Gulf Logistics Group",
+    topic: "Cold-chain integrity in hot climates",
+    theme: "supply-chain",
+    initials: "YR",
+    bio: "Eng. Yusuf Rahman leads cold-chain engineering at one of the largest temperature-controlled logistics providers in the Gulf. He has designed and implemented cold-chain solutions for pharmaceutical, dairy, meat, and frozen food supply across the GCC, with a focus on maintaining product integrity in extreme ambient temperatures.",
+    credentials: ["Mechanical Engineer (HVAC specialization)", "15 years cold-chain experience", "Designed 200+ cold storage facilities", "Member of Global Cold Chain Council"],
+    session: { day: "Day 1 — Tue 17 Nov", time: "15:00 – 15:45", stage: "Hall A" },
+  },
+  "sp-04": {
+    name: "Dr. Omar Saleh",
+    role: "Trade Economist",
+    organization: "MENA Trade Research Institute",
+    topic: "MENA food import outlook 2027",
+    theme: "investment",
+    initials: "OS",
+    bio: "Dr. Omar Saleh is a trade economist specialising in agri-food markets and food security policy in the MENA region. His research covers food import dependency, trade flow analysis, and the impact of geopolitical shifts on regional food supply. He advises governments and international organisations on food trade strategy.",
+    credentials: ["PhD Agricultural Economics", "Former WTO trade policy analyst", "Author of 'MENA Food Trade Atlas'", "Advisor to 3 MENA ministries"],
+    session: { day: "Day 3 — Thu 19 Nov", time: "10:30 – 11:15", stage: "Main Stage" },
+  },
+  "sp-05": {
+    name: "Marc Dubois",
+    role: "HACCP Consultant",
+    organization: "International Food Safety Associates",
+    topic: "HACCP implementation for small producers",
+    theme: "food-safety",
+    initials: "MD",
+    bio: "Marc Dubois is a food safety consultant with 25 years of experience helping small and medium food producers implement HACCP, ISO 22000, and FSSC 22000 management systems. He has trained over 3,000 food industry professionals and audited facilities across Europe, Africa, and the Middle East.",
+    credentials: ["Lead HACCP auditor (IRCA certified)", "25 years consulting experience", "Trained 3,000+ professionals", "Audited 500+ food facilities"],
+    session: { day: "Day 1 — Tue 17 Nov", time: "14:00 – 14:45", stage: "Room 2" },
+  },
+  "sp-06": {
+    name: "Dr. Leila Ben Salah",
+    role: "Halal Certification Expert",
+    organization: "Regional Halal Standards Board",
+    topic: "Harmonising halal certification across borders",
+    theme: "halal",
+    initials: "LB",
+    bio: "Dr. Leila Ben Salah is an expert in halal certification standards and international halal trade. She works on harmonising halal certification requirements across OIC member states and has contributed to the development of mutual recognition agreements between halal certification bodies. She advises exporters on navigating multi-market halal compliance.",
+    credentials: ["PhD Islamic Studies (halal jurisprudence)", "Halal auditor (GAC, JAKIM recognized)", "OIC halal standards committee member", "10 years halal trade consulting"],
+    session: { day: "Day 1 — Tue 17 Nov", time: "11:30 – 12:30", stage: "Hall A" },
+  },
+};
+
+/**
+ * Media gallery — illustrative gallery items for the gallery modal.
+ * Uses existing experience/venue images for the pre-launch state.
+ */
+export const galleryItems = [
+  { id: "g-01", type: "photo", src: "/images/hero-exhibition.png", caption: "Exhibition hall floor — opening day", category: "Exhibition" },
+  { id: "g-02", type: "photo", src: "/images/experiences/conference.png", caption: "Conference keynote — Main Stage", category: "Conference" },
+  { id: "g-03", type: "photo", src: "/images/experiences/demonstrations.png", caption: "Live cooking demonstration", category: "Demonstrations" },
+  { id: "g-04", type: "photo", src: "/images/experiences/matchmaking.png", caption: "B2B matchmaking meeting", category: "Matchmaking" },
+  { id: "g-05", type: "photo", src: "/images/experiences/pavilions.png", caption: "Country pavilions entrance", category: "Pavilions" },
+  { id: "g-06", type: "photo", src: "/images/venue.png", caption: "Venue exterior at golden hour", category: "Venue" },
+  { id: "g-07", type: "photo", src: "/images/market-opportunity.png", caption: "Buyer and supplier meeting", category: "Networking" },
+  { id: "g-08", type: "photo", src: "/images/experiences/innovation.png", caption: "Innovation showcase display", category: "Innovation" },
+] as const;

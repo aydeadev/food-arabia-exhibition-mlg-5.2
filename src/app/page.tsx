@@ -10,6 +10,7 @@ import { Experiences } from "@/components/site/experiences";
 import { ProgrammePreview } from "@/components/site/programme-preview";
 import { ExhibitorsPreview } from "@/components/site/exhibitors-preview";
 import { EventFilm } from "@/components/site/event-film";
+import { GalleryPreview } from "@/components/site/gallery-preview";
 import { Speakers } from "@/components/site/speakers";
 import { VenueTravel } from "@/components/site/venue-travel";
 import { News } from "@/components/site/news";
@@ -22,12 +23,14 @@ import { SiteFooter } from "@/components/site/footer";
 import { Modals } from "@/components/site/modals";
 import { UIProvider } from "@/components/site/ui-provider";
 import { ScrollUtilities } from "@/components/site/scroll-utilities";
+import { ShareButton } from "@/components/site/share-button";
 
 export default function Home() {
   return (
     <UIProvider>
       <div className="min-h-screen flex flex-col bg-background">
         <ScrollUtilities />
+        <ShareButton />
         <SiteHeader />
         <main className="flex-1">
           <Hero />
@@ -41,6 +44,7 @@ export default function Home() {
           <ProgrammePreview />
           <ExhibitorsPreview />
           <EventFilm />
+          <GalleryPreview />
           <Speakers />
           <VenueTravel />
           <News />
