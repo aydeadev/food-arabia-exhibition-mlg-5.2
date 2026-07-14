@@ -141,8 +141,8 @@ export function SiteHeader() {
               <Image
                 src={solid ? "/food-arabia-logo-dark.png" : "/food-arabia-logo-white.png"}
                 alt="Food Arabia Exhibition logo"
-                width={solid ? 56 : 64}
-                height={solid ? 56 : 64}
+                width={solid ? 72 : 80}
+                height={solid ? 72 : 80}
                 className="transition-all duration-300"
                 priority
               />
@@ -385,8 +385,8 @@ function MobileNav({ onClose }: { onClose: () => void }) {
             <Image
               src="/food-arabia-logo-dark.png"
               alt="Food Arabia"
-              width={48}
-              height={48}
+              width={56}
+              height={56}
             />
             <div className="leading-tight">
               <div className="font-display font-bold text-lg">Food Arabia</div>

@@ -1,124 +1,111 @@
 "use client";
 
 import * as React from "react";
-import {
-  Wheat,
-  CupSoda,
-  Milk,
-  Beef,
-  Croissant,
-  Sprout,
-  FlaskConical,
-  Package,
-  ArrowUpRight,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Users, ArrowRight } from "lucide-react";
 import { sectors } from "@/lib/content";
 import { SectionHeading } from "@/components/site/section-heading";
 import { useUI } from "@/components/site/ui-provider";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const sectorIcons = [
-  Wheat,
-  CupSoda,
-  Milk,
-  Beef,
-  Croissant,
-  Sprout,
-  FlaskConical,
-  Package,
-] as const;
+// Map sectors to available images
+const sectorImages: Record<string, string> = {
+  "food-grocery": "/images/experiences/launches.png",
+  "beverages": "/images/experiences/demonstrations.png",
+  "dairy": "/images/experiences/innovation.png",
+  "meat-halal": "/images/experiences/matchmaking.png",
+  "bakery-confectionery": "/images/experiences/demonstrations.png",
+  "fresh-organic": "/images/experiences/innovation.png",
+  "ingredients": "/images/experiences/launches.png",
+  "processing-packaging": "/images/experiences/conference.png",
+};
 
-// Curated gradients for each sector card (warm food-industry palette)
-const sectorGradients = [
-  "from-amber-900/80 to-amber-700/40",
-  "from-teal-900/80 to-teal-700/40",
-  "from-blue-900/80 to-blue-700/40",
-  "from-red-900/80 to-red-700/40",
-  "from-orange-900/80 to-orange-700/40",
-  "from-green-900/80 to-green-700/40",
-  "from-yellow-900/80 to-yellow-700/40",
-  "from-stone-800/80 to-stone-600/40",
-] as const;
+// Expected participant counts per sector
+const sectorParticipants: Record<string, number> = {
+  "food-grocery": 120,
+  "beverages": 80,
+  "dairy": 60,
+  "meat-halal": 55,
+  "bakery-confectionery": 50,
+  "fresh-organic": 45,
+  "ingredients": 40,
+  "processing-packaging": 50,
+};
 
 export function Sectors() {
   const { openModal } = useUI();
   return (
-    <section id="sectors" className="py-20 md:py-28 bg-background scroll-mt-32">
-      <div className="mx-auto max-w-frame container-px">
-        <SectionHeading
-          eyebrow="Industry Sectors"
-          title="The complete food value chain, organised"
-          description="Eight grouped categories spanning food products, beverages, ingredients, processing, packaging, and cold chain — covering every segment of the industry."
-        />
+    <section id="sectors" className="py-20 md:py-28 bg-background">
+      <div className="px-6 lg:px-10">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading
+            eyebrow="Industry Sectors"
+            title="Explore the sectors"
+            description="Eight grouped categories covering the complete food value chain — from products and ingredients to processing and packaging."
+          />
 
-        <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
-          {sectors.map((sector, i) => {
-            const Icon = sectorIcons[i] ?? Wheat;
-            const gradient = sectorGradients[i] ?? sectorGradients[0];
-            return (
-              <button
-                key={sector.id}
-                onClick={() => openModal("sector", sector.id)}
-                className={cn(
-                  "group relative overflow-hidden rounded-xl border border-border bg-card p-5 md:p-6 transition-all duration-300 text-left",
-                  "hover:border-brand/40 hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
-                )}
-              >
-                {/* gradient accent corner */}
-                <div
-                  className={cn(
-                    "absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br opacity-10 transition-opacity duration-300 group-hover:opacity-20",
-                    gradient
-                  )}
-                  aria-hidden
-                />
-                <div className="relative flex items-start justify-between">
-                  <div
-                    className={cn(
-                      "flex h-11 w-11 items-center justify-center rounded-lg bg-gradient-to-br text-white shadow-sm",
-                      gradient
-                    )}
-                  >
-                    <Icon className="h-5 w-5" />
+          {/* Image-based sector cards */}
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+            {sectors.map((sector) => {
+              const img = sectorImages[sector.id] ?? "/images/experiences/launches.png";
+              const participants = sectorParticipants[sector.id] ?? 40;
+              return (
+                <button
+                  key={sector.id}
+                  onClick={() => openModal("sector", sector.id)}
+                  className="group relative aspect-[3/4] overflow-hidden rounded-xl bg-ink cursor-pointer"
+                >
+                  {/* Background image */}
+                  <Image
+                    src={img}
+                    alt={sector.name}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  {/* Gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+
+                  {/* Participant count badge */}
+                  <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-white/15 backdrop-blur-sm px-2 py-1">
+                    <Users className="h-3 w-3 text-white" />
+                    <span className="text-[10px] font-semibold text-white">{participants}+</span>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 -translate-y-1 translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-brand" />
-                </div>
-                <h3 className="relative mt-4 font-display font-semibold text-ink text-base leading-tight">
-                  {sector.name}
-                </h3>
-                <p className="relative mt-2 text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                  {sector.description}
-                </p>
-                <div className="relative mt-4 flex flex-wrap gap-1">
-                  {sector.items.slice(0, 3).map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </button>
-            );
-          })}
-        </div>
 
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Button
-            onClick={() => openModal("exhibitor-directory")}
-            variant="outline"
-            className="border-brand text-brand hover:bg-brand hover:text-white font-medium"
-          >
-            Browse exhibitor directory
-          </Button>
-          <Button
-            onClick={() => openModal("exhibitor")}
-            className="bg-brand text-white hover:bg-brand-dark font-semibold"
-          >
-            Exhibit in your sector
-          </Button>
+                  {/* Content */}
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <h3 className="font-display font-semibold text-white text-sm md:text-base leading-tight">
+                      {sector.name}
+                    </h3>
+                    <div className="flex items-center gap-1 mt-1 text-brand opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-[10px] font-semibold uppercase tracking-wide">Explore</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Action buttons */}
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Button
+              onClick={() => openModal("exhibitor-directory")}
+              variant="outline"
+              className="group border-ink/20 text-ink hover:border-brand hover:text-brand hover:bg-transparent font-medium px-6"
+            >
+              Browse Exhibitor Directory
+              <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+            <Button
+              onClick={() => openModal("exhibitor")}
+              className="group bg-brand text-white hover:bg-brand-dark font-semibold px-6"
+            >
+              Exhibit in Your Sector
+              <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </div>
         </div>
       </div>
     </section>

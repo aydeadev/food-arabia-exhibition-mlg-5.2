@@ -1,31 +1,30 @@
 import { Hero } from "@/components/site/hero";
-import { ValueTicker } from "@/components/site/value-ticker";
-import { FactsRail } from "@/components/site/facts-rail";
+import { AboutStrip } from "@/components/site/about-strip";
 import { ProofStats } from "@/components/site/proof-stats";
 import { MarketOpportunity } from "@/components/site/market-opportunity";
-import { JourneySplit } from "@/components/site/journey-split";
+import { CountriesSection } from "@/components/site/countries-section";
 import { Sectors } from "@/components/site/sectors";
-import { ProgrammePreview } from "@/components/site/programme-preview";
-import { ExhibitorsPreview } from "@/components/site/exhibitors-preview";
+import { JourneySplit } from "@/components/site/journey-split";
+import { ProgrammePreview, BrochureBanner } from "@/components/site/programme-preview";
 import { News } from "@/components/site/news";
 import { FinalCTA } from "@/components/site/final-cta";
-import { PartnerRail } from "@/components/site/partner-rail";
+import { QuotesSection } from "@/components/site/quotes-section";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <ValueTicker />
-      <FactsRail />
+      <AboutStrip />
       <ProofStats />
       <MarketOpportunity />
-      <JourneySplit />
+      <CountriesSection />
       <Sectors />
+      <JourneySplit />
       <ProgrammePreview />
-      <ExhibitorsPreview />
+      <BrochureBanner />
       <News />
       <FinalCTA />
-      <PartnerRail />
+      <QuotesSection />
     </>
   );
 }

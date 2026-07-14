@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -43,9 +45,13 @@ export function SponsorMarquee() {
             Official Partners &amp; Sponsors
           </span>
         </div>
-        <span className="text-[10px] text-muted-foreground/60 hidden sm:block">
-          Recruitment open
-        </span>
+        <Link
+          href="/contact"
+          className="group inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-brand transition-colors"
+        >
+          Become a partner
+          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+        </Link>
       </div>
 
       {/* Marquee track */}

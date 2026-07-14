@@ -41,8 +41,8 @@ export function SiteFooter() {
               <Image
                 src="/food-arabia-logo-white.png"
                 alt="Food Arabia"
-                width={56}
-                height={56}
+                width={96}
+                height={96}
               />
               <div className="leading-tight">
                 <div className="font-display font-bold text-lg">Food Arabia</div>
