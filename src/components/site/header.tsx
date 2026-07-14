@@ -6,7 +6,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   Menu,
-  X,
   ChevronDown,
   Calendar,
   MapPin,
@@ -47,8 +46,6 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // On the home page, the header is transparent at the very top (over the hero)
-  // and becomes solid after scrolling. On all inner pages, it's always solid.
   const solid = !isHome || scrolled || !atTop;
 
   const handleMenuEnter = (label: string) => {
@@ -68,7 +65,7 @@ export function SiteHeader() {
           : "bg-transparent"
       )}
     >
-      {/* Layer 1 — utility bar */}
+      {/* Layer 1 — utility bar (full width) */}
       <div
         className={cn(
           "hidden md:block border-b transition-all duration-300",
@@ -77,11 +74,11 @@ export function SiteHeader() {
             : "border-white/10 bg-black/20 backdrop-blur-sm"
         )}
       >
-        <div className="mx-auto max-w-frame container-px">
+        <div className="px-6 lg:px-10">
           <div className="flex h-9 items-center justify-between text-[12px]">
             <div
               className={cn(
-                "flex items-center gap-4",
+                "flex items-center gap-6",
                 solid ? "text-muted-foreground" : "text-white/85"
               )}
             >
@@ -96,7 +93,7 @@ export function SiteHeader() {
             </div>
             <div
               className={cn(
-                "flex items-center gap-4",
+                "flex items-center gap-6",
                 solid ? "text-muted-foreground" : "text-white/85"
               )}
             >
@@ -127,8 +124,8 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Layer 2 — brand + CTAs */}
-      <div className="mx-auto max-w-frame container-px">
+      {/* Layer 2 — brand + CTAs (full width) */}
+      <div className="px-6 lg:px-10">
         <div
           className={cn(
             "flex items-center justify-between transition-all duration-300",
@@ -144,8 +141,8 @@ export function SiteHeader() {
               <Image
                 src={solid ? "/food-arabia-logo-dark.png" : "/food-arabia-logo-white.png"}
                 alt="Food Arabia Exhibition logo"
-                width={solid ? 44 : 52}
-                height={solid ? 44 : 52}
+                width={solid ? 56 : 64}
+                height={solid ? 56 : 64}
                 className="transition-all duration-300"
                 priority
               />
@@ -154,14 +151,14 @@ export function SiteHeader() {
               <div
                 className={cn(
                   "font-display font-bold tracking-tight transition-colors",
-                  solid ? "text-ink text-lg" : "text-white text-xl"
+                  solid ? "text-ink text-xl" : "text-white text-2xl"
                 )}
               >
                 Food Arabia
               </div>
               <div
                 className={cn(
-                  "text-[10px] uppercase tracking-[0.18em] font-medium transition-colors",
+                  "text-[11px] uppercase tracking-[0.18em] font-medium transition-colors",
                   solid ? "text-muted-foreground" : "text-white/70"
                 )}
               >
@@ -213,46 +210,53 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Layer 3 — main navigation (desktop) */}
+      {/* Layer 3 — main navigation (full width) */}
       <div
         className={cn(
           "hidden md:block border-t transition-all duration-300",
           solid ? "border-border bg-background/95" : "border-white/10 bg-black/10"
         )}
       >
-        <div className="mx-auto max-w-frame container-px">
+        <div className="px-6 lg:px-10">
           <nav className="flex items-center">
-            {navItems.map((item) => (
-              <div
-                key={item.label}
-                className="relative"
-                onMouseEnter={() => handleMenuEnter(item.label)}
-                onMouseLeave={handleMenuLeave}
-              >
-                <Link
-                  href={item.href}
-                  className={cn(
-                    "group/nav relative flex items-center gap-1 px-4 py-3 text-[13px] font-medium tracking-wide transition-colors",
-                    solid
-                      ? "text-ink/80 hover:text-brand"
-                      : "text-white/85 hover:text-white"
-                  )}
+            {navItems.map((item) => {
+              const hasDropdown = "hasDropdown" in item && item.hasDropdown;
+              const isActive = pathname === item.href;
+              return (
+                <div
+                  key={item.label}
+                  className="relative"
+                  onMouseEnter={hasDropdown ? () => handleMenuEnter(item.label) : undefined}
+                  onMouseLeave={hasDropdown ? handleMenuLeave : undefined}
                 >
-                  {item.label}
-                  <ChevronDown className="h-3.5 w-3.5 opacity-60 transition-transform group-hover/nav:rotate-180" />
-                  {/* underline accent */}
-                  <span
+                  <Link
+                    href={item.href}
                     className={cn(
-                      "absolute bottom-1 left-4 right-4 h-px origin-left scale-x-0 transition-transform duration-300 group-hover/nav:scale-x-100",
-                      "bg-brand"
+                      "group/nav relative flex items-center gap-1 px-4 py-3 text-[13px] font-medium tracking-wide transition-colors",
+                      isActive && "text-brand",
+                      !isActive && (solid
+                        ? "text-ink/80 hover:text-brand"
+                        : "text-white/85 hover:text-white")
                     )}
-                  />
-                </Link>
-                {openMenu === item.label && (
-                  <MegaMenu item={item} solid={solid} />
-                )}
-              </div>
-            ))}
+                  >
+                    {item.label}
+                    {hasDropdown && (
+                      <ChevronDown className="h-3.5 w-3.5 opacity-60 transition-transform group-hover/nav:rotate-180" />
+                    )}
+                    <span
+                      className={cn(
+                        "absolute bottom-1 left-4 right-4 h-px origin-left scale-x-0 transition-transform duration-300 group-hover/nav:scale-x-100",
+                        isActive && "scale-x-100",
+                        "bg-brand"
+                      )}
+                    />
+                  </Link>
+                  {hasDropdown && openMenu === item.label && (
+                    <MegaMenu item={item} solid={solid} />
+                  )}
+                </div>
+              );
+            })}
           </nav>
         </div>
       </div>
@@ -298,22 +302,26 @@ function MegaMenu({
   item: (typeof navItems)[number];
   solid: boolean;
 }) {
-  const { openModal } = useUI();
+  // Only items with hasDropdown have children and feature
+  const children = "children" in item ? item.children : [];
+  const feature = "feature" in item ? item.feature : null;
+
   return (
     <div
       className={cn(
-        "absolute left-0 top-full z-50 w-[520px] pt-1",
+        "absolute left-0 top-full z-50 w-[560px] pt-1",
         "animate-in fade-in-0 slide-in-from-top-1 duration-150"
       )}
     >
       <div className="rounded-lg border border-border bg-card shadow-xl overflow-hidden">
         <div className="grid grid-cols-5">
+          {/* Left column — links */}
           <div className="col-span-3 p-5">
             <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand mb-3">
               {item.label}
             </div>
             <ul className="space-y-1">
-              {item.children.map((child) => (
+              {children.map((child) => (
                 <li key={child.label}>
                   <Link
                     href={child.href}
@@ -326,21 +334,41 @@ function MegaMenu({
               ))}
             </ul>
           </div>
-          <div className="col-span-2 p-5 bg-muted/50 border-l border-border">
-            <p className="text-[13px] leading-relaxed text-ink/75 mb-4">
-              {item.feature.text}
-            </p>
-            <Button
-              size="sm"
-              asChild
-              className="w-full bg-brand text-white hover:bg-brand-dark text-[13px] font-semibold"
-            >
-              <Link href={item.feature.href} className="flex items-center justify-center gap-1.5">
-                {item.feature.cta}
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </Button>
-          </div>
+
+          {/* Right column — feature panel with image */}
+          {feature && (
+            <div className="col-span-2 relative overflow-hidden border-l border-border">
+              {/* Background image */}
+              {feature.image && (
+                <div className="absolute inset-0">
+                  <Image
+                    src={feature.image}
+                    alt=""
+                    fill
+                    sizes="220px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/50" />
+                </div>
+              )}
+              {/* Content overlay */}
+              <div className="relative p-5 flex flex-col justify-end min-h-[200px]">
+                <p className="text-[13px] leading-relaxed text-white/90 mb-4">
+                  {feature.text}
+                </p>
+                <Button
+                  size="sm"
+                  asChild
+                  className="w-full bg-brand text-white hover:bg-brand-dark text-[13px] font-semibold"
+                >
+                  <Link href={feature.href} className="flex items-center justify-center gap-1.5">
+                    {feature.cta}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -357,8 +385,8 @@ function MobileNav({ onClose }: { onClose: () => void }) {
             <Image
               src="/food-arabia-logo-dark.png"
               alt="Food Arabia"
-              width={40}
-              height={40}
+              width={48}
+              height={48}
             />
             <div className="leading-tight">
               <div className="font-display font-bold text-lg">Food Arabia</div>
@@ -421,30 +449,50 @@ function MobileNav({ onClose }: { onClose: () => void }) {
             Book a Stand
           </Button>
         </div>
-        <Accordion type="multiple" className="px-5">
-          {navItems.map((item) => (
-            <AccordionItem key={item.label} value={item.label} className="border-border">
-              <AccordionTrigger className="text-sm font-semibold text-ink hover:no-underline">
+
+        {/* Nav items — only Visit and About have expandable sections */}
+        <div className="px-5 pb-5">
+          {navItems.map((item) => {
+            const hasDropdown = "hasDropdown" in item && item.hasDropdown;
+            if (hasDropdown) {
+              return (
+                <Accordion key={item.label} type="single" collapsible>
+                  <AccordionItem value={item.label} className="border-border">
+                    <AccordionTrigger className="text-sm font-semibold text-ink hover:no-underline">
+                      {item.label}
+                    </AccordionTrigger>
+                    <AccordionContent className="pb-2">
+                      <ul className="space-y-1 pl-1">
+                        {("children" in item ? item.children : []).map((child) => (
+                          <li key={child.label}>
+                            <Link
+                              href={child.href}
+                              onClick={onClose}
+                              className="block rounded-md px-3 py-2 text-[13px] text-muted-foreground hover:text-brand hover:bg-muted transition-colors"
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+              );
+            }
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={onClose}
+                className="block py-3 text-sm font-semibold text-ink hover:text-brand border-b border-border"
+              >
                 {item.label}
-              </AccordionTrigger>
-              <AccordionContent className="pb-2">
-                <ul className="space-y-1 pl-1">
-                  {item.children.map((child) => (
-                    <li key={child.label}>
-                      <Link
-                        href={child.href}
-                        onClick={onClose}
-                        className="block rounded-md px-3 py-2 text-[13px] text-muted-foreground hover:text-brand hover:bg-muted transition-colors"
-                      >
-                        {child.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+              </Link>
+            );
+          })}
+        </div>
+
         <div className="p-5 border-t border-border mt-4">
           <Link
             href="/contact"

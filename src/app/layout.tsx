@@ -6,6 +6,7 @@ import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { UIProvider } from "@/components/site/ui-provider";
 import { SiteHeader } from "@/components/site/header";
+import { SponsorMarquee } from "@/components/site/sponsor-marquee";
 import { SiteFooter } from "@/components/site/footer";
 import { Modals } from "@/components/site/modals";
 import { ScrollUtilities } from "@/components/site/scroll-utilities";
@@ -82,6 +83,7 @@ export default function RootLayout({
               <ShareButton />
               <SiteHeader />
               <main className="flex-1">{children}</main>
+              <SponsorMarquee />
               <SiteFooter />
               <Modals />
             </div>

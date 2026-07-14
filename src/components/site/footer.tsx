@@ -33,7 +33,7 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto max-w-frame container-px py-14 md:py-16">
+      <div className="px-6 lg:px-10 py-14 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
           {/* Column 1 — event summary */}
           <div className="col-span-2 md:col-span-1">
@@ -41,11 +41,11 @@ export function SiteFooter() {
               <Image
                 src="/food-arabia-logo-white.png"
                 alt="Food Arabia"
-                width={40}
-                height={40}
+                width={56}
+                height={56}
               />
               <div className="leading-tight">
-                <div className="font-display font-bold text-base">Food Arabia</div>
+                <div className="font-display font-bold text-lg">Food Arabia</div>
                 <div className="text-[10px] uppercase tracking-[0.18em] text-white/50">
                   Exhibition 2026
                 </div>

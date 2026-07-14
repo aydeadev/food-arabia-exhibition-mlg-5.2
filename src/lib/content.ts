@@ -336,95 +336,50 @@ export const navItems = [
   {
     label: "Visit",
     href: "/visit",
+    hasDropdown: true,
     children: [
       { label: "Why Visit", href: "/visit" },
-      { label: "Register", href: "/visit" },
-      { label: "Who You Will Meet", href: "/visit" },
-      { label: "Sectors", href: "/sectors" },
+      { label: "What You Can Source", href: "/sectors" },
+      { label: "Exhibition Experiences", href: "/programme" },
       { label: "Venue & Travel", href: "/venue-travel" },
+      { label: "Visitor FAQ", href: "/visit" },
     ],
     feature: {
-      text: "Discover thousands of products, hundreds of exhibitors, and the latest food-industry innovations.",
+      text: "Discover thousands of products from 500+ exhibitors across 30+ countries. Free for trade professionals.",
       cta: "Register to Visit",
       href: "/visit",
+      image: "/images/hero-exhibition.png",
     },
   },
   {
     label: "Exhibit",
     href: "/exhibit",
-    children: [
-      { label: "Why Exhibit", href: "/exhibit" },
-      { label: "Stand Options", href: "/exhibit" },
-      { label: "Exhibitor Guide", href: "/exhibit" },
-      { label: "Logistics", href: "/exhibit" },
-      { label: "Book a Stand", href: "/exhibit" },
-    ],
-    feature: {
-      text: "Reach qualified trade buyers and procurement teams across MENA and beyond.",
-      cta: "Book a Stand",
-      href: "/exhibit",
-    },
+    hasDropdown: false,
   },
   {
     label: "Programme",
     href: "/programme",
-    children: [
-      { label: "Overview", href: "/programme" },
-      { label: "Themes", href: "/programme" },
-      { label: "Experiences", href: "/programme" },
-      { label: "Speakers", href: "/programme" },
-    ],
-    feature: {
-      text: "Ten conference themes spanning food safety, halal, AI, and sustainable agriculture.",
-      cta: "View Programme",
-      href: "/programme",
-    },
+    hasDropdown: false,
   },
   {
     label: "Exhibitors",
     href: "/exhibitors",
-    children: [
-      { label: "Directory", href: "/exhibitors" },
-      { label: "Browse by Sector", href: "/sectors" },
-      { label: "Country Pavilions", href: "/exhibitors" },
-    ],
-    feature: {
-      text: "Exhibitor recruitment is open. Secure your stand and reach a qualified trade audience.",
-      cta: "Explore Exhibiting",
-      href: "/exhibit",
-    },
+    hasDropdown: false,
   },
   {
     label: "Sectors",
     href: "/sectors",
-    children: [
-      { label: "All Sectors", href: "/sectors" },
-      { label: "Food & Grocery", href: "/sectors" },
-      { label: "Beverages", href: "/sectors" },
-      { label: "Processing & Packaging", href: "/sectors" },
-    ],
-    feature: {
-      text: "Eight grouped categories covering the complete food value chain.",
-      cta: "View All Sectors",
-      href: "/sectors",
-    },
+    hasDropdown: false,
   },
   {
     label: "News",
     href: "/news",
-    children: [
-      { label: "Latest News", href: "/news" },
-      { label: "Market Insights", href: "/news" },
-    ],
-    feature: {
-      text: "Updates on exhibitor recruitment, programme themes, and market insights.",
-      cta: "Read News",
-      href: "/news",
-    },
+    hasDropdown: false,
   },
   {
     label: "About",
     href: "/about",
+    hasDropdown: true,
     children: [
       { label: "About Food Arabia", href: "/about" },
       { label: "Mission & Vision", href: "/about" },
@@ -435,6 +390,7 @@ export const navItems = [
       text: `${siteConfig.eventDate} · ${siteConfig.venue}`,
       cta: "Contact the Team",
       href: "/contact",
+      image: "/images/venue.png",
     },
   },
 ] as const;
