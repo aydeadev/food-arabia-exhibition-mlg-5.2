@@ -328,3 +328,21 @@ Stage Summary:
 - All 12 home page sections verified rendering.
 - VLM: 8/10, "cleaner and less cluttered than before".
 - 14 sections identified by VLM (including header + footer).
+
+---
+Task ID: 24
+Agent: main (user-directed)
+Task: Polish home page — hero, about, stats, market opportunity, countries, button hovers.
+
+Work Log:
+- Hero: removed all buttons, bigger logo (200px), fixed rotating text (4.5s/phrase, 1s transition, fixed height container prevents underlap, smooth fade+translate)
+- About: bigger logo (180px), smooth Learn-more hover (ArrowUpRight to top-right)
+- Stats: pointy corners, red gradient glow on left, top red accent line, image fades into bg on right
+- Market Opportunity: removed MENA card, pointy corners, button right-aligned, ArrowUpRight hover
+- Countries: straight flags (not circles), no grey overlay, infinite marquee loop (60s), pauses on hover
+- Button hovers fixed globally: all arrows now use ArrowUpRight and animate to top-right corner
+
+Stage Summary:
+- Lint: passes clean.
+- All fixes verified via computed styles (border-radius: 0px, button justify-end, logo 180x180).
+- VLM confirmed flags are straight rectangles with names below in continuous loop.
