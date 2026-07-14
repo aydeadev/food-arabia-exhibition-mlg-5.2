@@ -11,6 +11,7 @@ import { ExhibitorDirectoryModal } from "@/components/site/forms/exhibitor-direc
 import { NewsArticleModal } from "@/components/site/forms/news-article-modal";
 import { ProgrammeModal } from "@/components/site/forms/programme-modal";
 import { AdminDashboardModal } from "@/components/site/forms/admin-dashboard-modal";
+import { FloorPlanModal } from "@/components/site/forms/floor-plan-modal";
 
 export function Modals() {
   const { activeModal, closeModal } = useUI();
@@ -37,6 +38,7 @@ export function Modals() {
       />
       <ProgrammeModal open={kind === "programme"} onClose={closeModal} />
       <AdminDashboardModal open={kind === "admin"} onClose={closeModal} />
+      <FloorPlanModal open={kind === "floor-plan"} onClose={closeModal} />
     </>
   );
 }

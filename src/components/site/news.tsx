@@ -49,7 +49,7 @@ export function News() {
                   src={item.image}
                   alt={item.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 33vw, 400px"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   priority={i === 0}
                 />

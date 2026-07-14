@@ -32,22 +32,25 @@ export function ProgrammePreview() {
             </div>
             <div className="grid sm:grid-cols-2 gap-3">
               {programmeThemes.map((theme, i) => (
-                <div
+                <button
                   key={theme.id}
-                  className="group flex items-center justify-between rounded-lg border border-border bg-card p-4 hover:border-brand/40 hover:shadow-sm transition-all"
+                  onClick={() => openModal("programme")}
+                  className="group relative flex items-center justify-between rounded-lg border border-border bg-card p-4 hover:border-brand/40 hover:shadow-md hover:-translate-y-0.5 transition-all text-left overflow-hidden"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="font-display text-sm font-bold text-brand/70 tabular-nums">
+                  {/* left accent bar */}
+                  <span className="absolute left-0 top-0 bottom-0 w-1 bg-brand scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300" />
+                  <div className="flex items-center gap-3 min-w-0 pl-1">
+                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-brand/8 text-brand font-display text-[11px] font-bold tabular-nums group-hover:bg-brand group-hover:text-white transition-colors">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-sm font-medium text-ink leading-snug">
+                    <span className="text-sm font-medium text-ink leading-snug group-hover:text-brand transition-colors">
                       {theme.name}
                     </span>
                   </div>
-                  <span className="flex-shrink-0 ml-2 text-[10px] font-semibold text-muted-foreground bg-muted rounded-full px-2 py-0.5">
-                    {theme.count} sessions
+                  <span className="flex-shrink-0 ml-2 text-[10px] font-semibold text-muted-foreground bg-muted group-hover:bg-brand/10 group-hover:text-brand rounded-full px-2 py-0.5 transition-colors">
+                    {theme.count}
                   </span>
-                </div>
+                </button>
               ))}
             </div>
           </div>

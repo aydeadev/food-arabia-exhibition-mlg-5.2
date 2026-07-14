@@ -12,6 +12,7 @@ type ModalKind =
   | "news"
   | "programme"
   | "admin"
+  | "floor-plan"
   | null;
 
 interface ModalState {

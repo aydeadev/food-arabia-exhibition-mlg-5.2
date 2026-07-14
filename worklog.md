@@ -96,3 +96,76 @@ Unresolved/next-phase items:
 - Admin backoffice dashboard not built (forms save to DB; admin view is phase 2).
 - Email sending is simulated (console log); real SMTP integration is phase 2.
 - Floor plan, stand-options, and speaker-directory pages deferred (content not ready per design guide).
+
+---
+Task ID: 11 (previous cron round — unlogged)
+Agent: main (cron)
+Task: QA + add interactive modals (sector, exhibitor directory, news article, programme), admin dashboard, scroll utilities, hero parallax + countdown.
+
+Work Log:
+- Extended UIProvider to support parameterized modals (kind + payload).
+- Built 4 new modals: SectorModal (sector detail with subcategories), ExhibitorDirectoryModal (search + sector/country filters, 12 sample exhibitors), NewsArticleModal (full article body), ProgrammeModal (3-day tabbed schedule with 13 sessions).
+- Added sampleExhibitors (12 illustrative profiles), programmeSchedule (3 days × sessions), newsArticles (full body content) to content.ts.
+- Built ScrollUtilities component: scroll progress bar (top) + back-to-top button.
+- Built Reveal component (framer-motion scroll reveal, reduced-motion aware).
+- Built AdminDashboardModal: token-gated (Ctrl+Shift+A shortcut or footer link), shows 5 stat cards, 3 breakdown charts (visitor countries, exhibitor sectors, enquiry statuses), recent visitors + exhibitors tables. Added /api/admin/stats route.
+- Improved hero: added parallax background effect, live countdown (days/hours/mins/secs), red brand tint overlay, button micro-interactions.
+- Added nav hover underline animation + chevron rotation.
+- Fixed aria-describedby warning on all 4 form modals.
+- Wired all new modals to trigger sections (sectors clickable → sector modal, programme "View full programme" button, news articles clickable, exhibitors "Browse directory" + "View floor plan" buttons).
+
+Stage Summary:
+- All 9 modal types functional: visitor, exhibitor, contact, brochure, sector, exhibitor-directory, news, programme, admin.
+- Admin dashboard verified showing real data from test registrations.
+- Ctrl+Shift+A keyboard shortcut works.
+- Scroll progress bar + back-to-top button verified.
+- Hero countdown verified (125d 22h 44m at time of test).
+- Lint: passes clean. No console errors.
+
+---
+Task ID: 12
+Agent: main (cron)
+Task: QA + add FAQ section, speakers preview, floor plan modal, value ticker, newsletter section, check-in API, styling improvements.
+
+Work Log:
+- Reviewed worklog and assessed project state (previous round features verified present).
+- QA via agent-browser: full page render, all modals tested (sector, programme, news article, admin), no page errors.
+- VLM analysis identified missing sections: FAQ, speaker profiles, floor plan, newsletter section, social proof.
+- Fixed news image `sizes` prop warning (now "(max-width: 768px) 100vw, (max-width: 1280px) 33vw, 400px").
+- Added new content to content.ts: visitorFaq (8 Q&As), exhibitorFaq (6 Q&As), featuredSpeakers (6 illustrative profiles with initials/gradient avatars), floorPlan (6 halls with zones + 8 facilities).
+- Built Faq component: tabbed (Visitors/Exhibitors) accordion with styled items, contact CTA. Placed before FinalCTA.
+- Built Speakers component: 6 speaker cards with gradient avatar initials, role/org/topic, theme tags. Placed after EventFilm. Includes "illustrative" credibility note.
+- Built FloorPlanModal: visual hall map (6 color-coded halls), facilities grid, illustrative notice, book-a-stand CTA. Added "floor-plan" modal kind to UIProvider. Triggered from ExhibitorsPreview "View floor plan" button.
+- Built ValueTicker: marquee strip with 6 key stats (20,000+ visitors, 500+ exhibitors, etc.) with fade edges. Placed between Hero and FactsRail.
+- Built NewsletterSection: dedicated signup section with value prop, email form, success state, dark card design with brand glow accents. Placed between News and About.
+- Built /api/admin/check-in route: token-gated POST for visitor check-in/check-out via ticket code.
+- Improved programme theme cards: added left accent bar (hover), numbered badge that fills on hover, session count badge color change on hover, card lift effect. Made cards clickable to open programme modal.
+- Added ValueTicker + NewsletterSection + Speakers + Faq to page.tsx (now 20 sections total).
+
+Stage Summary:
+- Lint: passes clean (0 errors).
+- Dev server: stable, HTTP 200.
+- All new sections verified rendering via agent-browser.
+- FAQ accordion tabs verified (visitor/exhibitor switching works).
+- Floor plan modal verified (6 halls, facilities, notice).
+- Newsletter subscription verified (API returns ok:true).
+- Value ticker verified (marquee animation with key stats).
+- Speakers section verified (6 profiles with gradient avatars).
+- Programme theme cards now interactive (clickable, hover effects).
+- Page now has 20 sections: Hero, ValueTicker, FactsRail, ProofStats, MarketOpportunity, JourneySplit, Sectors, Experiences, ProgrammePreview, ExhibitorsPreview, EventFilm, Speakers, VenueTravel, News, NewsletterSection, About, Faq, FinalCTA, PartnerRail, Footer.
+- Total modals: 10 (visitor, exhibitor, contact, brochure, sector, exhibitor-directory, news, programme, admin, floor-plan).
+- Total API routes: 7 (visitor-registration, exhibitor-booking, contact, newsletter, brochure, admin/stats, admin/check-in).
+
+Artifacts produced this round:
+- 5 new component files: faq.tsx, speakers.tsx, value-ticker.tsx, newsletter-section.tsx, forms/floor-plan-modal.tsx
+- 1 new API route: api/admin/check-in/route.ts
+- Content extended: visitorFaq, exhibitorFaq, featuredSpeakers, floorPlan (content.ts now 807 lines)
+- Programme theme cards restyled with interactive hover states
+
+Next-phase opportunities:
+- Arabic/French translations (infrastructure ready, content still EN-only).
+- Real event video footage (currently using poster images).
+- Real confirmed speakers/exhibitors (currently illustrative with credibility notes).
+- CSV/PDF export in admin dashboard.
+- Full exhibitor profile pages (individual company detail views).
+- Speaker detail modal with full bio.

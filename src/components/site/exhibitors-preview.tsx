@@ -92,6 +92,13 @@ export function ExhibitorsPreview() {
               </Button>
               <Button
                 variant="ghost"
+                onClick={() => openModal("floor-plan")}
+                className="text-white/70 hover:text-white hover:bg-white/10 font-medium"
+              >
+                View floor plan
+              </Button>
+              <Button
+                variant="ghost"
                 onClick={() => openModal("brochure")}
                 className="text-white/70 hover:text-white hover:bg-white/10 font-medium"
               >

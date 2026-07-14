@@ -648,3 +648,160 @@ export const newsArticles: Record<string, {
     ],
   },
 };
+
+/**
+ * Visitor FAQ — common questions about attending the exhibition.
+ * Per execution blueprint §12.6: practical topics visitors need answered.
+ */
+export const visitorFaq = [
+  {
+    q: "Who can attend Food Arabia Exhibition?",
+    a: "Food Arabia is a trade-only event. Access is restricted to industry professionals including importers, exporters, distributors, retailers, hospitality buyers, food manufacturers, procurement managers, investors, and government trade officials. The event is not open to the general public.",
+  },
+  {
+    q: "Is there a registration fee for visitors?",
+    a: "Visitor registration is free for qualified trade and industry professionals. You must register in advance and present your entry ticket (with QR code) at the venue. On-site registration is available but may involve waiting times.",
+  },
+  {
+    q: "What documents do I need to bring?",
+    a: "Bring your printed or digital entry ticket with the QR code, plus a valid photo ID matching your registration name. Trade professionals may be asked to present a business card or proof of industry affiliation.",
+  },
+  {
+    q: "Can I get a visa invitation letter?",
+    a: "The organising team can provide invitation letters for confirmed registrants to support visa applications. Visa support does not guarantee issuance — please check requirements with your local Algerian consulate well in advance of the event.",
+  },
+  {
+    q: "Are there age restrictions for visitors?",
+    a: "Yes. Food Arabia is a trade-only event and visitors under 18 are not admitted, including infants and children. This policy is strictly enforced.",
+  },
+  {
+    q: "What are the opening hours?",
+    a: "The exhibition is open daily from 10:00 to 18:00 across all three event days. The conference programme runs in parallel with dedicated session rooms. Last entry is at 17:00.",
+  },
+  {
+    q: "Is the venue accessible for wheelchair users?",
+    a: "Yes. Palais des Expositions is fully accessible for wheelchair users with ramps, lifts, and accessible restrooms. Dedicated parking spaces are available near the main entrance. Contact the team in advance for any specific accessibility needs.",
+  },
+  {
+    q: "Can I take photographs at the exhibition?",
+    a: "Photography for personal social media use is generally permitted. However, photography of individual stands or products may require the exhibitor's permission. Commercial photography and filming require press accreditation.",
+  },
+] as const;
+
+/**
+ * Exhibitor FAQ — common questions about exhibiting.
+ */
+export const exhibitorFaq = [
+  {
+    q: "What stand options are available?",
+    a: "We offer three main stand types: Space Only (raw floor space for custom builds), Shell Scheme (pre-built modular stand with walls, fascia, lighting, and carpet), and Pavilion participation (national or regional group stands within a dedicated zone). Each option has minimum area requirements.",
+  },
+  {
+    q: "What is included in a Shell Scheme stand?",
+    a: "Shell scheme stands include white partition walls (2.5m height), a fascia board with your company name, basic lighting, carpet, a counter, and a power socket. Additional furniture, AV equipment, and customisation can be ordered via the exhibitor manual.",
+  },
+  {
+    q: "How do I book a stand?",
+    a: "Submit a booking enquiry through the Book a Stand form on this site. Our team will respond within 2 business days with available locations, pricing, and a contract. Stand allocation is confirmed upon signed contract and deposit payment.",
+  },
+  {
+    q: "What are the key deadlines for exhibitors?",
+    a: "Key deadlines include: early-bird booking discount, stand design submission for approval, freight and shipping cut-off, visa support request deadline, and exhibitor badge registration. The full timeline is included in the exhibitor manual provided after booking confirmation.",
+  },
+  {
+    q: "Can I get help with shipping and customs?",
+    a: "Yes. An official freight forwarder handles all exhibition shipments including customs clearance. Exhibitors must use the official forwarder for deliveries to the venue. Full shipping instructions and contact details are in the exhibitor manual.",
+  },
+  {
+    q: "Are there sponsorship opportunities?",
+    a: "Yes. Platinum, Gold, and Silver sponsorship packages are available, offering enhanced visibility including branding, speaking slots, and digital promotion. Contact the team via the Contact form with 'Sponsorship' as the inquiry type for the sponsorship prospectus.",
+  },
+] as const;
+
+/**
+ * Featured speakers — illustrative profiles for the pre-launch state.
+ * Per design guide §23: speakers must be confirmed before publication.
+ * These are clearly labeled as illustrative and will be replaced.
+ */
+export const featuredSpeakers = [
+  {
+    id: "sp-01",
+    name: "Dr. Amina Khaled",
+    role: "Food Safety Director",
+    organization: "Regional Food Safety Authority",
+    topic: "Opening keynote: The future of food safety in MENA",
+    theme: "food-safety",
+    initials: "AK",
+  },
+  {
+    id: "sp-02",
+    name: "Prof. Elena Rossi",
+    role: "Professor of Food Technology",
+    organization: "European Institute of Food Science",
+    topic: "AI in food processing and quality control",
+    theme: "ai-food",
+    initials: "ER",
+  },
+  {
+    id: "sp-03",
+    name: "Eng. Yusuf Rahman",
+    role: "Head of Cold Chain Solutions",
+    organization: "Gulf Logistics Group",
+    topic: "Cold-chain integrity in hot climates",
+    theme: "supply-chain",
+    initials: "YR",
+  },
+  {
+    id: "sp-04",
+    name: "Dr. Omar Saleh",
+    role: "Trade Economist",
+    organization: "MENA Trade Research Institute",
+    topic: "MENA food import outlook 2027",
+    theme: "investment",
+    initials: "OS",
+  },
+  {
+    id: "sp-05",
+    name: "Marc Dubois",
+    role: "HACCP Consultant",
+    organization: "International Food Safety Associates",
+    topic: "HACCP implementation for small producers",
+    theme: "food-safety",
+    initials: "MD",
+  },
+  {
+    id: "sp-06",
+    name: "Dr. Leila Ben Salah",
+    role: "Halal Certification Expert",
+    organization: "Regional Halal Standards Board",
+    topic: "Harmonising halal certification across borders",
+    theme: "halal",
+    initials: "LB",
+  },
+] as const;
+
+/**
+ * Floor plan zones — illustrative hall layout for the floor plan modal.
+ * Per execution blueprint §4.3: floor plan is conditional on confirmed allocation.
+ * This is clearly labeled as an illustrative layout.
+ */
+export const floorPlan = {
+  halls: [
+    { id: "hall-a", name: "Hall A — Food & Grocery", sectors: ["Food & Grocery", "Fresh, Organic & Healthy"], color: "amber", area: "4,200 sqm" },
+    { id: "hall-b", name: "Hall B — Beverages", sectors: ["Beverages"], color: "teal", area: "2,800 sqm" },
+    { id: "hall-c", name: "Hall C — Dairy & Meat", sectors: ["Dairy & Cheese", "Meat, Poultry & Halal"], color: "red", area: "3,500 sqm" },
+    { id: "hall-d", name: "Hall D — Bakery & Ingredients", sectors: ["Bakery, Confectionery & Snacks", "Ingredients"], color: "orange", area: "3,100 sqm" },
+    { id: "hall-e", name: "Hall E — Processing & Packaging", sectors: ["Processing, Packaging & Cold Chain"], color: "stone", area: "5,600 sqm" },
+    { id: "hall-f", name: "Hall F — Conference & Innovation", sectors: ["Conference Programme", "Innovation Showcase"], color: "brand", area: "1,900 sqm" },
+  ],
+  facilities: [
+    "Main entrance & registration",
+    "VIP buyer lounge",
+    "Business matchmaking area",
+    "Press & media center",
+    "Prayer rooms",
+    "Cafés & networking zones",
+    "Accessibility services desk",
+    "Cloakroom",
+  ],
+} as const;
