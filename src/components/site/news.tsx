@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { newsItems } from "@/lib/content";
@@ -28,13 +29,13 @@ export function News() {
             align="left"
             className="!mb-0"
           />
-          <a
-            href="#news"
+          <Link
+            href="/news"
             className="group inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-dark"
           >
             View all news
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </a>
+          </Link>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">

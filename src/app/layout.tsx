@@ -4,6 +4,12 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/site/theme-provider";
+import { UIProvider } from "@/components/site/ui-provider";
+import { SiteHeader } from "@/components/site/header";
+import { SiteFooter } from "@/components/site/footer";
+import { Modals } from "@/components/site/modals";
+import { ScrollUtilities } from "@/components/site/scroll-utilities";
+import { ShareButton } from "@/components/site/share-button";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -70,7 +76,16 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          {children}
+          <UIProvider>
+            <div className="min-h-screen flex flex-col bg-background">
+              <ScrollUtilities />
+              <ShareButton />
+              <SiteHeader />
+              <main className="flex-1">{children}</main>
+              <SiteFooter />
+              <Modals />
+            </div>
+          </UIProvider>
           <Toaster />
           <SonnerToaster position="top-center" richColors />
         </ThemeProvider>

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Check, Users, Briefcase } from "lucide-react";
 import { visitorBenefits, exhibitorBenefits } from "@/lib/content";
@@ -81,13 +82,12 @@ export function JourneySplit() {
                   Register to Visit
                   <ArrowRight className="ml-1.5 h-4 w-4" />
                 </Button>
-                <Button
-                  variant="outline"
-                  asChild
-                  className="border-border text-ink hover:bg-muted font-medium"
+                <Link
+                  href="/sectors"
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-ink hover:bg-muted transition-colors"
                 >
-                  <a href="#sectors">What you can source</a>
-                </Button>
+                  What you can source
+                </Link>
               </div>
             </div>
           </div>

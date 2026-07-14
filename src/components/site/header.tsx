@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   Menu,
   X,
@@ -32,6 +33,8 @@ export function SiteHeader() {
   const [openMenu, setOpenMenu] = React.useState<string | null>(null);
   const { openModal, language, setLanguage } = useUI();
   const closeTimeout = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   React.useEffect(() => {
     const onScroll = () => {
@@ -44,9 +47,9 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // solid on inner pages would be ideal, but we are single-route; treat
-  // the header as transparent at the very top of home and solid after scroll.
-  const solid = scrolled || !atTop;
+  // On the home page, the header is transparent at the very top (over the hero)
+  // and becomes solid after scrolling. On all inner pages, it's always solid.
+  const solid = !isHome || scrolled || !atTop;
 
   const handleMenuEnter = (label: string) => {
     if (closeTimeout.current) clearTimeout(closeTimeout.current);
@@ -133,7 +136,7 @@ export function SiteHeader() {
           )}
         >
           <Link
-            href="#top"
+            href="/"
             className="flex items-center gap-3 group"
             aria-label="Food Arabia Exhibition home"
           >
@@ -329,13 +332,8 @@ function MegaMenu({
             </p>
             <Button
               size="sm"
-              onClick={() => {
-                if (item.feature.href === "#register") openModal("visitor");
-                else if (item.feature.href === "#book-stand") openModal("exhibitor");
-                else if (item.feature.href === "#contact") openModal("contact");
-              }}
+              asChild
               className="w-full bg-brand text-white hover:bg-brand-dark text-[13px] font-semibold"
-              asChild={false}
             >
               <Link href={item.feature.href} className="flex items-center justify-center gap-1.5">
                 {item.feature.cta}
@@ -449,7 +447,7 @@ function MobileNav({ onClose }: { onClose: () => void }) {
         </Accordion>
         <div className="p-5 border-t border-border mt-4">
           <Link
-            href="#contact"
+            href="/contact"
             onClick={onClose}
             className="block text-sm font-medium text-ink hover:text-brand"
           >
