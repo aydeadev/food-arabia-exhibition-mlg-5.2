@@ -2,28 +2,24 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { siteConfig } from "@/lib/content";
-import { useUI } from "@/components/site/ui-provider";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export function AboutStrip() {
-  const { openModal } = useUI();
   return (
     <section className="py-16 md:py-20 bg-background">
       <div className="px-6 lg:px-10">
         <div className="mx-auto max-w-5xl">
           <div className="grid md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center">
-            {/* Logo */}
+            {/* Logo — much bigger */}
             <div className="flex justify-center md:justify-start">
               <div className="flex flex-col items-center">
                 <Image
                   src="/food-arabia-logo-red.png"
                   alt="Food Arabia Exhibition"
-                  width={100}
-                  height={100}
+                  width={180}
+                  height={180}
                 />
-                <div className="mt-2 text-[11px] uppercase tracking-[0.2em] font-semibold text-brand">
+                <div className="mt-3 text-[13px] uppercase tracking-[0.2em] font-semibold text-brand">
                   Exhibition 2026
                 </div>
               </div>
@@ -46,16 +42,15 @@ export function AboutStrip() {
                 three focused days of sourcing, networking, and innovation.
               </p>
               <div className="mt-5">
-                <Button
-                  variant="ghost"
-                  asChild
-                  className="text-brand hover:text-brand-dark hover:bg-brand/5 font-medium p-0 h-auto"
+                <a
+                  href="/about"
+                  className="group inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-brand transition-colors"
                 >
-                  <a href="/about" className="flex items-center gap-1">
-                    Learn more about the event
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                </Button>
+                  Learn more about the event
+                  <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                    <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand" />
+                  </span>
+                </a>
               </div>
             </div>
           </div>

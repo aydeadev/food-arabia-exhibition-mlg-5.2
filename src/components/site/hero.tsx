@@ -3,9 +3,6 @@
 import * as React from "react";
 import Image from "next/image";
 import { siteConfig } from "@/lib/content";
-import { useUI } from "@/components/site/ui-provider";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Download } from "lucide-react";
 
 const rotatingPhrases = [
   "Connecting the food value chain",
@@ -35,23 +32,29 @@ function useCountdown(targetISO: string) {
 }
 
 export function Hero() {
-  const { openModal } = useUI();
   const countdown = useCountdown(siteConfig.eventDateISO);
   const [phraseIndex, setPhraseIndex] = React.useState(0);
+  const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Slower rotation — 4.5s per phrase for a cinematic feel
+  React.useEffect(() => {
+    if (!mounted) return;
     const id = setInterval(() => {
       setPhraseIndex((i) => (i + 1) % rotatingPhrases.length);
-    }, 3500);
+    }, 4500);
     return () => clearInterval(id);
-  }, []);
+  }, [mounted]);
 
   return (
     <section
       id="top"
       className="relative min-h-[100svh] w-full overflow-hidden bg-ink flex flex-col"
     >
-      {/* Background image (poster for video) */}
+      {/* Background image */}
       <div className="absolute inset-0">
         <Image
           src="/images/hero-exhibition.png"
@@ -66,76 +69,54 @@ export function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(20,19,15,0.5) 0%, rgba(20,19,15,0.55) 50%, rgba(20,19,15,0.85) 100%)",
+              "linear-gradient(180deg, rgba(20,19,15,0.55) 0%, rgba(20,19,15,0.6) 50%, rgba(20,19,15,0.85) 100%)",
           }}
           aria-hidden
         />
       </div>
 
-      {/* Center — rotating phrases */}
-      <div className="relative z-10 flex-1 flex items-center justify-center px-6">
-        <div className="text-center max-w-4xl">
-          {/* Brand mark */}
-          <div className="mb-8 animate-soft-rise">
-            <Image
-              src="/food-arabia-logo-white.png"
-              alt="Food Arabia Exhibition"
-              width={120}
-              height={120}
-              className="mx-auto"
-              priority
-            />
-          </div>
+      {/* Center — big logo + rotating phrases */}
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6">
+        {/* Big logo */}
+        <div
+          className={`mb-10 transition-all duration-1000 ${
+            mounted ? "opacity-100 scale-100" : "opacity-0 scale-90"
+          }`}
+        >
+          <Image
+            src="/food-arabia-logo-white.png"
+            alt="Food Arabia Exhibition"
+            width={200}
+            height={200}
+            priority
+          />
+        </div>
 
-          {/* Rotating phrases */}
-          <div className="relative h-[80px] md:h-[100px] overflow-hidden">
-            {rotatingPhrases.map((phrase, i) => (
-              <h1
+        {/* Rotating phrases — fixed height container to prevent underlap */}
+        <div className="relative h-[60px] md:h-[80px] w-full max-w-3xl flex items-center justify-center overflow-hidden">
+          {rotatingPhrases.map((phrase, i) => {
+            const isActive = i === phraseIndex;
+            const isPrev = i < phraseIndex || (i === rotatingPhrases.length - 1 && phraseIndex === 0);
+            return (
+              <p
                 key={i}
-                className={`font-display font-bold text-white absolute inset-0 flex items-center justify-center text-balance transition-all duration-700 ${
-                  i === phraseIndex
-                    ? "opacity-100 translate-y-0"
-                    : i < phraseIndex
-                      ? "opacity-0 -translate-y-8"
-                      : "opacity-0 translate-y-8"
-                }`}
+                className="font-display font-bold text-white absolute inset-0 flex items-center justify-center text-center text-balance transition-all duration-1000 ease-in-out"
                 style={{
-                  fontSize: "clamp(1.5rem, 4vw, 3rem)",
-                  lineHeight: 1.1,
+                  fontSize: "clamp(1.25rem, 3.5vw, 2.5rem)",
+                  lineHeight: 1.2,
                   letterSpacing: "-0.02em",
+                  opacity: isActive ? 1 : 0,
+                  transform: isActive
+                    ? "translateY(0)"
+                    : isPrev
+                      ? "translateY(-30px)"
+                      : "translateY(30px)",
                 }}
               >
                 {phrase}
-              </h1>
-            ))}
-          </div>
-
-          {/* CTA buttons */}
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center animate-soft-rise" style={{ animationDelay: "0.3s" }}>
-            <Button
-              size="lg"
-              onClick={() => openModal("visitor")}
-              className="bg-brand text-white hover:bg-brand-dark font-semibold shadow-lg shadow-brand/20"
-            >
-              Register to Visit
-              <ArrowRight className="ml-1.5 h-4 w-4" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => openModal("exhibitor")}
-              className="border-white/30 bg-white/5 text-white hover:bg-white hover:text-ink backdrop-blur-sm font-semibold"
-            >
-              Book a Stand
-            </Button>
-            <button
-              onClick={() => openModal("brochure")}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-white/70 hover:text-white transition-colors px-2 py-2"
-            >
-              <Download className="h-4 w-4" />
-              Download Brochure
-            </button>
-          </div>
+              </p>
+            );
+          })}
         </div>
       </div>
 

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { ArrowUpRight, Users, ArrowRight } from "lucide-react";
+import { ArrowUpRight, Users } from "lucide-react";
 import { sectors } from "@/lib/content";
 import { SectionHeading } from "@/components/site/section-heading";
 import { useUI } from "@/components/site/ui-provider";
@@ -90,21 +90,24 @@ export function Sectors() {
 
           {/* Action buttons */}
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Button
+            <button
               onClick={() => openModal("exhibitor-directory")}
-              variant="outline"
-              className="group border-ink/20 text-ink hover:border-brand hover:text-brand hover:bg-transparent font-medium px-6"
+              className="group inline-flex items-center gap-2 rounded-lg border border-ink/20 px-5 py-2.5 text-sm font-medium text-ink hover:border-brand hover:text-brand hover:bg-transparent transition-colors"
             >
               Browse Exhibitor Directory
-              <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-            <Button
+              <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </button>
+            <button
               onClick={() => openModal("exhibitor")}
-              className="group bg-brand text-white hover:bg-brand-dark font-semibold px-6"
+              className="group inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark transition-colors"
             >
               Exhibit in Your Sector
-              <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Button>
+              <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </button>
           </div>
         </div>
       </div>

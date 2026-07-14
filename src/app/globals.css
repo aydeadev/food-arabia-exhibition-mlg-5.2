@@ -210,6 +210,13 @@
   .animate-marquee:hover {
     animation-play-state: paused;
   }
+  @keyframes marquee-slow {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee-slow {
+    animation: marquee-slow 60s linear infinite;
+  }
   @keyframes marquee-rtl {
     0% { transform: translateX(-50%); }
     100% { transform: translateX(0); }

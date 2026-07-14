@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { ArrowRight, Users, Briefcase, Mic2 } from "lucide-react";
+import { ArrowUpRight, Users, Briefcase, Mic2 } from "lucide-react";
 import { visitorBenefits, exhibitorBenefits } from "@/lib/content";
 import { useUI } from "@/components/site/ui-provider";
 import { cn } from "@/lib/utils";
@@ -128,7 +128,9 @@ export function JourneySplit() {
                     )}
                   >
                     {card.cta}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover/cta:translate-x-0.5" />
+                    <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                      <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+                    </span>
                   </button>
                 </div>
               </div>

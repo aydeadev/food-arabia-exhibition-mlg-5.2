@@ -2,10 +2,9 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { Plus, Minus, ArrowRight } from "lucide-react";
+import { Plus, Minus, ArrowUpRight } from "lucide-react";
 import { marketOpportunity } from "@/lib/content";
 import { useUI } from "@/components/site/ui-provider";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function MarketOpportunity() {
@@ -17,9 +16,9 @@ export function MarketOpportunity() {
       <div className="px-6 lg:px-10">
         <div className="mx-auto max-w-6xl">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-            {/* Left — large image */}
+            {/* Left — large image (pointy corners, no MENA card) */}
             <div className="relative">
-              <div className="relative aspect-[4/5] lg:aspect-[3/4] rounded-2xl overflow-hidden">
+              <div className="relative aspect-[4/5] lg:aspect-[3/4] overflow-hidden">
                 <Image
                   src="/images/market-opportunity.png"
                   alt="Food Arabia market opportunity"
@@ -27,13 +26,6 @@ export function MarketOpportunity() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-              </div>
-              {/* Floating accent — stat card */}
-              <div className="absolute -bottom-5 -right-5 md:right-8 bg-card border border-border rounded-xl shadow-xl p-4 md:p-5 max-w-[200px]">
-                <div className="font-display text-2xl md:text-3xl font-bold text-brand">MENA</div>
-                <div className="text-[11px] text-muted-foreground mt-1 leading-snug">
-                  One of the world&apos;s fastest-growing food import &amp; consumption markets.
-                </div>
               </div>
             </div>
 
@@ -96,15 +88,17 @@ export function MarketOpportunity() {
                 })}
               </div>
 
-              {/* CTA */}
-              <div className="mt-8">
-                <Button
+              {/* CTA — aligned right with arrow hover */}
+              <div className="mt-8 flex justify-end">
+                <button
                   onClick={() => openModal("exhibitor")}
-                  className="bg-ink text-white hover:bg-brand font-semibold group"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand transition-colors"
                 >
                   Explore Exhibiting
-                  <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Button>
+                  <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                    <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </button>
               </div>
             </div>
           </div>

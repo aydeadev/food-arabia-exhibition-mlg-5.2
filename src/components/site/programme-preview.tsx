@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { ArrowRight, Calendar, Clock, Mic2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Calendar, Clock, Mic2 } from "lucide-react";
 import { programmeThemes, programmeFormats, siteConfig } from "@/lib/content";
 import { useUI } from "@/components/site/ui-provider";
 import { Button } from "@/components/ui/button";
@@ -88,13 +88,15 @@ export function ProgrammePreview() {
                 </span>
               </div>
 
-              <Button
+              <button
                 onClick={() => openModal("programme")}
-                className="bg-brand text-white hover:bg-brand-dark font-semibold"
+                className="group inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark transition-colors"
               >
                 View Full Programme
-                <ArrowRight className="ml-1.5 h-4 w-4" />
-              </Button>
+                <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                  <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </button>
             </div>
           </div>
         </div>
@@ -134,7 +136,9 @@ export function BrochureBanner() {
                 className="group inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark transition-colors"
               >
                 Download Event Brochure
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                  <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
               </button>
             </div>
           </div>

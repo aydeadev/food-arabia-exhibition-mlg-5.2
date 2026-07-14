@@ -54,7 +54,6 @@ function AnimatedNumber({ value }: { value: string }) {
   );
 }
 
-// Images that swap in the media panel
 const swapImages = [
   { src: "/images/experiences/conference.png", label: "Conference" },
   { src: "/images/experiences/demonstrations.png", label: "Live Demos" },
@@ -73,13 +72,31 @@ export function ProofStats() {
   }, []);
 
   return (
-    <section className="py-20 md:py-28 bg-ink text-white overflow-hidden">
-      <div className="px-6 lg:px-10">
+    <section className="relative py-20 md:py-28 bg-ink text-white overflow-hidden">
+      {/* Creative background — red gradient glow on left side */}
+      <div
+        className="absolute inset-0 opacity-25"
+        style={{
+          background:
+            "radial-gradient(ellipse at 15% 50%, rgba(192,0,0,0.4), transparent 50%)",
+        }}
+        aria-hidden
+      />
+      {/* Subtle top red accent line */}
+      <div
+        className="absolute top-0 left-0 right-0 h-px"
+        style={{
+          background: "linear-gradient(90deg, transparent, rgba(192,0,0,0.5), transparent)",
+        }}
+        aria-hidden
+      />
+
+      <div className="relative px-6 lg:px-10">
         <div className="mx-auto max-w-6xl">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left — media */}
+            {/* Left — media (pointy corners, fades into background on right) */}
             <div className="relative">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
+              <div className="relative aspect-[4/3] overflow-hidden">
                 {swapImages.map((img, i) => (
                   <Image
                     key={i}
@@ -92,7 +109,14 @@ export function ProofStats() {
                     }`}
                   />
                 ))}
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+                {/* Fade into background on the right side */}
+                <div
+                  className="absolute inset-y-0 right-0 w-1/3 pointer-events-none"
+                  style={{
+                    background: "linear-gradient(to right, transparent, #14130F)",
+                  }}
+                  aria-hidden
+                />
               </div>
               {/* Indicator dots */}
               <div className="flex justify-center gap-2 mt-4">
@@ -124,11 +148,11 @@ export function ProofStats() {
                 Figures below are organiser targets for the inaugural edition.
               </p>
 
-              <div className="grid grid-cols-2 gap-px bg-white/10 rounded-xl overflow-hidden border border-white/10">
+              <div className="grid grid-cols-2 gap-px bg-white/10 overflow-hidden border border-white/10">
                 {proofStats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="bg-ink p-5 md:p-6 hover:bg-white/[0.03] transition-colors"
+                    className="bg-ink p-5 md:p-6 hover:bg-brand/5 transition-colors"
                   >
                     <div className="font-display text-3xl md:text-4xl font-bold text-white tracking-tight">
                       <AnimatedNumber value={stat.value} />
