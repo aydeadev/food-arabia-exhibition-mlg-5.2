@@ -301,3 +301,30 @@ Stage Summary:
 - Sponsor marquee: 10 placeholders, 50s loop, pauses on hover, fade edges.
 - Mega-menu right column: background image + dark gradient + text + CTA.
 - Active page state: current nav item highlighted in brand color.
+
+---
+Task ID: 23
+Agent: main (user-directed)
+Task: Major home page redesign — hero, about, stats, market, countries, sectors, journey, programme, news, newsletter, quotes.
+
+Work Log:
+- Bigger logos: header 72/80px (was 56/64), footer 96px (was 56), mobile 56px (was 48)
+- Hero: fullscreen bg, centered logo + 4 rotating phrases (3.5s fade), countdown bottom with date left/venue right
+- About strip (new): logo + "Exhibition 2026", short about text, replaces ValueTicker + FactsRail
+- Stats: left swapping media (4 images, 3s), right 4 animated counters, dark bg
+- Market opportunity: image-led layout with floating MENA card, accordion benefits with +/- icons
+- Countries section (new): pausing flag loop (1.8s per flag), flag emojis in circles, dots
+- Sectors: image-based cards with participant counts, hover zoom + explore label, redesigned modal with image header + counts
+- Choose your path: 3 cards (Visit/Exhibit/Speak), image tops, colored CTAs
+- Programme: image + play button, theme chips, meta row, full-width brochure banner below
+- News: hero article (2/3) + vertical card (1/3) + remaining cards row
+- Final CTA: newsletter subscription with email input + subscribe button, success state
+- Quotes section (new): image left (swapping) + quote right (auto-rotating), stars, dots, arrows
+- Sponsor marquee: added "Become a partner" link with hover arrow
+- Removed: ValueTicker, FactsRail, ExhibitorsPreview, PartnerRail
+
+Stage Summary:
+- Lint: passes clean.
+- All 12 home page sections verified rendering.
+- VLM: 8/10, "cleaner and less cluttered than before".
+- 14 sections identified by VLM (including header + footer).
