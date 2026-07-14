@@ -1,0 +1,1427 @@
+     1→     1→# Food Arabia Exhibition Website Design Guide
+     2→     2→
+     3→     3→## 1. Purpose of This Document
+     4→     4→
+     5→     5→This document is the master design planning guide for the Food Arabia Exhibition website.
+     6→     6→
+     7→     7→It is intentionally written as a professional design brief and experience guide, not as a direct interpretation of the client document. The client document is treated as a raw content source only. It may contain useful topics, rough page ideas, and possible data categories, but it must not define the standard of the website, the user experience strategy, the information hierarchy, the tone of communication, or the visual quality.
+     8→     8→
+     9→     9→This guide is meant to help shape a website that feels:
+    10→    10→
+    11→    11→- international
+    12→    12→- credible
+    13→    13→- commercial
+    14→    14→- modern
+    15→    15→- premium without becoming luxurious or theatrical
+    16→    16→- clean and smooth in interaction
+    17→    17→- useful for repeated business use, not just a one-time landing page visit
+    18→    18→
+    19→    19→This guide ignores technical stack decisions on purpose. It focuses on design, content strategy, interaction, hierarchy, structure, and visual behavior.
+    20→    20→
+    21→    21→## 2. Project Positioning
+    22→    22→
+    23→    23→Food Arabia Exhibition should be positioned as a serious B2B exhibition platform for the food and beverage ecosystem, with supporting coverage of processing, packaging, ingredients, supply chain, innovation, and market development.
+    24→    24→
+    25→    25→The website should not feel like:
+    26→    26→
+    27→    27→- a food retail brand website
+    28→    28→- a restaurant or hospitality website
+    29→    29→- a consumer lifestyle campaign page
+    30→    30→- a flashy promotional microsite
+    31→    31→- a government portal
+    32→    32→- a generic corporate brochure site
+    33→    33→
+    34→    34→The website should feel like:
+    35→    35→
+    36→    36→- a regional and international trade event
+    37→    37→- a platform where exhibitors and buyers can make business decisions
+    38→    38→- an organized exhibition with clear structure and real commercial value
+    39→    39→- an event strong enough to attract exhibitors, sponsors, buyers, industry professionals, and institutional attention
+    40→    40→
+    41→    41→The site should communicate confidence through clarity, not through exaggeration.
+    42→    42→
+    43→    43→## 3. Core Design Principles
+    44→    44→
+    45→    45→These principles should govern every visual and structural decision.
+    46→    46→
+    47→    47→### 3.1 Facts before atmosphere
+    48→    48→The first screen must make the event legible immediately. Users should know what the event is, where it is, when it takes place, and what they can do next.
+    49→    49→
+    50→    50→### 3.2 Audience split early
+    51→    51→Exhibitors and visitors have different goals. The homepage and navigation must help them separate quickly without forcing either group to search through irrelevant content.
+    52→    52→
+    53→    53→### 3.3 Proof matters
+    54→    54→Exhibition websites gain credibility from clear proof: verified statistics, exhibitors, sector breadth, countries, speakers, venue, program, partnerships, and operational readiness.
+    55→    55→
+    56→    56→### 3.4 Motion should support meaning
+    57→    57→Motion should make the site feel polished and alive, but it should never distract from reading, scanning, comparing, or converting.
+    58→    58→
+    59→    59→### 3.5 Real business value over generic slogans
+    60→    60→Avoid emotional filler and AI-shaped marketing lines. The website should say concrete things about trade opportunity, audience quality, category breadth, programming, and participation value.
+    61→    61→
+    62→    62→### 3.6 Clean surfaces, not decorative clutter
+    63→    63→The design should be driven by spacing, hierarchy, typography, image quality, and controlled motion. It should not rely on decorative cards, random gradients, or dense visual effects.
+    64→    64→
+    65→    65→### 3.7 Every section must earn its place
+    66→    66→Homepage sections should not exist just because they are common. Each section must serve one clear job in the decision path.
+    67→    67→
+    68→    68→### 3.8 Repeated-use ergonomics matter
+    69→    69→An exhibition website is not a one-screen campaign. Users return to check schedules, exhibitor lists, venue info, brochures, registration, and updates. Navigation and page structure must support repeated visits.
+    70→    70→
+    71→    71→## 4. How to Use the Client Document
+    72→    72→
+    73→    73→The client document should be treated as a rough content source, not as instruction.
+    74→    74→
+    75→    75→### 4.1 Content that can be used as raw input
+    76→    76→- event name
+    77→    77→- broad event category
+    78→    78→- rough sector list
+    79→    79→- rough page categories
+    80→    80→- rough audience types
+    81→    81→- possible conference topic areas
+    82→    82→- possible form types
+    83→    83→- possible support content such as venue, travel, brochure, contact
+    84→    84→
+    85→    85→### 4.2 Content that must not be published without verification
+    86→    86→- visitor counts
+    87→    87→- exhibitor counts
+    88→    88→- speaker counts
+    89→    89→- country counts
+    90→    90→- testimonials
+    91→    91→- participating countries
+    92→    92→- official support claims
+    93→    93→- sponsor names and tiers
+    94→    94→- awards
+    95→    95→- conference speakers
+    96→    96→- session schedule
+    97→    97→- dates and opening hours
+    98→    98→- exact venue details
+    99→    99→- partner hotels, logistics providers, or freight partners
+   100→   100→
+   101→   101→### 4.3 Design implication
+   102→   102→The website must be structured so it can launch with incomplete factual data if needed. Any section that depends on unverified information must have a fallback version that still feels intentional.
+   103→   103→
+   104→   104→Example:
+   105→   105→
+   106→   106→- If exhibitors are not confirmed, show a recruitment-oriented sector section instead of a fake exhibitor logo wall.
+   107→   107→- If the schedule is not ready, show conference themes and program pillars instead of fabricated timetable entries.
+   108→   108→- If sponsor tiers are not confirmed, avoid a placeholder sponsor ribbon.
+   109→   109→
+   110→   110→## 5. Benchmark Inspiration
+   111→   111→
+   112→   112→This guide is informed by strong patterns seen across leading food exhibition websites such as:
+   113→   113→
+   114→   114→- Gulfood
+   115→   115→- The Saudi Food Show
+   116→   116→- Anuga
+   117→   117→- Alimentaria
+   118→   118→- WorldFood Istanbul
+   119→   119→- FHA - Food & Beverage / Food & Hotel Asia
+   120→   120→- IFE
+   121→   121→- WorldFood Moscow / expoworldfood.com
+   122→   122→
+   123→   123→### 5.1 What these websites do well
+   124→   124→- clear exhibitor and visitor journey split
+   125→   125→- strong event facts near the top
+   126→   126→- visible date and venue
+   127→   127→- strong conversion actions
+   128→   128→- sectorized content
+   129→   129→- clear conference or side-event framing
+   130→   130→- partner and sponsor credibility signals
+   131→   131→- practical venue and travel support
+   132→   132→- consistent commercial tone
+   133→   133→
+   134→   134→### 5.2 What should be improved beyond those references
+   135→   135→Food Arabia should avoid the weaker patterns common in many expo websites:
+   136→   136→
+   137→   137→- too many equal-priority calls to action
+   138→   138→- vague hero slogans
+   139→   139→- logo-wall clutter
+   140→   140→- long undifferentiated homepages
+   141→   141→- buried practical information
+   142→   142→- too much copy in the hero
+   143→   143→- dropdown menus that feel like default templates instead of designed navigation systems
+   144→   144→
+   145→   145→## 6. Audience Definition
+   146→   146→
+   147→   147→The website should be designed for multiple audiences, but not all with equal homepage priority.
+   148→   148→
+   149→   149→### 6.1 Primary audiences
+   150→   150→
+   151→   151→#### Exhibitors
+   152→   152→Companies that may book stands, country pavilions, product showcases, sponsorships, or speaking opportunities.
+   153→   153→
+   154→   154→Their core questions:
+   155→   155→- Why should we exhibit here?
+   156→   156→- Who attends?
+   157→   157→- What markets do we access?
+   158→   158→- What sectors are represented?
+   159→   159→- What stand options exist?
+   160→   160→- How do we apply or inquire?
+   161→   161→
+   162→   162→#### Trade visitors
+   163→   163→Buyers, distributors, importers, retailers, hospitality operators, procurement teams, manufacturers, and decision-makers.
+   164→   164→
+   165→   165→Their core questions:
+   166→   166→- Why should I attend?
+   167→   167→- What products and suppliers will I find?
+   168→   168→- Which sectors will be present?
+   169→   169→- What program or side events exist?
+   170→   170→- How do I register?
+   171→   171→- Where is the venue and how do I plan my trip?
+   172→   172→
+   173→   173→### 6.2 Secondary audiences
+   174→   174→- sponsors and partners
+   175→   175→- speakers and conference attendees
+   176→   176→- media and press
+   177→   177→- government and trade institutions
+   178→   178→- exhibitors from future editions
+   179→   179→- digital community members
+   180→   180→
+   181→   181→### 6.3 Design consequence
+   182→   182→The entire site should prioritize two conversion paths first:
+   183→   183→
+   184→   184→- Register to Visit
+   185→   185→- Book a Stand
+   186→   186→
+   187→   187→Everything else should support, not compete with, those actions.
+   188→   188→
+   189→   189→## 7. Strategic Website Goals
+   190→   190→
+   191→   191→The design should support the following outcomes.
+   192→   192→
+   193→   193→### 7.1 Business goals
+   194→   194→- attract exhibitor enquiries
+   195→   195→- drive visitor registration
+   196→   196→- establish credibility for the event
+   197→   197→- present a wide yet organized industry scope
+   198→   198→- support sponsors and institutional trust
+   199→   199→- provide a practical planning resource for attendance
+   200→   200→
+   201→   201→### 7.2 User experience goals
+   202→   202→- make key facts instantly clear
+   203→   203→- reduce ambiguity about what the exhibition covers
+   204→   204→- let each audience reach the right page quickly
+   205→   205→- provide enough proof and structure to justify participation
+   206→   206→- keep the experience polished without becoming heavy or distracting
+   207→   207→
+   208→   208→### 7.3 Brand goals
+   209→   209→- look established even if the event is early-stage
+   210→   210→- feel international and regionally relevant
+   211→   211→- communicate seriousness and quality
+   212→   212→- avoid looking generic, overdesigned, or AI-generated
+   213→   213→
+   214→   214→## 8. Information Architecture Overview
+   215→   215→
+   216→   216→Recommended top-level navigation:
+   217→   217→
+   218→   218→- Visit
+   219→   219→- Exhibit
+   220→   220→- Programme
+   221→   221→- Exhibitors
+   222→   222→- Partners
+   223→   223→- News
+   224→   224→- About
+   225→   225→
+   226→   226→Additional utility destinations:
+   227→   227→
+   228→   228→- Venue & Travel
+   229→   229→- Contact
+   230→   230→- Brochure
+   231→   231→- Language switch
+   232→   232→- Registration and stand-booking actions
+   233→   233→
+   234→   234→### 8.1 Suggested page map
+   235→   235→
+   236→   236→#### Core pages
+   237→   237→- Home
+   238→   238→- Visit
+   239→   239→- Exhibit
+   240→   240→- Programme
+   241→   241→- Sectors
+   242→   242→- Exhibitors
+   243→   243→- Partners & Sponsors
+   244→   244→- Venue & Travel
+   245→   245→- News & Insights
+   246→   246→- About
+   247→   247→- Contact
+   248→   248→
+   249→   249→#### Optional or conditional pages
+   250→   250→- Speaker directory
+   251→   251→- Gallery / Media center
+   252→   252→- FAQ hub
+   253→   253→- Post-show report
+   254→   254→- Matchmaking
+   255→   255→- Press / Media
+   256→   256→- Floor plan
+   257→   257→- Stand options
+   258→   258→
+   259→   259→### 8.2 Navigation logic
+   260→   260→The navigation should not expose every page as a flat header list. It should group paths intelligently through dropdowns or mega menus.
+   261→   261→
+   262→   262→## 9. Global Header System
+   263→   263→
+   264→   264→The header should be designed as a three-layer exhibition control system, not a standard corporate navbar.
+   265→   265→
+   266→   266→### 9.1 Header layer 1: utility bar
+   267→   267→Purpose: quick event information and utility functions.
+   268→   268→
+   269→   269→Recommended contents:
+   270→   270→- date
+   271→   271→- venue or city
+   272→   272→- countdown if date is confirmed and useful
+   273→   273→- language switch
+   274→   274→
+   275→   275→Behavior:
+   276→   276→- slim height
+   277→   277→- minimal typography
+   278→   278→- subtle separators
+   279→   279→- can sit transparently over the hero at the top of the homepage
+   280→   280→- becomes solid on scroll
+   281→   281→
+   282→   282→### 9.2 Header layer 2: brand and primary actions
+   283→   283→Purpose: establish brand presence and expose main conversions.
+   284→   284→
+   285→   285→Recommended contents:
+   286→   286→- Food Arabia logo
+   287→   287→- short event descriptor or metadata line
+   288→   288→- Book a Stand
+   289→   289→- Register to Visit
+   290→   290→- optional tertiary link: Download Brochure
+   291→   291→
+   292→   292→Behavior:
+   293→   293→- clean spacing
+   294→   294→- no crowding with too many small elements
+   295→   295→- remains clearly readable over the hero
+   296→   296→- compacts slightly on scroll
+   297→   297→
+   298→   298→### 9.3 Header layer 3: main navigation
+   299→   299→Purpose: page routing and audience segmentation.
+   300→   300→
+   301→   301→Recommended primary menu labels:
+   302→   302→- Visit
+   303→   303→- Exhibit
+   304→   304→- Programme
+   305→   305→- Exhibitors
+   306→   306→- Partners
+   307→   307→- News
+   308→   308→- About
+   309→   309→
+   310→   310→### 9.4 Dropdown / mega menu strategy
+   311→   311→Each menu should open into a designed panel, not a plain list.
+   312→   312→
+   313→   313→Recommended panel format:
+   314→   314→- left side: grouped links
+   315→   315→- right side: short explanation or feature statement
+   316→   316→- optional featured CTA
+   317→   317→- optional small image or stat only if it improves clarity
+   318→   318→
+   319→   319→Example grouping:
+   320→   320→
+   321→   321→#### Visit
+   322→   322→- Why Visit
+   323→   323→- Register
+   324→   324→- Visitor Profile
+   325→   325→- Venue & Travel
+   326→   326→- FAQ
+   327→   327→
+   328→   328→Feature block:
+   329→   329→- short copy about discovering suppliers, products, and industry trends
+   330→   330→- CTA: Plan Your Visit
+   331→   331→
+   332→   332→#### Exhibit
+   333→   333→- Why Exhibit
+   334→   334→- Stand Options
+   335→   335→- Floor Plan
+   336→   336→- Exhibitor Guide
+   337→   337→- Brochure
+   338→   338→- Book a Stand
+   339→   339→
+   340→   340→Feature block:
+   341→   341→- short copy about reaching regional buyers and partners
+   342→   342→- CTA: Explore Exhibiting
+   343→   343→
+   344→   344→#### Programme
+   345→   345→- Conference Overview
+   346→   346→- Agenda / Schedule
+   347→   347→- Speakers
+   348→   348→- Live Demonstrations
+   349→   349→- Matchmaking
+   350→   350→
+   351→   351→Feature block:
+   352→   352→- short copy about the event's content and industry discussions
+   353→   353→- CTA: View Programme
+   354→   354→
+   355→   355→#### Exhibitors
+   356→   356→- Exhibitor Directory
+   357→   357→- Sectors
+   358→   358→- Country Pavilions
+   359→   359→- Featured Brands
+   360→   360→
+   361→   361→#### Partners
+   362→   362→- Sponsors
+   363→   363→- Strategic Partners
+   364→   364→- Media Partners
+   365→   365→- Government / Institutional Support
+   366→   366→
+   367→   367→#### News
+   368→   368→- Latest News
+   369→   369→- Insights
+   370→   370→- Media Gallery
+   371→   371→- Post-Show Report
+   372→   372→
+   373→   373→#### About
+   374→   374→- About the Exhibition
+   375→   375→- Mission and Positioning
+   376→   376→- Organizers
+   377→   377→- Contact
+   378→   378→
+   379→   379→### 9.5 Header behavior by state
+   380→   380→
+   381→   381→#### Homepage at top
+   382→   382→- transparent or near-transparent background
+   383→   383→- light text over the hero
+   384→   384→- CTAs remain clear and strong
+   385→   385→- logo has presence
+   386→   386→
+   387→   387→#### After scroll
+   388→   388→- header becomes solid light background
+   389→   389→- logo reduces slightly in size
+   390→   390→- text becomes dark
+   391→   391→- utility bar may shrink or simplify
+   392→   392→- actions remain visible
+   393→   393→
+   394→   394→#### Mobile behavior
+   395→   395→- reduce visual layers but preserve logic
+   396→   396→- keep logo clear
+   397→   397→- use one visible high-priority CTA
+   398→   398→- use menu drawer with grouped navigation sections
+   399→   399→- preserve quick access to registration and stand booking
+   400→   400→
+   401→   401→## 10. First-Visit Brand Reveal
+   402→   402→
+   403→   403→The site can use a controlled first-visit logo reveal before the homepage appears.
+   404→   404→
+   405→   405→### 10.1 Purpose
+   406→   406→- create a premium first impression
+   407→   407→- let the brand land before the video and layout begin
+   408→   408→- make the site feel deliberate and authored
+   409→   409→
+   410→   410→### 10.2 Motion sequence
+   411→   411→- warm-white or white full-screen background
+   412→   412→- wheat symbol resolves first
+   413→   413→- Food Arabia wordmark appears
+   414→   414→- brief hold
+   415→   415→- logo eases into position while homepage fades in beneath it
+   416→   416→- header and hero take over smoothly
+   417→   417→
+   418→   418→### 10.3 Rules
+   419→   419→- show once per session only
+   420→   420→- duration roughly 1.0 to 1.4 seconds
+   421→   421→- skip for reduced-motion users
+   422→   422→- never replay on internal page changes
+   423→   423→- must not behave like a loading screen
+   424→   424→
+   425→   425→### 10.4 Design caution
+   426→   426→If the animation delays usability or feels theatrical, remove it. The main site experience must remain the priority.
+   427→   427→
+   428→   428→## 11. Homepage Master Structure
+   429→   429→
+   430→   430→The homepage should follow a disciplined business narrative:
+   431→   431→
+   432→   432→1. establish the event
+   433→   433→2. show the event is real and important
+   434→   434→3. help users self-select
+   435→   435→4. prove scope and relevance
+   436→   436→5. demonstrate experiences and program depth
+   437→   437→6. support planning and trust
+   438→   438→7. close with clear participation actions
+   439→   439→
+   440→   440→Recommended homepage sequence:
+   441→   441→
+   442→   442→1. first-visit brand reveal
+   443→   443→2. layered header
+   444→   444→3. cinematic hero
+   445→   445→4. event facts rail
+   446→   446→5. proof / scale block
+   447→   447→6. market positioning section
+   448→   448→7. dual journey section: Visit / Exhibit
+   449→   449→8. sectors overview
+   450→   450→9. event experiences / program pillars
+   451→   451→10. agenda preview
+   452→   452→11. exhibitors / pavilions / participation proof
+   453→   453→12. venue and travel
+   454→   454→13. news and updates
+   455→   455→14. final CTA band
+   456→   456→15. partner rail
+   457→   457→16. footer
+   458→   458→
+   459→   459→## 12. Homepage Section-by-Section Guide
+   460→   460→
+   461→   461→### 12.1 Hero section
+   462→   462→
+   463→   463→#### Goal
+   464→   464→Give immediate clarity and a high-end exhibition impression.
+   465→   465→
+   466→   466→#### Layout
+   467→   467→- near full-screen height, not taller than necessary
+   468→   468→- left-aligned content block on desktop
+   469→   469→- strong negative space on the opposite side for video visibility
+   470→   470→- on mobile, simplify and tighten vertically
+   471→   471→
+   472→   472→#### Content hierarchy
+   473→   473→1. small eyebrow or category line
+   474→   474→2. event name
+   475→   475→3. concise supporting statement
+   476→   476→4. date and venue metadata
+   477→   477→5. two primary actions
+   478→   478→6. one secondary text link
+   479→   479→
+   480→   480→#### Recommended content style
+   481→   481→Avoid abstract slogans. Use clear professional language.
+   482→   482→
+   483→   483→Suggested content structure:
+   484→   484→- Eyebrow: International Food, Beverage, Processing & Packaging Exhibition
+   485→   485→- Title: Food Arabia Exhibition
+   486→   486→- Support line: Connecting global suppliers, manufacturers, buyers, and industry decision-makers across the food value chain.
+   487→   487→- Metadata: confirmed date and confirmed venue
+   488→   488→- Primary actions: Register to Visit / Book a Stand
+   489→   489→- Secondary action: Download Brochure
+   490→   490→
+   491→   491→#### Media direction
+   492→   492→Hero background should be a real exhibition film, not generic food footage.
+   493→   493→
+   494→   494→Recommended footage mix:
+   495→   495→- exhibition floor activity
+   496→   496→- country pavilions
+   497→   497→- product displays
+   498→   498→- business meetings
+   499→   499→- live demonstrations
+   500→   500→- packaging and processing equipment
+   501→   501→- venue-wide shots
+   502→   502→
+   503→   503→#### Visual treatment
+   504→   504→- subtle dark gradient behind text area
+   505→   505→- keep right side lighter so the footage still reads
+   506→   506→- no heavy black overlay
+   507→   507→- no multiple overlays competing for attention
+   508→   508→
+   509→   509→#### Do not
+   510→   510→- add long descriptive paragraphs
+   511→   511→- place multiple stats over the hero
+   512→   512→- use floating cards over the video
+   513→   513→- fill the hero with badges and labels
+   514→   514→- use decorative gimmicks
+   515→   515→
+   516→   516→### 12.2 Event facts rail
+   517→   517→
+   518→   518→#### Goal
+   519→   519→Provide practical information immediately after the hero in a clean, scannable way.
+   520→   520→
+   521→   521→#### Content
+   522→   522→Up to five items only:
+   523→   523→- date
+   524→   524→- venue
+   525→   525→- opening hours
+   526→   526→- audience/access type
+   527→   527→- directions or city
+   528→   528→
+   529→   529→#### Design
+   530→   530→- full-width band
+   531→   531→- calm typography
+   532→   532→- subtle separators
+   533→   533→- compact but not cramped
+   534→   534→- visually linked to the hero via smooth transition
+   535→   535→
+   536→   536→### 12.3 Proof and scale block
+   537→   537→
+   538→   538→#### Goal
+   539→   539→Support credibility with verified evidence.
+   540→   540→
+   541→   541→#### Content types
+   542→   542→- verified visitors
+   543→   543→- verified exhibitors
+   544→   544→- participating countries
+   545→   545→- sectors represented
+   546→   546→- hosted buyers or business meetings if true
+   547→   547→
+   548→   548→#### Rules
+   549→   549→- use only real data
+   550→   550→- if future numbers are projected, label them clearly as expected
+   551→   551→- do not mix projected and historic figures without context
+   552→   552→
+   553→   553→#### Design
+   554→   554→- large numbers with restrained typography
+   555→   555→- clean grid
+   556→   556→- no bouncing counters or gimmicky animation
+   557→   557→
+   558→   558→### 12.4 Market positioning section
+   559→   559→
+   560→   560→#### Goal
+   561→   561→Explain why the exhibition matters commercially.
+   562→   562→
+   563→   563→#### Content
+   564→   564→This section should answer:
+   565→   565→- what market opportunity the event represents
+   566→   566→- why regional access matters
+   567→   567→- why suppliers, buyers, and manufacturers should care
+   568→   568→- how the event connects the value chain
+   569→   569→
+   570→   570→#### Layout
+   571→   571→- editorial split layout
+   572→   572→- one large image or video still
+   573→   573→- concise text block with high-quality typesetting
+   574→   574→- optional short bullet list of commercial strengths
+   575→   575→
+   576→   576→#### Tone
+   577→   577→Practical, strategic, business-oriented.
+   578→   578→
+   579→   579→### 12.5 Visit / Exhibit split section
+   580→   580→
+   581→   581→#### Goal
+   582→   582→Let users identify their path quickly.
+   583→   583→
+   584→   584→#### Structure
+   585→   585→Two equally strong content zones:
+   586→   586→- For Visitors
+   587→   587→- For Exhibitors
+   588→   588→
+   589→   589→Each side should contain:
+   590→   590→- short purpose statement
+   591→   591→- 4 to 5 key benefits
+   592→   592→- direct CTA
+   593→   593→- supporting image
+   594→   594→
+   595→   595→#### Design behavior
+   596→   596→These should not look like small promotional cards. They should feel like major route choices built into the page architecture.
+   597→   597→
+   598→   598→### 12.6 Sectors overview
+   599→   599→
+   600→   600→#### Goal
+   601→   601→Show category breadth while keeping it organized.
+   602→   602→
+   603→   603→#### Recommended homepage grouping
+   604→   604→- Food & Grocery
+   605→   605→- Beverage
+   606→   606→- Fresh & Organic
+   607→   607→- Dairy
+   608→   608→- Meat, Poultry & Halal
+   609→   609→- Bakery & Confectionery
+   610→   610→- Ingredients
+   611→   611→- Processing & Packaging
+   612→   612→
+   613→   613→#### Interaction
+   614→   614→- structured image-led grid
+   615→   615→- hover or focus reveals short description
+   616→   616→- click through to detailed sectors page
+   617→   617→
+   618→   618→#### Design note
+   619→   619→Show eight strong grouped categories on the homepage rather than dumping every subcategory from the client document.
+   620→   620→
+   621→   621→### 12.7 Event experiences / program pillars
+   622→   622→
+   623→   623→#### Goal
+   624→   624→Show that the event includes more than booths.
+   625→   625→
+   626→   626→#### Recommended pillars
+   627→   627→- Conference Programme
+   628→   628→- Live Demonstrations
+   629→   629→- Business Matchmaking
+   630→   630→- Product Launches
+   631→   631→- Innovation Showcase
+   632→   632→- Country Pavilions
+   633→   633→
+   634→   634→#### Layout direction
+   635→   635→Use one featured panel with changing content rather than six equal icon boxes.
+   636→   636→
+   637→   637→Example:
+   638→   638→- left: large image or still
+   639→   639→- right: selectable list of event experiences
+   640→   640→- selecting an item updates the media and short description
+   641→   641→
+   642→   642→### 12.8 Agenda preview
+   643→   643→
+   644→   644→#### Goal
+   645→   645→Demonstrate program depth and practical scheduling value.
+   646→   646→
+   647→   647→#### Best version
+   648→   648→- tabbed preview by day or program stream
+   649→   649→- show time, title, format, and speaker if confirmed
+   650→   650→- CTA: View Full Programme
+   651→   651→
+   652→   652→#### Fallback version
+   653→   653→If the schedule is not ready, show themed tracks instead:
+   654→   654→- Food Safety
+   655→   655→- Halal Certification
+   656→   656→- Sustainable Production
+   657→   657→- Supply Chain
+   658→   658→- AI and Digital Transformation
+   659→   659→- Investment and Export
+   660→   660→
+   661→   661→### 12.9 Exhibitors / pavilions / brands block
+   662→   662→
+   663→   663→#### Goal
+   664→   664→Provide evidence of participation and browsing utility.
+   665→   665→
+   666→   666→#### If exhibitor data exists
+   667→   667→Show:
+   668→   668→- featured exhibitors
+   669→   669→- country pavilions
+   670→   670→- directory search entry
+   671→   671→- sector and country filters
+   672→   672→- stand numbers once ready
+   673→   673→
+   674→   674→#### If exhibitor data does not exist yet
+   675→   675→Replace with:
+   676→   676→- recruitment message for exhibitors and country pavilions
+   677→   677→- sector opportunity grid
+   678→   678→- participation benefits
+   679→   679→- CTA to exhibit
+   680→   680→
+   681→   681→#### Important
+   682→   682→Never use fake logo walls.
+   683→   683→
+   684→   684→### 12.10 Venue and travel section
+   685→   685→
+   686→   686→#### Goal
+   687→   687→Support decision-making for international and regional attendees.
+   688→   688→
+   689→   689→#### Content
+   690→   690→- venue name
+   691→   691→- address
+   692→   692→- city context
+   693→   693→- airport proximity
+   694→   694→- transport guidance
+   695→   695→- hotel support or preferred areas
+   696→   696→- visa information if relevant
+   697→   697→- CTA: Plan Your Journey
+   698→   698→
+   699→   699→#### Layout
+   700→   700→- strong venue image
+   701→   701→- compact map or directional module
+   702→   702→- concise practical content
+   703→   703→- links to deeper venue and travel page
+   704→   704→
+   705→   705→### 12.11 News and updates
+   706→   706→
+   707→   707→#### Goal
+   708→   708→Keep the site alive and credible between milestones.
+   709→   709→
+   710→   710→#### Content types
+   711→   711→- event announcements
+   712→   712→- exhibitor or sponsor announcements
+   713→   713→- speaker updates
+   714→   714→- industry insights
+   715→   715→- deadline reminders
+   716→   716→
+   717→   717→#### Rules
+   718→   718→- do not launch with filler articles
+   719→   719→- publish only real and useful updates
+   720→   720→- cap the homepage feed at three items
+   721→   721→
+   722→   722→### 12.12 Final CTA band
+   723→   723→
+   724→   724→#### Goal
+   725→   725→Close the homepage with a clear participation decision.
+   726→   726→
+   727→   727→#### Suggested structure
+   728→   728→Headline: Take your place at Food Arabia
+   729→   729→
+   730→   730→Actions:
+   731→   731→- Register to Visit
+   732→   732→- Book a Stand
+   733→   733→- Download Brochure
+   734→   734→
+   735→   735→#### Design
+   736→   736→- full-width band
+   737→   737→- strong but not loud
+   738→   738→- visually transitions into the global partner rail
+   739→   739→
+   740→   740→## 13. Footer and Pre-Footer System
+   741→   741→
+   742→   742→The footer should be calm, useful, and designed as a global page-ending system.
+   743→   743→
+   744→   744→### 13.1 Pre-footer partner rail
+   745→   745→The sponsor and partner ribbon should sit directly above the footer on all pages.
+   746→   746→
+   747→   747→#### Purpose
+   748→   748→- add trust and credibility
+   749→   749→- create continuity across the site
+   750→   750→- give partners consistent visibility without taking over the page body
+   751→   751→
+   752→   752→#### Structure
+   753→   753→Preferred order:
+   754→   754→1. featured or principal supporters, if any
+   755→   755→2. slower looping partner/media ribbon
+   756→   756→3. main footer
+   757→   757→
+   758→   758→#### Rules
+   759→   759→- movement should be slow and seamless
+   760→   760→- pause on hover or focus if interactive
+   761→   761→- provide static fallback for reduced motion
+   762→   762→- do not oversize low-priority logos
+   763→   763→- keep the rail visually controlled
+   764→   764→- use grayscale or restrained color treatment if brand guidelines allow
+   765→   765→
+   766→   766→### 13.2 Main footer
+   767→   767→Recommended content groups:
+   768→   768→
+   769→   769→#### Column 1: event summary
+   770→   770→- logo
+   771→   771→- one short event description
+   772→   772→- date and venue
+   773→   773→- primary CTA links
+   774→   774→
+   775→   775→#### Column 2: quick links
+   776→   776→- Visit
+   777→   777→- Exhibit
+   778→   778→- Programme
+   779→   779→- Exhibitors
+   780→   780→- Venue & Travel
+   781→   781→
+   782→   782→#### Column 3: practical information
+   783→   783→- opening hours
+   784→   784→- venue address
+   785→   785→- contact email
+   786→   786→- phone number
+   787→   787→- directions link
+   788→   788→
+   789→   789→#### Column 4: stay connected
+   790→   790→- newsletter field or signup link
+   791→   791→- LinkedIn
+   792→   792→- Instagram
+   793→   793→- YouTube or relevant channels
+   794→   794→- language switch if needed
+   795→   795→
+   796→   796→#### Bottom legal row
+   797→   797→- organizer identity
+   798→   798→- copyright
+   799→   799→- privacy policy
+   800→   800→- terms of use
+   801→   801→- cookie preferences
+   802→   802→- accessibility statement
+   803→   803→
+   804→   804→### 13.3 Footer design tone
+   805→   805→The footer should feel like part of the experience, not an afterthought. It should remain spacious, readable, and useful on all devices.
+   806→   806→
+   807→   807→## 14. Detailed Page-by-Page Design Direction
+   808→   808→
+   809→   809→### 14.1 Home
+   810→   810→Purpose: attract, orient, prove, and convert.
+   811→   811→
+   812→   812→Key priorities:
+   813→   813→- event clarity
+   814→   814→- strong first impression
+   815→   815→- audience split
+   816→   816→- proof of scope
+   817→   817→- reasons to participate
+   818→   818→- planning support
+   819→   819→
+   820→   820→### 14.2 Visit page
+   821→   821→
+   822→   822→#### Purpose
+   823→   823→Convince high-quality visitors to attend and help them plan.
+   824→   824→
+   825→   825→#### Content blocks
+   826→   826→- Why Visit
+   827→   827→- visitor profile and who attends
+   828→   828→- what can be discovered at the event
+   829→   829→- sectors and exhibitor breadth
+   830→   830→- program highlights
+   831→   831→- practical registration information
+   832→   832→- venue and travel summary
+   833→   833→- FAQ
+   834→   834→- Register CTA repeated through page
+   835→   835→
+   836→   836→#### Design direction
+   837→   837→This page should feel informative and efficient. It should reduce uncertainty and friction.
+   838→   838→
+   839→   839→### 14.3 Exhibit page
+   840→   840→
+   841→   841→#### Purpose
+   842→   842→Convert exhibitor interest into serious enquiry or booking action.
+   843→   843→
+   844→   844→#### Content blocks
+   845→   845→- Why Exhibit
+   846→   846→- commercial opportunity
+   847→   847→- audience profile and buyer categories
+   848→   848→- sector relevance
+   849→   849→- stand options overview
+   850→   850→- floor plan or hall information if available
+   851→   851→- exhibitor guide or brochure
+   852→   852→- logistics support overview
+   853→   853→- FAQs
+   854→   854→- Book a Stand CTA repeated throughout page
+   855→   855→
+   856→   856→#### Design direction
+   857→   857→This page must feel commercially strong and operationally credible.
+   858→   858→
+   859→   859→### 14.4 Sectors page
+   860→   860→
+   861→   861→#### Purpose
+   862→   862→Show the full market coverage of the exhibition.
+   863→   863→
+   864→   864→#### Structure
+   865→   865→Use grouped category sections rather than a flat long list.
+   866→   866→
+   867→   867→Suggested grouping:
+   868→   868→- Food Products
+   869→   869→- Beverage
+   870→   870→- Dairy
+   871→   871→- Meat and Halal
+   872→   872→- Fresh Produce and Organic
+   873→   873→- Bakery and Confectionery
+   874→   874→- Ingredients
+   875→   875→- Processing and Packaging
+   876→   876→- Cold Chain and Logistics
+   877→   877→
+   878→   878→#### Page behavior
+   879→   879→- each sector gets a concise description
+   880→   880→- optional related audience or exhibitor examples
+   881→   881→- optional link to filtered exhibitor listings
+   882→   882→
+   883→   883→### 14.5 Programme page
+   884→   884→
+   885→   885→#### Purpose
+   886→   886→Present event content and conference value clearly.
+   887→   887→
+   888→   888→#### Content blocks
+   889→   889→- programme overview
+   890→   890→- content tracks or themes
+   891→   891→- schedule by day
+   892→   892→- speakers if confirmed
+   893→   893→- side events and demos
+   894→   894→- matchmaking if applicable
+   895→   895→- registration CTA
+   896→   896→
+   897→   897→#### Design direction
+   898→   898→The program should be easy to scan and easy to filter. Do not bury users in decorative layouts.
+   899→   899→
+   900→   900→### 14.6 Exhibitors page
+   901→   901→
+   902→   902→#### Purpose
+   903→   903→Act as a practical directory and proof of market participation.
+   904→   904→
+   905→   905→#### Core elements
+   906→   906→- search field
+   907→   907→- filters by sector and country
+   908→   908→- exhibitor cards or rows
+   909→   909→- logo, name, country, sector, stand number if ready
+   910→   910→- CTA into individual exhibitor details if such pages exist
+   911→   911→
+   912→   912→#### Design note
+   913→   913→Prioritize scan speed over visual novelty.
+   914→   914→
+   915→   915→### 14.7 Partners & Sponsors page
+   916→   916→
+   917→   917→#### Purpose
+   918→   918→Present institutional and commercial support cleanly.
+   919→   919→
+   920→   920→#### Grouping
+   921→   921→- official support
+   922→   922→- strategic partners
+   923→   923→- sponsors by tier
+   924→   924→- media partners
+   925→   925→- supporting associations
+   926→   926→
+   927→   927→#### Rules
+   928→   928→- consistent logo sizing
+   929→   929→- strong whitespace
+   930→   930→- optional short partner descriptions only where useful
+   931→   931→- avoid giant walls of unorganized marks
+   932→   932→
+   933→   933→### 14.8 Venue & Travel page
+   934→   934→
+   935→   935→#### Purpose
+   936→   936→Answer every practical attendance question.
+   937→   937→
+   938→   938→#### Content blocks
+   939→   939→- venue overview
+   940→   940→- address and map
+   941→   941→- directions
+   942→   942→- nearest airport(s)
+   943→   943→- hotels or preferred districts
+   944→   944→- visa information
+   945→   945→- local transport and parking
+   946→   946→- city overview if useful
+   947→   947→
+   948→   948→#### Design direction
+   949→   949→This page should feel reassuring and practical, especially for international guests.
+   950→   950→
+   951→   951→### 14.9 News & Insights page
+   952→   952→
+   953→   953→#### Purpose
+   954→   954→Provide updates and extend the exhibition's relevance beyond event dates.
+   955→   955→
+   956→   956→#### Structure
+   957→   957→- featured article or announcement
+   958→   958→- article grid or list
+   959→   959→- filters by category if content volume justifies it
+   960→   960→- optional media gallery entry point
+   961→   961→
+   962→   962→#### Rule
+   963→   963→Keep editorial quality high. Thin content hurts more than a smaller archive.
+   964→   964→
+   965→   965→### 14.10 About page
+   966→   966→
+   967→   967→#### Purpose
+   968→   968→Explain the exhibition identity, mission, and positioning.
+   969→   969→
+   970→   970→#### Content blocks
+   971→   971→- event positioning
+   972→   972→- mission and vision
+   973→   973→- market relevance
+   974→   974→- organizers
+   975→   975→- historical context if legitimate
+   976→   976→- CTA to Visit or Exhibit
+   977→   977→
+   978→   978→#### Design note
+   979→   979→This page should stay concise. The site should not become self-referential.
+   980→   980→
+   981→   981→### 14.11 Contact page
+   982→   982→
+   983→   983→#### Purpose
+   984→   984→Provide direct communication channels and a clean inquiry path.
+   985→   985→
+   986→   986→#### Content blocks
+   987→   987→- phone
+   988→   988→- email
+   989→   989→- contact form
+   990→   990→- address
+   991→   991→- map
+   992→   992→- opening hours if relevant
+   993→   993→- department-specific contact options if available
+   994→   994→
+   995→   995→#### Design note
+   996→   996→Keep the form and direct contact information equally visible.
+   997→   997→
+   998→   998→## 15. Visual System Direction
+   999→   999→
+  1000→  1000→### 15.1 Overall tone
+  1001→  1001→The visual system should feel:
+  1002→  1002→- clean
+  1003→  1003→- international
+  1004→  1004→- premium
+  1005→  1005→- focused
+  1006→  1006→- warm enough for the food industry
+  1007→  1007→- restrained enough for B2B trust
+  1008→  1008→
+  1009→  1009→### 15.2 Color direction
+  1010→  1010→Use a neutral-led palette with a controlled red accent.
+  1011→  1011→
+  1012→  1012→Recommended palette behavior:
+  1013→  1013→- primary dark: charcoal or graphite
+  1014→  1014→- background base: white or warm off-white
+  1015→  1015→- secondary backgrounds: soft gray or stone gray
+  1016→  1016→- accent: deep refined red
+  1017→  1017→- optional subtle support tone: muted warm neutral
+  1018→  1018→
+  1019→  1019→Rules:
+  1020→  1020→- do not make the full site red-heavy
+  1021→  1021→- let photography carry much of the food-related warmth
+  1022→  1022→- maintain strong text contrast and readability
+  1023→  1023→
+  1024→  1024→### 15.3 Typography direction
+  1025→  1025→Typography should do a large share of the quality work.
+  1026→  1026→
+  1027→  1027→Desired qualities:
+  1028→  1028→- modern
+  1029→  1029→- clear
+  1030→  1030→- slightly geometric or neutral
+  1031→  1031→- good multilingual behavior for English, French, and Arabic
+  1032→  1032→- strong at large hero scale and small metadata scale
+  1033→  1033→
+  1034→  1034→Rules:
+  1035→  1035→- maintain clean line lengths
+  1036→  1036→- avoid overly compressed type
+  1037→  1037→- avoid decorative display fonts
+  1038→  1038→- use restrained heading scale jumps
+  1039→  1039→- preserve hierarchy through spacing and weight more than excessive size
+  1040→  1040→
+  1041→  1041→### 15.4 Iconography
+  1042→  1042→Use icons sparingly and functionally.
+  1043→  1043→
+  1044→  1044→Good use cases:
+  1045→  1045→- location
+  1046→  1046→- calendar
+  1047→  1047→- time
+  1048→  1048→- play
+  1049→  1049→- directions
+  1050→  1050→- language
+  1051→  1051→- download
+  1052→  1052→- external link or navigation affordances
+  1053→  1053→
+  1054→  1054→Avoid:
+  1055→  1055→- filling pages with decorative feature icons
+  1056→  1056→- mixing icon styles
+  1057→  1057→- using icons where words are clearer
+  1058→  1058→
+  1059→  1059→### 15.5 Surface treatment
+  1060→  1060→The site should rely mostly on open layout, full-width sections, and strong inner content constraints. Avoid turning every section into a floating card.
+  1061→  1061→
+  1062→  1062→Good patterns:
+  1063→  1063→- full-width content bands
+  1064→  1064→- editorial image-text compositions
+  1065→  1065→- structured grids
+  1066→  1066→- restrained separators
+  1067→  1067→- clear section rhythm
+  1068→  1068→
+  1069→  1069→## 16. Image and Video Direction
+  1070→  1070→
+  1071→  1071→### 16.1 Photography style
+  1072→  1072→Preferred photography should show:
+  1073→  1073→- exhibition floors
+  1074→  1074→- real products
+  1075→  1075→- pavilions and stands
+  1076→  1076→- buyer-supplier meetings
+  1077→  1077→- demonstrations
+  1078→  1078→- food production and category diversity
+  1079→  1079→- technology and machinery where relevant
+  1080→  1080→
+  1081→  1081→Avoid overusing:
+  1082→  1082→- isolated food glamour shots with no business context
+  1083→  1083→- generic stock people shaking hands
+  1084→  1084→- abstract city skylines with no relevance
+  1085→  1085→- dark moody imagery that hides details
+  1086→  1086→
+  1087→  1087→### 16.2 Video strategy
+  1088→  1088→Use motion strategically.
+  1089→  1089→
+  1090→  1090→Recommended:
+  1091→  1091→- one primary hero background video
+  1092→  1092→- one optional secondary video moment on the homepage
+  1093→  1093→- static video thumbnails with play interaction on inner pages
+  1094→  1094→
+  1095→  1095→Avoid:
+  1096→  1096→- multiple autoplay sections
+  1097→  1097→- looping decorative clips everywhere
+  1098→  1098→- heavy motion on low-value content areas
+  1099→  1099→
+  1100→  1100→### 16.3 Media quality rules
+  1101→  1101→- all hero and featured media must look intentional and premium
+  1102→  1102→- crop for readability and composition, not just for filling space
+  1103→  1103→- keep faces, products, signage, and environments legible
+  1104→  1104→- never use blurry or low-trust imagery in key sections
+  1105→  1105→
+  1106→  1106→## 17. Content Tone and Writing Direction
+  1107→  1107→
+  1108→  1108→### 17.1 Tone
+  1109→  1109→Content should be:
+  1110→  1110→- factual
+  1111→  1111→- elevated
+  1112→  1112→- concise
+  1113→  1113→- commercial
+  1114→  1114→- internationally readable
+  1115→  1115→- confident without boasting
+  1116→  1116→
+  1117→  1117→### 17.2 Avoid
+  1118→  1118→- exaggerated claims without proof
+  1119→  1119→- emotional filler slogans
+  1120→  1120→- inflated AI-style marketing phrases
+  1121→  1121→- long paragraphs in navigation or hero areas
+  1122→  1122→- generic statements that could belong to any expo
+  1123→  1123→
+  1124→  1124→### 17.3 Preferred writing style
+  1125→  1125→Use direct statements about:
+  1126→  1126→- who the event brings together
+  1127→  1127→- what sectors are covered
+  1128→  1128→- what participation enables
+  1129→  1129→- how users can take the next step
+  1130→  1130→
+  1131→  1131→## 18. Forms and Conversion Experience
+  1132→  1132→
+  1133→  1133→Even though technical implementation is not defined yet, the design must prepare for conversion-first forms.
+  1134→  1134→
+  1135→  1135→### 18.1 Primary conversion actions
+  1136→  1136→- Register to Visit
+  1137→  1137→- Book a Stand
+  1138→  1138→
+  1139→  1139→### 18.2 Secondary conversion actions
+  1140→  1140→- Download Brochure
+  1141→  1141→- Contact Organizers
+  1142→  1142→- Subscribe for Updates
+  1143→  1143→
+  1144→  1144→### 18.3 Form experience principles
+  1145→  1145→- keep forms visually clean and short by default
+  1146→  1146→- use progressive disclosure only if truly helpful
+  1147→  1147→- clearly label required information
+  1148→  1148→- show trust cues near submission
+  1149→  1149→- show confirmation states professionally
+  1150→  1150→- avoid massive multi-field walls on first contact
+  1151→  1151→
+  1152→  1152→### 18.4 Exhibitor enquiry flow
+  1153→  1153→The exhibitor flow should feel serious and high-value, not like a generic contact form.
+  1154→  1154→
+  1155→  1155→Suggested visual cues:
+  1156→  1156→- short benefits reminder beside the form
+  1157→  1157→- sector selection
+  1158→  1158→- stand interest options
+  1159→  1159→- concise note on response expectations
+  1160→  1160→
+  1161→  1161→### 18.5 Visitor registration flow
+  1162→  1162→The visitor flow should feel fast and straightforward.
+  1163→  1163→
+  1164→  1164→Key design goals:
+  1165→  1165→- minimal friction
+  1166→  1166→- immediate trust
+  1167→  1167→- clear confirmation
+  1168→  1168→- mobile-friendly completion
+  1169→  1169→
+  1170→  1170→## 19. Multilingual and RTL Design Considerations
+  1171→  1171→
+  1172→  1172→Food Arabia must be designed from the beginning for English, French, and Arabic.
+  1173→  1173→
+  1174→  1174→### 19.1 Layout planning
+  1175→  1175→- plan for text expansion in French
+  1176→  1176→- plan for RTL reversal in Arabic
+  1177→  1177→- do not hard-code layouts that break when mirrored
+  1178→  1178→- ensure CTA groupings still work in all languages
+  1179→  1179→
+  1180→  1180→### 19.2 Typography and spacing
+  1181→  1181→- line lengths must remain comfortable across all three languages
+  1182→  1182→- button labels need enough width tolerance
+  1183→  1183→- metadata rails must adapt without breaking alignment
+  1184→  1184→
+  1185→  1185→### 19.3 Navigation
+  1186→  1186→Mega menus, drawers, and footers must be designed to work in both LTR and RTL modes.
+  1187→  1187→
+  1188→  1188→### 19.4 Content consistency
+  1189→  1189→If sections are conditional or data-driven, make sure language parity remains visible. A half-translated site damages trust quickly.
+  1190→  1190→
+  1191→  1191→## 20. Responsive Experience Principles
+  1192→  1192→
+  1193→  1193→### 20.1 Desktop
+  1194→  1194→Desktop is the main stage for showcasing scale, sectors, and commercial credibility. Use spacing generously.
+  1195→  1195→
+  1196→  1196→### 20.2 Tablet
+  1197→  1197→Tablet should preserve hierarchy while reducing menu complexity and tightening visual rhythm.
+  1198→  1198→
+  1199→  1199→### 20.3 Mobile
+  1200→  1200→Mobile must remain highly usable, not just compressed.
+  1201→  1201→
+  1202→  1202→Critical mobile rules:
+  1203→  1203→- keep one major CTA immediately visible
+  1204→  1204→- simplify header layers without losing key access
+  1205→  1205→- reduce hero text length
+  1206→  1206→- keep event facts easy to scan
+  1207→  1207→- stack content logically
+  1208→  1208→- prevent oversized media from pushing conversion too far down
+  1209→  1209→
+  1210→  1210→## 21. Motion and Interaction Guidelines
+  1211→  1211→
+  1212→  1212→### 21.1 Motion hierarchy
+  1213→  1213→Primary motion:
+  1214→  1214→- first-visit brand reveal
+  1215→  1215→- hero video
+  1216→  1216→
+  1217→  1217→Secondary motion:
+  1218→  1218→- header transition on scroll
+  1219→  1219→- section entrances
+  1220→  1220→- selected interactive content modules
+  1221→  1221→
+  1222→  1222→Tertiary motion:
+  1223→  1223→- sponsor ribbon
+  1224→  1224→- button and hover micro-interactions
+  1225→  1225→
+  1226→  1226→### 21.2 Motion behavior
+  1227→  1227→- smooth and restrained
+  1228→  1228→- no dramatic overshoot
+  1229→  1229→- no novelty animation for its own sake
+  1230→  1230→- keep durations short and elegant
+  1231→  1231→
+  1232→  1232→### 21.3 Hover and focus interactions
+  1233→  1233→- links and buttons should feel responsive
+  1234→  1234→- sector items can reveal concise info
+  1235→  1235→- menu panels should open cleanly
+  1236→  1236→- focus states must remain visible and usable
+  1237→  1237→
+  1238→  1238→## 22. Accessibility Expectations
+  1239→  1239→
+  1240→  1240→The site should feel premium because it is clear and usable, not only because it is visually polished.
+  1241→  1241→
+  1242→  1242→Design expectations:
+  1243→  1243→- high text contrast
+  1244→  1244→- readable type sizes
+  1245→  1245→- visible focus states
+  1246→  1246→- clear CTA labeling
+  1247→  1247→- reduced-motion support
+  1248→  1248→- video fallback and poster support
+  1249→  1249→- keyboard-accessible navigation patterns
+  1250→  1250→- form clarity and error visibility
+  1251→  1251→
+  1252→  1252→## 23. Content Verification Matrix
+  1253→  1253→
+  1254→  1254→| Content Type | Safe to Design Around Now | Publish Only After Verification |
+  1255→  1255→| --- | --- | --- |
+  1256→  1256→| Event name | Yes | No additional restriction |
+  1257→  1257→| High-level event category | Yes | No additional restriction |
+  1258→  1258→| Sector groups | Yes | Refine naming later if needed |
+  1259→  1259→| Visit / Exhibit page structure | Yes | No additional restriction |
+  1260→  1260→| Stats and counts | No | Yes |
+  1261→  1261→| Testimonials | No | Yes |
+  1262→  1262→| Sponsors and partners | No | Yes |
+  1263→  1263→| Dates and venue | Only as placeholders internally | Yes |
+  1264→  1264→| Programme schedule | Only as structure | Yes |
+  1265→  1265→| Speakers | No | Yes |
+  1266→  1266→| Exhibitor directory content | Only as layout | Yes |
+  1267→  1267→| Opening hours | No | Yes |
+  1268→  1268→| Official support claims | No | Yes |
+  1269→  1269→
+  1270→  1270→## 24. Required Asset and Content Checklist
+  1271→  1271→
+  1272→  1272→The following materials should be collected or produced to reach a high-quality design result.
+  1273→  1273→
+  1274→  1274→### 24.1 Brand assets
+  1275→  1275→- final logo files in usable formats
+  1276→  1276→- monochrome and color variants if available
+  1277→  1277→- clear-space and background-use rules
+  1278→  1278→
+  1279→  1279→### 24.2 Event facts
+  1280→  1280→- confirmed dates
+  1281→  1281→- confirmed venue
+  1282→  1282→- opening hours
+  1283→  1283→- city and address details
+  1284→  1284→- access rules
+  1285→  1285→
+  1286→  1286→### 24.3 Commercial content
+  1287→  1287→- verified visitor profile
+  1288→  1288→- verified exhibitor benefits
+  1289→  1289→- stand participation information
+  1290→  1290→- brochure
+  1291→  1291→- floor plan if available
+  1292→  1292→
+  1293→  1293→### 24.4 Media
+  1294→  1294→- high-quality event footage or suitable curated footage
+  1295→  1295→- venue imagery
+  1296→  1296→- exhibition photos
+  1297→  1297→- product category photography
+  1298→  1298→- speaker images if speakers exist
+  1299→  1299→
+  1300→  1300→### 24.5 Trust content
+  1301→  1301→- verified statistics
+  1302→  1302→- confirmed partners and sponsors
+  1303→  1303→- institutional support details if real
+  1304→  1304→- media partner logos
+  1305→  1305→
+  1306→  1306→### 24.6 Editorial content
+  1307→  1307→- news items
+  1308→  1308→- deadlines
+  1309→  1309→- announcements
+  1310→  1310→- post-show report if previous edition exists
+  1311→  1311→
+  1312→  1312→## 25. Recommended Design Workflow
+  1313→  1313→
+  1314→  1314→### 25.1 Phase 1: structure and direction
+  1315→  1315→- finalize site map
+  1316→  1316→- finalize header logic
+  1317→  1317→- finalize homepage architecture
+  1318→  1318→- finalize visual direction board
+  1319→  1319→- define what content is verified vs pending
+  1320→  1320→
+  1321→  1321→### 25.2 Phase 2: homepage design
+  1322→  1322→- design hero
+  1323→  1323→- define event facts rail
+  1324→  1324→- build core homepage sections
+  1325→  1325→- define global footer and partner rail
+  1326→  1326→- test desktop and mobile rhythm
+  1327→  1327→
+  1328→  1328→### 25.3 Phase 3: key inner pages
+  1329→  1329→- Visit
+  1330→  1330→- Exhibit
+  1331→  1331→- Programme
+  1332→  1332→- Sectors
+  1333→  1333→- Exhibitors
+  1334→  1334→- Venue & Travel
+  1335→  1335→
+  1336→  1336→### 25.4 Phase 4: secondary pages and content states
+  1337→  1337→- Partners
+  1338→  1338→- News
+  1339→  1339→- About
+  1340→  1340→- Contact
+  1341→  1341→- fallbacks for incomplete data states
+  1342→  1342→
+  1343→  1343→### 25.5 Phase 5: multilingual and refinement pass
+  1344→  1344→- LTR and RTL review
+  1345→  1345→- mobile refinement
+  1346→  1346→- spacing consistency
+  1347→  1347→- content stress testing
+  1348→  1348→
+  1349→  1349→## 26. Design QA Checklist
+  1350→  1350→
+  1351→  1351→Before the design is considered ready, confirm the following.
+  1352→  1352→
+  1353→  1353→### 26.1 Brand and first impression
+  1354→  1354→- does the site feel like a serious international exhibition?
+  1355→  1355→- is the first screen clear within seconds?
+  1356→  1356→- does the logo treatment feel premium and restrained?
+  1357→  1357→
+  1358→  1358→### 26.2 Content hierarchy
+  1359→  1359→- are date and venue easy to find?
+  1360→  1360→- are the two main CTAs obvious?
+  1361→  1361→- are Visit and Exhibit paths clear?
+  1362→  1362→- are sectors and program discoverable without searching?
+  1363→  1363→
+  1364→  1364→### 26.3 Visual quality
+  1365→  1365→- are sections distinct without feeling fragmented?
+  1366→  1366→- is typography doing enough of the heavy lifting?
+  1367→  1367→- is the red accent controlled and effective?
+  1368→  1368→- do photography and video feel real and high quality?
+  1369→  1369→
+  1370→  1370→### 26.4 Usability
+  1371→  1371→- can repeat visitors find what they need quickly?
+  1372→  1372→- are dropdowns understandable?
+  1373→  1373→- does the mobile header remain practical?
+  1374→  1374→- do footer and pre-footer content stay useful?
+  1375→  1375→
+  1376→  1376→### 26.5 Trust
+  1377→  1377→- are all proof elements verified?
+  1378→  1378→- are placeholder states clearly intentional?
+  1379→  1379→- does anything feel fabricated or inflated?
+  1380→  1380→
+  1381→  1381→### 26.6 Motion
+  1382→  1382→- does motion add polish without slowing down use?
+  1383→  1383→- is reduced motion respected?
+  1384→  1384→- does the site still feel strong with motion minimized?
+  1385→  1385→
+  1386→  1386→## 27. What to Avoid at All Costs
+  1387→  1387→
+  1388→  1388→- designing from the client document as if it were the brief
+  1389→  1389→- using fake statistics, fake testimonials, or fake logos
+  1390→  1390→- making the hero slogan-driven instead of clear
+  1391→  1391→- exposing too many navigation items flat in the header
+  1392→  1392→- turning every section into a card block
+  1393→  1393→- relying on generic food stock imagery
+  1394→  1394→- using multiple autoplay videos across the site
+  1395→  1395→- making the footer visually weak or overly legalistic
+  1396→  1396→- overusing red until the site feels heavy
+  1397→  1397→- building a homepage that looks like a long list of unrelated sections
+  1398→  1398→- publishing incomplete multilingual content without clear handling
+  1399→  1399→
+  1400→  1400→## 28. Recommended Creative North Star
+  1401→  1401→
+  1402→  1402→If the design is working, the website should create this impression:
+  1403→  1403→
+  1404→  1404→"This is a credible, organized, international trade exhibition with real business value, clear participation paths, strong category breadth, and a polished modern presentation."
+  1405→  1405→
+  1406→  1406→The best final outcome is not the most visually loud version. It is the cleanest, sharpest, most deliberate version.
+  1407→  1407→
+  1408→  1408→The site should feel confident enough that exhibitors, trade visitors, and partners immediately understand that the event is being presented seriously.
+  1409→  1409→
+  1410→  1410→## 29. Final Direction Summary
+  1411→  1411→
+  1412→  1412→The strongest design direction for Food Arabia Exhibition is:
+  1413→  1413→
+  1414→  1414→- premium international visual tone
+  1415→  1415→- commercial and conversion-aware structure
+  1416→  1416→- cinematic but disciplined hero
+  1417→  1417→- layered exhibition-style header
+  1418→  1418→- audience split early in the homepage
+  1419→  1419→- sectorized content architecture
+  1420→  1420→- strong program and planning support
+  1421→  1421→- partner rail integrated with a clean global footer
+  1422→  1422→- restrained motion
+  1423→  1423→- multilingual-ready layout system
+  1424→  1424→- strict content credibility rules
+  1425→  1425→
+  1426→  1426→This is the design foundation that should guide all later wireframing, visual exploration, content preparation, and implementation decisions.
+  1427→  1427→

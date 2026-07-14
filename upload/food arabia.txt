@@ -1,0 +1,258 @@
+1. Brand Identity & Global Metadata
+Color Palette Reference
+Primary Accent: Red (#C00000)
+
+Dark Accent: Dark Red (#8B0000)
+
+Base Light: White (#FFFFFF) & Light Gray (#F5F5F5)
+
+Base Dark: Off-Black (#222222)
+
+Language Support
+Trilingual: English, French, Arabic
+
+Core Key Performance Indicators (KPIs) / Stats
+Total Visitors: 20,000+
+
+Exhibitors: 500+
+
+Speakers: 200+
+
+Countries Represented: 30+
+
+2. Core Page Content & Structure
+PAGE 1: HOME (Accueil)
+Hero Copy:
+
+Title: FOOD ARABIA EXHIBITION
+
+Subtitle: The International Exhibition for Food, Beverage, Processing & Packaging Industries
+
+Event Metadata: [Date Placeholder] | [Venue Placeholder]
+
+Main Description: FOOD ARABIA Exhibition is a premier international trade event bringing together manufacturers, suppliers, distributors, retailers, investors, government institutions, and industry professionals from around the world. The exhibition serves as a strategic platform for discovering innovative products, exploring emerging technologies, building business partnerships, and expanding into new markets across the Middle East, North Africa, and beyond.
+
+Primary Actions (CTAs):
+
+Become an Exhibitor
+
+Register as a Visitor
+
+Book Your Stand
+
+Download Brochure
+
+About Section (Quick Intro):
+
+Heading: Connecting Global Food Business
+
+Body: FOOD ARABIA Exhibition is dedicated to promoting innovation, trade, and investment within the global food industry. Our mission is to create an international marketplace where companies can establish new business relationships, discover market trends, and exchange expertise with professionals from every segment of the food supply chain.
+
+Sectors Grid (High-level Overview):
+
+Displays titles of key sectors (e.g., Organic and Healthy Food, Grocery, Dairy Products, etc.) paired with an interactive trigger (e.g., "View More Sectors" or indicating participating company counts).
+
+Exhibiting Countries Showcase:
+
+A clean grid or listing of participating countries (e.g., Algeria, Egypt, UAE, Tunisia, Turkey, Brazil, India, China, etc.) with corresponding flags.
+
+Testimonials (Hear From Our Exhibitors):
+
+Quote 1: "FOOD ARABIA is a fantastic platform for major food production companies to use as a way to enter regional markets."
+
+Quote 2: "The exhibition sets up all exhibitors to generate great business deals and helps increase global expansion."
+
+Quote 3: "It consistently proves productive, offering numerous valuable contacts. It is an excellent opportunity to meet with partners."
+
+PAGE 2: ABOUT FOOD ARABIA
+Pillars of the Exhibition:
+
+Our Mission: To provide a world-class international exhibition that connects businesses, encourages innovation, promotes sustainable food production, and facilitates long-term commercial partnerships across regional and global markets.
+
+Our Vision: To become one of the leading international food exhibitions in the Middle East and North Africa, recognized for excellence, innovation, and business opportunities that drive the future of the food industry.
+
+Our Values: Innovation, Quality, Sustainability, International Collaboration, Professional Excellence, Customer Satisfaction.
+
+Exhibition Highlights (What visitors can expect):
+
+International exhibitors, National pavilions, Product launches, Live cooking demonstrations, Business matchmaking, Investment opportunities, Expert conferences, Networking events, Innovation showcase, Awards ceremony.
+
+PAGE 3: EXHIBITING (Exposer)
+Value Proposition:
+
+Heading: Why Exhibit at FOOD ARABIA?
+
+Focus Point 1: Opportunity to Grow Your Business. Reach regional import markets with substantial consumption capacity.
+
+Focus Point 2: Generate New Business Leads. Direct face-to-face interactions, access to targeted trade buyers, and live product demonstrations.
+
+Focus Point 3: New Market Insights. The perfect springboard to learn what is happening within the food and beverage industry and analyze competitors.
+
+Focus Point 4: Networking and Meetings. Join thousands of industry peers to make new contacts and reinforce existing relationships.
+
+Exhibitor Support & Logistics (Guide):
+
+Visa & Accommodation: Benefit from exclusive deals with partnered hotels for your stay during the exhibition.
+
+Freight, Handling & Customs: Ensure timely delivery of your products and equipment with the official freight handler.
+
+Exhibitor Checklist: Tips and steps to ensure a productive event prep.
+
+Interactive / Action Elements:
+
+Stand Pricing Grid & Hall Floorplan (Placeholder data)
+
+Link to download the PDF Event Brochure
+
+Exhibitor Booking Form (See Section 3)
+
+PAGE 4: VISITING (Visiter)
+Value Proposition:
+
+Heading: Why Visit FOOD ARABIA?
+
+Body: Visiting FOOD ARABIA means gaining direct access to thousands of products, hundreds of international exhibitors, and the latest innovations shaping the global food and beverage industry. The exhibition offers valuable networking opportunities, educational conferences, live product demonstrations, and exclusive business meetings.
+
+Professional Visitor Profile (Who You Will Meet):
+
+Importers, Exporters, Wholesalers, Retail Chains, Supermarkets, Hypermarkets, Hotels, Restaurants, Catering Companies, Government Authorities, Investors, Food Manufacturers, Hospitality Professionals, Procurement Managers.
+
+Travel & Logistics Support:
+
+Visa information, Recommended travel and transit methods, Partnered hotels list.
+
+Interactive Element:
+
+Visitor Registration Form (See Section 3)
+
+PAGE 5: INDUSTRY SECTORS (Secteurs)
+Full List of Targeted Exhibition Sectors:
+
+Food Products & Grocery: Fresh and processed food products from leading international manufacturers.
+
+Beverages & Soft Drinks: Coffee, tea, juices, mineral water, dairy beverages, soft drinks, and specialty drinks.
+
+Dairy Products & Cheese: Milk, cheese, yogurt, butter, cream, dairy technologies, and ingredients.
+
+Meat, Poultry & Halal: Fresh meat, frozen products, halal meat, poultry processing, and packaging.
+
+Seafood: Fish, shrimp, shellfish, frozen seafood, aquaculture technologies, and processing equipment.
+
+Bakery & Pastry: Bakery ingredients, bread, cakes, pastries, ovens, bakery equipment, and packaging.
+
+Confectionery & Snacks: Chocolate, candies, biscuits, desserts, snacks, and premium sweets.
+
+Fruits & Vegetables: Fresh produce, frozen vegetables, organic farming, dried fruits, and preservation technologies.
+
+Organic & Healthy Food: Natural products, gluten-free foods, vegan products, functional foods, and nutritional supplements.
+
+Frozen Food & Cold Chain: Frozen vegetables, meat, seafood, ready meals, and cold-chain logistics.
+
+Ingredients: Food additives, flavors, spices, herbs, enzymes, and functional ingredients.
+
+Packaging: Food packaging materials, labeling systems, sustainable packaging, and smart packaging technologies.
+
+Processing Equipment: Production machinery, automation systems, filling lines, conveyors, industrial refrigeration, and quality control systems.
+
+Featured Categories: Dates, Olive Oil, Halal Certification.
+
+PAGE 6: CONFERENCE (Conférence)
+Main Copy:
+
+Heading: FOOD ARABIA Conference
+
+Body: Bringing together international experts, industry leaders, policymakers, researchers, and innovators to discuss the latest developments affecting the food and beverage sector.
+
+Core Agenda Themes:
+
+Food Safety, Artificial Intelligence in the Food Industry, Sustainable Agriculture, Halal Certification, Smart Manufacturing, Supply Chain & Logistics, Food Security, Digital Transformation, Export Opportunities, Investment Trends.
+
+Schedule & Speakers Profile Grid: (Database structure for dynamic programmatic updates).
+
+PAGE 7: EXHIBITORS DIRECTORY (Annuaire des Exposants)
+Interactive Search & Catalog Engine:
+
+Allows visitors and investors to explore participating brands.
+
+Filter Categories: By Country, By Industry Sector.
+
+Data Profile: Brand Logo, Company Name, Country, Stand Number, Description, Sector.
+
+PAGE 8: NEWS & DIGITAL COMMUNITY (Actualités et Communauté)
+Digital Community Module:
+
+Networking Platform Copy: Join the digital community to network with top industry speakers, participate in valuable workshops, gain access to exclusive content, request meetings, and benefit from matchmaking tools.
+
+Articles & Market Insights:
+
+News feed covering consumer behavior trends, market statistics (e.g., dairy and meat industry indicators), and essential B2B communication tasks.
+
+Media Gallery Grid:
+
+Filterable archive for Photos, Event Videos, Drone Footage, and past event editions.
+
+PAGE 9: SPONSORS & PARTNERS (Partenaires)
+Categorized display grids showing high-resolution logos linking out to external URLs:
+
+Government / Official Support: Ministries of Agriculture, Chambers of Commerce, Trade Associations.
+
+Sponsors: Platinum, Gold, Silver.
+
+Media & Industry Partners: Specialized B2B media, Retail networks.
+
+PAGE 10: CONTACT
+Contact Information:
+
+Opening Hours & Schedule
+
+Venue Name & Location Address
+
+Official Contact Phone Number & Email Address
+
+Google Maps / Interactive Map Embed
+
+General Inquiry Form
+
+3. Data Entry Forms Schema
+Form 1: Exhibitor Space Booking
+Input Data Fields:
+
+First Name, Last Name
+
+Company Name, Job Title / Function
+
+Country, Telephone, Email Address
+
+Company Website URL
+
+Target Sector (Select dropdown)
+
+Desired Stand Area / Square Footage (e.g., Space Only, Shell Scheme)
+
+Message / Requirements
+
+System Event Action: Submits application to the backoffice database, fires an email notification to the organizers, and sends a styled HTML confirmation email back to the prospective exhibitor.
+
+Form 2: Visitor Ticket / Badge Registration
+Input Data Fields:
+
+Full Name, Email Address, Telephone
+
+Company Name, Job Title / Function
+
+Country
+
+System Event Action: Enters details into database, generates a PDF entry ticket with a unique QR Code, and sends the confirmation email containing the ticket.
+
+4. Admin Management Schema (Backoffice Requirements)
+The administrative dashboard needs the capability to read, write, update, and export CSV/PDF logs for:
+
+Exhibitors List: Manage profiles, stand locations, and booking inquiries.
+
+Visitor Database: Track registrations and QR-code check-in validations.
+
+Sectors & Sponsors: Update active directories and logo grids.
+
+Agenda & Speakers: Update conference programs, hours, and speakers.
+
+Insights & News: Publish media releases, edit articles, and manage media galleries.

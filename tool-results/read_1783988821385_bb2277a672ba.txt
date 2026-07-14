@@ -1,0 +1,602 @@
+     1→# Food Arabia Exhibition Wireframe Package
+     2→
+     3→## Document Role
+     4→
+     5→This document is the first visual-phase wireframe package for the Food Arabia Exhibition website.
+     6→
+     7→It translates the strategic direction from:
+     8→
+     9→- `food-arabia-website-design-guide.md`
+    10→- `food-arabia-website-execution-blueprint.md`
+    11→
+    12→into concrete layout structures that can be reviewed before high-fidelity visual design begins.
+    13→
+    14→This is not a technical document and not a final copywriting document. It is a practical grayscale design reference showing:
+    15→
+    16→- what appears where
+    17→- how the layout is grouped
+    18→- how the navigation behaves
+    19→- how the homepage is structured on desktop and mobile
+    20→- how the footer and partner rail are composed
+    21→- how incomplete business content should be handled gracefully
+    22→
+    23→The goal is to remove structural ambiguity before any full visual mockups are produced.
+    24→
+    25→---
+    26→
+    27→# 1. Global Design Frame
+    28→
+    29→## 1.1 Visual intent
+    30→
+    31→The website should feel like a modern international trade exhibition platform.
+    32→
+    33→It should communicate:
+    34→
+    35→- credibility
+    36→- commercial value
+    37→- event scale
+    38→- practical usefulness
+    39→- premium cleanliness
+    40→- controlled motion
+    41→
+    42→It should not feel like:
+    43→
+    44→- a consumer food brand
+    45→- a restaurant site
+    46→- a festival microsite
+    47→- a corporate brochure template
+    48→- a decorative concept page
+    49→
+    50→## 1.2 Wireframe interpretation rules
+    51→
+    52→These wireframes are grayscale by intention.
+    53→
+    54→They define:
+    55→
+    56→- hierarchy
+    57→- spacing logic
+    58→- content rhythm
+    59→- media placement
+    60→- CTA priority
+    61→- relative emphasis
+    62→
+    63→They do not yet define:
+    64→
+    65→- final colors
+    66→- final typeface
+    67→- final image selection
+    68→- final microcopy
+    69→- final animation durations
+    70→
+    71→## 1.3 Layout behavior principles
+    72→
+    73→### Open section architecture
+    74→Sections should mostly live as clean horizontal bands with strong internal content constraints.
+    75→
+    76→Avoid turning each section into a floating isolated card.
+    77→
+    78→### Controlled content width
+    79→Text and content should align to a clear central content frame. Full-width media can exist, but reading zones should remain disciplined.
+    80→
+    81→### Strong first-screen hierarchy
+    82→The first screen should always answer:
+    83→
+    84→- what is this event?
+    85→- where and when is it?
+    86→- what can I do now?
+    87→
+    88→### Equal treatment for the two primary journeys
+    89→The visitor and exhibitor paths should feel intentionally balanced on the homepage, even if one CTA is more prominent in selected locations.
+    90→
+    91→### Practicality over novelty
+    92→Every module must support understanding, conversion, or planning.
+    93→
+    94→## 1.4 CTA hierarchy framework
+    95→
+    96→### Global default hierarchy
+    97→- Primary: Register to Visit
+    98→- Secondary: Book a Stand
+    99→- Tertiary: Download Brochure
+   100→
+   101→### Wireframe conventions
+   102→In these wireframes:
+   103→
+   104→- `[PRIMARY CTA]` indicates strongest action
+   105→- `[SECONDARY CTA]` indicates second-level action
+   106→- `text link` indicates tertiary action
+   107→
+   108→## 1.5 Whitespace and rhythm
+   109→
+   110→The site should breathe.
+   111→
+   112→General rhythm principles:
+   113→
+   114→- hero = largest, most cinematic zone
+   115→- event facts rail = compact structural band
+   116→- editorial sections = medium to generous vertical spacing
+   117→- practical modules = tighter but still comfortable spacing
+   118→- footer = calm, spacious, not compressed
+   119→
+   120→## 1.6 Media usage logic
+   121→
+   122→### Hero
+   123→One full-scale cinematic background video or poster image.
+   124→
+   125→### Main body
+   126→Primarily static photography and structured media blocks.
+   127→
+   128→### Secondary motion moment
+   129→One intentional event film module later on the homepage.
+   130→
+   131→### Do not
+   132→- autoplay video in multiple sections
+   133→- overload sections with decorative motion
+   134→- use tiny decorative thumbnails for no reason
+   135→
+   136→---
+   137→
+   138→# 2. Wireframe Legend
+   139→
+   140→Use this legend when reading the ASCII wireframes.
+   141→
+   142→- `====` structural band / separation
+   143→- `[ ... ]` interactive item or content block
+   144→- `( ... )` annotation or optional notes
+   145→- `|` vertical grouping or columns
+   146→- `>` direction or progression
+   147→- `CTA` call to action
+   148→- `MEDIA` image / video / poster area
+   149→- `COPY` text block
+   150→- `META` practical info block
+   151→
+   152→All content names are structural placeholders unless marked as factual.
+   153→
+   154→---
+   155→
+   156→# 3. Header System Wireframes
+   157→
+   158→The header is a three-layer exhibition system on desktop and a condensed action-first system on mobile.
+   159→
+   160→---
+   161→
+   162→## 3.1 Desktop Homepage Header - Top State
+   163→
+   164→```text
+   165→====================================================================================
+   166→| DATE / EVENT WINDOW | VENUE / CITY                           COUNTDOWN | LANG     |
+   167→====================================================================================
+   168→| LOGO / BRAND LOCKUP                     EVENT DESCRIPTOR      [Book a Stand] [Register] |
+   169→====================================================================================
+   170→| Visit | Exhibit | Programme | Exhibitors | Partners | News | About                  |
+   171→====================================================================================
+   172→(transparent or lightly treated over hero)
+   173→```
+   174→
+   175→### Structural notes
+   176→
+   177→- Layer 1 is a slim utility strip.
+   178→- Layer 2 is the primary identity and conversion row.
+   179→- Layer 3 is the navigation row.
+   180→- All three together should still feel lighter than the hero content, not heavier.
+   181→- The logo should not be crowded by small adjacent text.
+   182→- The CTA area must stay stable in width to avoid layout shifts.
+   183→
+   184→### Alignment logic
+   185→
+   186→- Left side anchors the identity of the event.
+   187→- Right side anchors action.
+   188→- Navigation row spans beneath in a clean straight line.
+   189→- Content edges of all rows should align vertically.
+   190→
+   191→### Content behavior
+   192→
+   193→Layer 1 should include only truly useful utility information.
+   194→
+   195→Layer 2 should contain:
+   196→- logo
+   197→- possibly one short metadata line or event descriptor
+   198→- two main actions
+   199→
+   200→Layer 3 should not include every page link. Deep links belong in dropdown panels.
+   201→
+   202→---
+   203→
+   204→## 3.2 Desktop Homepage Header - Scrolled State
+   205→
+   206→```text
+   207→====================================================================================
+   208→| LOGO              Visit | Exhibit | Programme | Exhibitors | Partners | News | About |
+   209→|                                              [Book a Stand] [Register]             |
+   210→====================================================================================
+   211→(solid light background, compact height)
+   212→```
+   213→
+   214→### Structural notes
+   215→
+   216→- The utility bar may collapse completely or reduce into a minimal summary line depending on height testing.
+   217→- The scrolled state must feel compact and efficient.
+   218→- It should remain clearly premium, not utilitarian.
+   219→
+   220→### Behavior rules
+   221→
+   222→- Logo becomes slightly smaller.
+   223→- Nav text becomes darker and more practical.
+   224→- CTA visibility remains strong.
+   225→- Transition should feel fast and quiet.
+   226→- The scrolled header should not consume too much vertical space on laptop screens.
+   227→
+   228→---
+   229→
+   230→## 3.3 Inner-Page Desktop Header
+   231→
+   232→```text
+   233→====================================================================================
+   234→| DATE / VENUE                                              LANG                    |
+   235→====================================================================================
+   236→| LOGO / BRAND                            [Book a Stand] [Register to Visit]        |
+   237→====================================================================================
+   238→| Visit | Exhibit | Programme | Exhibitors | Partners | News | About                |
+   239→====================================================================================
+   240→```
+   241→
+   242→### Structural notes
+   243→
+   244→- Inner pages start in the solid header state.
+   245→- The utility bar remains acceptable on desktop if it stays quiet.
+   246→- The active top-level nav section must be visually distinct.
+   247→
+   248→### Use case
+   249→
+   250→This state is used for:
+   251→- Visit
+   252→- Exhibit
+   253→- Programme
+   254→- Exhibitors
+   255→- Sectors
+   256→- Partners
+   257→- Venue & Travel
+   258→- News
+   259→- About
+   260→- Contact
+   261→
+   262→---
+   263→
+   264→## 3.4 Mobile Header - Closed State
+   265→
+   266→```text
+   267→======================================================
+   268→| LOGO                      [Register]        [Menu]  |
+   269→======================================================
+   270→```
+   271→
+   272→### Structural notes
+   273→
+   274→- Mobile should not try to preserve all three desktop layers visibly.
+   275→- The mobile header must expose one strong action without overwhelming the top area.
+   276→- Register is the default visible action because it is the broadest primary journey.
+   277→
+   278→### Optional variation
+   279→
+   280→On the Exhibit page or targeted exhibitor campaign pages, the visible button may switch to `[Book a Stand]`.
+   281→
+   282→### Content rules
+   283→
+   284→- Keep the logo readable.
+   285→- Keep tap targets comfortable.
+   286→- Do not squeeze date, venue, countdown, and both CTAs into the closed state.
+   287→
+   288→---
+   289→
+   290→## 3.5 Mobile Navigation Drawer - Open State
+   291→
+   292→```text
+   293→======================================================
+   294→| LOGO                                          [X]   |
+   295→======================================================
+   296→| DATE / EVENT WINDOW                                   |
+   297→| VENUE / CITY                                          |
+   298→| LANG                                                  |
+   299→------------------------------------------------------
+   300→| [Register to Visit]                                   |
+   301→| [Book a Stand]                                        |
+   302→| Download Brochure                                     |
+   303→------------------------------------------------------
+   304→| VISIT        >                                        |
+   305→| EXHIBIT      >                                        |
+   306→| PROGRAMME    >                                        |
+   307→| EXHIBITORS   >                                        |
+   308→| PARTNERS     >                                        |
+   309→| NEWS         >                                        |
+   310→| ABOUT        >                                        |
+   311→------------------------------------------------------
+   312→| Contact                                               |
+   313→| Privacy / Terms / Accessibility                       |
+   314→======================================================
+   315→```
+   316→
+   317→### Structural notes
+   318→
+   319→- Primary actions appear near the top, before deep navigation.
+   320→- Main categories can expand accordion-style to reveal secondary links.
+   321→- The drawer should feel like a focused mobile route map, not a dumping ground.
+   322→
+   323→### Accordion behavior
+   324→
+   325→When opened, a section reveals only useful grouped links, for example:
+   326→
+   327→```text
+   328→VISIT
+   329→- Why Visit
+   330→- Register
+   331→- Sectors
+   332→- Venue & Travel
+   333→- Visitor FAQ
+   334→```
+   335→
+   336→### Design caution
+   337→
+   338→Do not insert promotional imagery in the mobile drawer.
+   339→
+   340→---
+   341→
+   342→# 4. Mega Menu Wireframes
+   343→
+   344→Each desktop mega menu should behave like a curated panel, not a default dropdown list.
+   345→
+   346→Recommended composition:
+   347→- left = grouped links
+   348→- right = one feature block
+   349→- overall = breathable, clean, warm-light panel
+   350→
+   351→---
+   352→
+   353→## 4.1 Visit Mega Menu
+   354→
+   355→```text
+   356→====================================================================================
+   357→| VISIT                                                                      [X]     |
+   358→------------------------------------------------------------------------------------
+   359→| Why Visit                  | FEATURE PANEL                                         |
+   360→| Visitor Registration       | Short value statement                                 |
+   361→| Who You Will Meet          | Supporting line                                       |
+   362→| Sectors                    | [Register to Visit]                                   |
+   363→| Programme Highlights       | (optional small event-floor image)                    |
+   364→| Venue & Travel             |                                                       |
+   365→| Visitor FAQ                |                                                       |
+   366→====================================================================================
+   367→```
+   368→
+   369→### Notes
+   370→
+   371→- The feature panel should reinforce visitor value, not repeat the link list.
+   372→- If event photography is weak or unconfirmed, omit the image and keep the panel text-based.
+   373→
+   374→---
+   375→
+   376→## 4.2 Exhibit Mega Menu
+   377→
+   378→```text
+   379→====================================================================================
+   380→| EXHIBIT                                                                    [X]     |
+   381→------------------------------------------------------------------------------------
+   382→| Why Exhibit                | FEATURE PANEL                                         |
+   383→| Market Opportunity         | Short exhibitor value statement                       |
+   384→| Stand Options              | [Book a Stand]                                        |
+   385→| Exhibitor Guide            | Download Brochure                                     |
+   386→| Logistics & Services       | (optional focused business/event image)               |
+   387→| Floor Plan (conditional)   |                                                       |
+   388→| Exhibitor FAQ              |                                                       |
+   389→====================================================================================
+   390→```
+   391→
+   392→### Notes
+   393→
+   394→- The CTA should be commercially strong here.
+   395→- If stand options or floor plan are not ready, remove those links rather than publish weak placeholders.
+   396→
+   397→---
+   398→
+   399→## 4.3 Programme Mega Menu
+   400→
+   401→```text
+   402→====================================================================================
+   403→| PROGRAMME                                                                  [X]     |
+   404→------------------------------------------------------------------------------------
+   405→| Programme Overview         | FEATURE PANEL                                         |
+   406→| Full Schedule              | Next highlighted session or theme                     |
+   407→| Speakers                   | [View Programme]                                      |
+   408→| Conference Themes          | (optional date/time snippet if real)                  |
+   409→| Live Demonstrations        |                                                       |
+   410→| Matchmaking (conditional)  |                                                       |
+   411→====================================================================================
+   412→```
+   413→
+   414→### Notes
+   415→
+   416→- If no detailed programme exists yet, the feature panel can display thematic tracks instead of a fake session.
+   417→- Only show Live Demonstrations or Matchmaking if they are real, defined offerings.
+   418→
+   419→---
+   420→
+   421→## 4.4 Exhibitors Mega Menu
+   422→
+   423→```text
+   424→====================================================================================
+   425→| EXHIBITORS                                                                 [X]     |
+   426→------------------------------------------------------------------------------------
+   427→| Exhibitor Directory       | FEATURE PANEL                                          |
+   428→| Browse by Sector          | Search field or featured exhibitor                     |
+   429→| Browse by Country         | [Explore Exhibitors]                                   |
+   430→| Country Pavilions         | (optional company/pavilion preview)                    |
+   431→| Floor Plan (conditional)  |                                                        |
+   432→====================================================================================
+   433→```
+   434→
+   435→### Notes
+   436→
+   437→- If exhibitor data is not ready, replace the feature area with participation-focused copy and route users toward sectors or exhibitor recruitment.
+   438→
+   439→---
+   440→
+   441→## 4.5 Partners Mega Menu
+   442→
+   443→```text
+   444→====================================================================================
+   445→| PARTNERS                                                                   [X]     |
+   446→------------------------------------------------------------------------------------
+   447→| Sponsors                  | FEATURE PANEL                                          |
+   448→| Strategic Partners        | Sponsor or partner overview line                       |
+   449→| Official Support          | Sponsorship/partnership CTA if applicable              |
+   450→| Media Partners            | (optional principal partner preview)                   |
+   451→====================================================================================
+   452→```
+   453→
+   454→### Notes
+   455→
+   456→- This panel should stay concise.
+   457→- It should not become a mini logo wall.
+   458→
+   459→---
+   460→
+   461→## 4.6 News Mega Menu
+   462→
+   463→```text
+   464→====================================================================================
+   465→| NEWS                                                                       [X]     |
+   466→------------------------------------------------------------------------------------
+   467→| Latest News               | FEATURE PANEL                                          |
+   468→| Industry Insights         | Featured announcement or article                       |
+   469→| Media Gallery             | [Read More] or [View News]                             |
+   470→| Press & Media             |                                                        |
+   471→| Post-Show Report          |                                                        |
+   472→====================================================================================
+   473→```
+   474→
+   475→### Notes
+   476→
+   477→- If the content archive is not ready, reduce this panel significantly.
+   478→- Do not link to a thin article index or placeholder gallery.
+   479→
+   480→---
+   481→
+   482→## 4.7 About Mega Menu
+   483→
+   484→```text
+   485→====================================================================================
+   486→| ABOUT                                                                      [X]     |
+   487→------------------------------------------------------------------------------------
+   488→| About Food Arabia         | FEATURE PANEL                                          |
+   489→| Event Positioning         | Confirmed date / venue summary                         |
+   490→| Organizers                | [Contact the Team]                                     |
+   491→| Venue & Travel            |                                                        |
+   492→| Contact                   |                                                        |
+   493→====================================================================================
+   494→```
+   495→
+   496→### Notes
+   497→
+   498→- This panel should help orient trust, not become long or self-promotional.
+   499→
+   500→---
+   501→
+   502→# 5. Homepage Desktop Wireframe
+   503→
+   504→This is the main master layout for the homepage.
+   505→
+   506→---
+   507→
+   508→## 5.1 Full-page desktop wireframe
+   509→
+   510→```text
+   511→====================================================================================================
+   512→| UTILITY BAR: DATE | VENUE / CITY                                       COUNTDOWN | LANG          |
+   513→====================================================================================================
+   514→| LOGO / EVENT DESCRIPTOR                                         [Book a Stand] [Register]         |
+   515→====================================================================================================
+   516→| Visit | Exhibit | Programme | Exhibitors | Partners | News | About                               |
+   517→====================================================================================================
+   518→|                                                                                            HERO    |
+   519→| [Eyebrow: event category]                                                                    VIDEO |
+   520→| FOOD ARABIA EXHIBITION                                                                        /   |
+   521→| Concise positioning statement                                                                    |
+   522→| DATE | VENUE | CITY                                                                              |
+   523→| [Register to Visit] [Book a Stand]   Download Brochure                                           |
+   524→|                                                                                                  |
+   525→|                                                                         visible motion / scale   |
+   526→|                                                                                                  |
+   527→|                                                                                 scroll cue       |
+   528→====================================================================================================
+   529→| DATE | VENUE | OPENING HOURS | ACCESS TYPE | DIRECTIONS                                          |
+   530→====================================================================================================
+   531→| VERIFIED PROOF / SCALE                                                                           |
+   532→| [Metric 1]      [Metric 2]      [Metric 3]      [Metric 4]                                       |
+   533→====================================================================================================
+   534→| MARKET OPPORTUNITY                                                                                |
+   535→| COPY BLOCK                                                      LARGE EDITORIAL MEDIA            |
+   536→| 1 short intro paragraph                                          (event/business image)          |
+   537→| 3 supporting points                                                                            |
+   538→====================================================================================================
+   539→| CHOOSE YOUR PATH                                                                                 |
+   540→| FOR VISITORS                                           FOR EXHIBITORS                            |
+   541→| short statement                                        short statement                           |
+   542→| - benefit                                              - benefit                                 |
+   543→| - benefit                                              - benefit                                 |
+   544→| - benefit                                              - benefit                                 |
+   545→| [Plan Your Visit]                                      [Explore Exhibiting]                      |
+   546→====================================================================================================
+   547→| SECTORS                                                                                          |
+   548→| [Sector] [Sector] [Sector] [Sector]                                                              |
+   549→| [Sector] [Sector] [Sector] [Sector]                                                              |
+   550→|                                                              View All Sectors >                  |
+   551→====================================================================================================
+   552→| EXPERIENCE FOOD ARABIA                                                                           |
+   553→| LARGE FEATURE MEDIA                               SELECTABLE EXPERIENCE LIST                     |
+   554→|                                                   > Conference Programme                         |
+   555→|                                                   > Live Demonstrations                          |
+   556→|                                                   > Matchmaking                                  |
+   557→|                                                   > Product Launches                             |
+   558→|                                                   > Innovation Showcase                          |
+   559→|                                                   > Country Pavilions                            |
+   560→====================================================================================================
+   561→| PROGRAMME PREVIEW                                                                                |
+   562→| DAY / TRACK TABS                                                                                 |
+   563→| [time] [session title] [format/stage] [speaker]                                                  |
+   564→| [time] [session title] [format/stage] [speaker]                                                  |
+   565→| [time] [session title] [format/stage] [speaker]                                                  |
+   566→|                                                      [View Full Programme]                      |
+   567→====================================================================================================
+   568→| EXHIBITORS / GLOBAL PARTICIPATION                                                                |
+   569→| FEATURED EXHIBITORS OR PRE-LAUNCH PARTICIPATION MESSAGE                                          |
+   570→| search / filters / featured logos only if real                                                   |
+   571→====================================================================================================
+   572→| EVENT FILM                                                                                       |
+   573→| LARGE POSTER FRAME + PLAY                            short supporting copy                        |
+   574→====================================================================================================
+   575→| VENUE & TRAVEL                                                                                   |
+   576→| VENUE MEDIA                                PRACTICAL INFO + MAP SNAPSHOT                         |
+   577→|                                            [Plan Your Journey]                                   |
+   578→====================================================================================================
+   579→| LATEST NEWS                                                                                      |
+   580→| [Article 1]                      [Article 2]                       [Article 3]                   |
+   581→====================================================================================================
+   582→| FINAL CTA: Take your place at Food Arabia                                                        |
+   583→| [Register to Visit] [Book a Stand] Download Brochure                                             |
+   584→====================================================================================================
+   585→| PRINCIPAL SUPPORT / FEATURED SPONSORS                                                            |
+   586→====================================================================================================
+   587→| CONTINUOUS PARTNER / MEDIA RAIL                                                                  |
+   588→====================================================================================================
+   589→| FOOTER                                                                                           |
+   590→====================================================================================================
+   591→```
+   592→
+   593→---
+   594→
+   595→## 5.2 Section-by-section layout notes
+   596→
+   597→### Hero
+   598→
+   599→- left-aligned content block
+   600→- strong negative space for the video to breathe
+
+[showing lines 1-600 of 1177; use offset=601 with limit to continue reading]

@@ -1,0 +1,103 @@
+// This is your Prisma schema file for Food Arabia Exhibition
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Visitor ticket registrations — generates a PDF ticket with QR code.
+model VisitorRegistration {
+  id           String   @id @default(cuid())
+  // Identity
+  fullName     String
+  email        String
+  phone        String
+  // Professional
+  company      String?
+  jobTitle     String?
+  country      String
+  // Internal
+  ticketCode   String   @unique
+  language     String   @default("en")
+  checkedIn    Boolean  @default(false)
+  checkedInAt  DateTime?
+  // Meta
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([email])
+  @@index([country])
+}
+
+/// Exhibitor stand-booking enquiries — submitted to the backoffice.
+model ExhibitorBooking {
+  id           String   @id @default(cuid())
+  // Contact
+  firstName    String
+  lastName     String
+  email        String
+  phone        String
+  // Company
+  company      String
+  jobTitle     String?
+  country      String
+  website      String?
+  // Booking intent
+  targetSector String
+  standType    String   @default("space-only") // space-only | shell-scheme | pavilion
+  standArea    String?  // e.g. "18 sqm"
+  message      String?
+  // Status
+  status       String   @default("new") // new | contacted | confirmed | declined
+  // Meta
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([targetSector])
+}
+
+/// General contact-form messages routed by inquiry type.
+model ContactMessage {
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  phone        String?
+  company      String?
+  country      String?
+  inquiryType  String   @default("general") // exhibitor | visitor | sponsorship | media | general
+  message      String
+  status       String   @default("new") // new | resolved | archived
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([inquiryType])
+  @@index([status])
+}
+
+/// Newsletter subscribers.
+model NewsletterSubscriber {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  language     String   @default("en")
+  source       String   @default("footer")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+/// Brochure download requests (gated).
+model BrochureRequest {
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  company      String?
+  country      String?
+  type         String   @default("exhibitor") // exhibitor | visitor
+  createdAt    DateTime @default(now())
+}

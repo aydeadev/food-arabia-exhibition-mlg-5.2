@@ -1,0 +1,98 @@
+# Food Arabia Exhibition Website — Worklog
+
+## Project Overview
+Building a premium B2B food exhibition website for "Food Arabia Exhibition" — an international food, beverage, processing & packaging trade event targeting the Middle East / North Africa region.
+
+### Source Documents (in /home/z/my-project/upload/)
+- `food arabia.txt` — raw client content brief
+- `food-arabia-website-design-guide.md` — master design guide (strategy, principles, page structure)
+- `food-arabia-website-execution-blueprint.md` — execution blueprint (sitemap, header, mega-menu, page blueprints)
+- `food-arabia-wireframe-package.md` — wireframes (header, mega-menu, homepage desktop/mobile, footer, fallback states)
+- `Food Arabia Logo 3.png` — logo (crossed wheat sheaves + "FoodArabia" wordmark; content in alpha channel)
+
+### Brand
+- Logo: two crossed wheat sheaves + "FoodArabia" wordmark, minimalist, premium
+- Colors: Primary red #C00000, dark red #8B0000, white #FFFFFF, light gray #F5F5F5, off-black #222222
+- Trilingual: English, French, Arabic (RTL)
+
+### Constraint
+- Only `/` route is user-visible (Next.js App Router). All "pages" become sections on a single rich scrolling homepage. Deep content (forms, directory) uses modals/client-state.
+- Backend uses API routes (not server actions) + Prisma (SQLite).
+
+---
+Task ID: 1
+Agent: main
+Task: Read all docs, analyze logo, research food exhibition websites (Gulfood/Anuga/SIAL), provide recommendations.
+
+Work Log:
+- Read all 4 design docs thoroughly (design guide, execution blueprint, wireframe package, client brief).
+- Copied logo to /public/food-arabia-logo.png; discovered content is in alpha channel only (RGB all white).
+- Generated colored logo variants: food-arabia-logo-dark.png (charcoal), food-arabia-logo-red.png (#C00000), food-arabia-logo-white.png (for dark backgrounds).
+- Used VLM to analyze logo: "FoodArabia" wordmark + crossed wheat sheaves, minimalist/premium/corporate.
+- Web-searched leading food exhibition sites (Gulfood, Anuga, SIAL, THAIFEX-Anuga Asia, FHA).
+- Read Gulfood homepage structure for benchmark.
+
+Stage Summary:
+- Docs are excellent and align with industry best practices (Gulfood/Anuga patterns).
+- Key recommendations drafted (see below) — will share with user before building.
+- Logo variants ready for use on light/dark backgrounds.
+- Design direction confirmed: premium B2B, charcoal + controlled red accent, warm off-white base, restrained motion, real-event media feel.
+
+### Recommendations on the docs (to share with user):
+1. First-visit brand reveal (1.0–1.4s) — risky; recommend removing or making <600ms and only on first-ever visit (localStorage), not per session. Gulfood/Anuga/SIAL use no intro animation.
+2. Three-layer desktop header (~130–150px) is heavy; recommend merging utility bar (date/venue) into the brand row as a small metadata lockup, keeping CTAs + nav as the main row → 2 layers, more hero space.
+3. Mega-menu feature panel: keep text-only (drop the optional image) for speed and clean interaction.
+4. Cinematic hero video: ship with a high-quality static poster as default; video as progressive enhancement. Avoid generic stock.
+5. Trilingual EN/FR/AR at launch: build i18n infrastructure + EN fully functional; FR/AR as planned. If AR is mandatory, design RTL from day 1. Don't ship half-translated.
+6. Two CTAs everywhere → decision paralysis. Follow page-specific hierarchy: Home hero leads with "Register to Visit"; /exhibit leads with "Book a Stand".
+7. Stats block (20,000+ visitors etc.): client doc lists as facts, but design guide correctly flags unverified. Recommend clearly-labeled "Expected" figures OR omit and use market-positioning content instead.
+8. Admin backoffice is large scope; phase it. Launch: exhibitor inquiry form + visitor reg with PDF/QR ticket + minimal admin view. Defer full CSV/PDF export dashboard.
+9. Don't ship with "[Date Placeholder] | [Venue Placeholder]" — use a plausible MENA venue as clearly-provisional.
+
+---
+
+---
+Task ID: 2-10
+Agent: main
+Task: Build the complete Food Arabia Exhibition website (frontend + backend) per the design docs.
+
+Work Log:
+- Set up Food Arabia theme in globals.css: warm off-white (#FAF8F5) base, off-black ink (#1C1B19), brand red (#C00000) accent, dark red (#8B0000) hover, stone gray secondary. Added RTL support, custom scrollbar, hero gradients, marquee/pulse animations, grain texture.
+- Configured fonts: Inter (body), Sora (display headings), IBM Plex Sans Arabic (RTL). Updated layout.tsx with proper metadata, fonts, ThemeProvider, Toaster + SonnerToaster.
+- Created site config (src/lib/content.ts): single source of truth for all event facts, sectors, experiences, programme themes, news, nav items, footer content, testimonials. Event date set to 17-19 Nov 2026 (future relative to sandbox clock July 2026). Stats labeled as "Expected" per design guide credibility rules.
+- Generated 12 AI images: hero exhibition hall, market opportunity meeting, venue exterior, event film conference stage, 3 news images, 6 experience images (conference, demos, matchmaking, launches, innovation, pavilions).
+- Created colored logo variants from the alpha-channel-only original: dark (charcoal), red (#C00000), white — for use on light/dark backgrounds.
+- Built 3-layer header (utility bar with date/venue/countdown/language + brand row with logo/CTAs + nav row with mega-menus). Transparent over hero, solid on scroll. Mobile drawer with accordion nav + CTAs. Mega-menu panels with grouped links + feature CTA.
+- Built all homepage sections: Hero (cinematic with poster + gradient), FactsRail (5 practical facts), ProofStats (4 animated counters, "Expected" labeled), MarketOpportunity (editorial split + 3 numbered points + floating MENA card), JourneySplit (Visit/Exhibit dual path with images + benefits + CTAs), Sectors (8 grouped categories with icons + gradients + tags), Experiences (interactive selector — clicking list updates media panel), ProgrammePreview (10 theme tracks + formats sidebar + dates card), ExhibitorsPreview (pre-launch recruitment state with country pills — NO fake logos), EventFilm (poster + pulse-ring play button + modal), VenueTravel (venue image + facts grid + travel points + Google Maps link), News (3 article cards), About (mission/vision/values + highlights + testimonials with credibility note), FinalCTA (red band with all 3 actions), PartnerRail (recruitment state — NO fake logos, organizer brand), SiteFooter (4 columns + newsletter + social + language + legal row).
+- Built 4 form modals with react-hook-form + zod validation: VisitorModal (registration with country select, success state shows ticket code), ExhibitorModal (booking with sector select, stand type radio cards, trust cues), ContactModal (inquiry type routing, direct contact details), BrochureModal (exhibitor/visitor radio + form).
+- Created UIProvider context for modal state management + language switching (EN/FR/AR with RTL dir change).
+- Backend: Prisma schema with 5 models (VisitorRegistration, ExhibitorBooking, ContactMessage, NewsletterSubscriber, BrochureRequest). Ran db:push successfully.
+- Built 5 API routes: /api/visitor-registration (creates record + generates PDF ticket with QR via pdf-lib + qrcode), /api/exhibitor-booking, /api/contact, /api/newsletter, /api/brochure. All with zod validation + error handling.
+- Fixed pdf-lib ticket generator (drawRectangle/drawLine take single options object, not positional args). PDF now generates successfully (10KB+ with QR code, brand panel, attendee details).
+- Fixed Select dropdown z-index (z-50 → z-[100]) so it renders above Dialog overlay inside modals.
+- Started dev server with double-fork daemon pattern (setsid + subshell) to survive across bash tool calls. Server stable on port 3000, reachable via Caddy gateway on port 81.
+
+Stage Summary:
+- Lint: passes clean (0 errors).
+- Dev server: stable, HTTP 200.
+- agent-browser verification: page renders correctly, all 14+ sections visible, images load, no console/page errors.
+- Mobile verification: clean mobile header, readable hero, no overflow, mobile menu drawer works with accordion nav.
+- Registration flow: tested end-to-end — form validates, submits to API, creates DB record, generates PDF ticket (10202 bytes), shows success dialog with ticket code "FA-2026-XXX".
+- All 5 API routes verified working via curl.
+- Design adheres to all 3 design docs: premium B2B tone, controlled red accent, real-event imagery, audience split (Visit/Exhibit), grouped sector taxonomy (8 categories), pre-launch fallback states (no fake logos/stats), restrained motion, trilingual-ready (RTL infrastructure), sticky footer.
+
+Artifacts produced:
+- 28 component files in src/components/site/
+- 4 form modal files in src/components/site/forms/
+- 5 API route files in src/app/api/
+- src/lib/content.ts (content config), src/lib/ticket.ts (PDF+QR generator), src/lib/db.ts (Prisma)
+- prisma/schema.prisma (5 models)
+- 12 AI-generated images in public/images/
+- 3 colored logo variants in public/
+
+Unresolved/next-phase items:
+- Arabic/French translations not yet written (infrastructure ready, EN fully functional).
+- Real event footage/video not available (using poster image fallback).
+- Admin backoffice dashboard not built (forms save to DB; admin view is phase 2).
+- Email sending is simulated (console log); real SMTP integration is phase 2.
+- Floor plan, stand-options, and speaker-directory pages deferred (content not ready per design guide).
