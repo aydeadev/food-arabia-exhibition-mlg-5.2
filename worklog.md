@@ -264,3 +264,40 @@ Stage Summary:
 
 Next phase (per user):
 - Detailed visual polish on all aspects of the project.
+
+---
+Task ID: 22
+Agent: main (user-directed)
+Task: Polish header and footer — full-width, bigger logos, sponsor marquee, dropdown cleanup, mega-menu right column.
+
+Work Log:
+- Analyzed each nav dropdown against its page content:
+  - Visit: KEEP dropdown (cross-links to /sectors, /programme, /venue-travel)
+  - Exhibit: REMOVE dropdown (all children pointed to same /exhibit page) → simple link
+  - Programme: REMOVE dropdown (all children pointed to same /programme page) → simple link
+  - Exhibitors: REMOVE dropdown → simple link
+  - Sectors: REMOVE dropdown (all children pointed to same /sectors page) → simple link
+  - News: REMOVE dropdown → simple link
+  - About: KEEP dropdown (cross-links to /venue-travel, /contact)
+- Updated navItems in content.ts: added hasDropdown flag, only Visit and About have children + feature. Added feature.image field. Removed children from items that don't need dropdowns.
+- Rebuilt header:
+  - Full-width: replaced `mx-auto max-w-frame container-px` with `px-6 lg:px-10` (no max-width) on all 3 header layers
+  - Bigger logo: 56px solid / 64px transparent (was 44/52)
+  - Bigger wordmark: text-xl solid / text-2xl transparent (was text-lg/text-xl)
+  - Simple links for Exhibit, Programme, Exhibitors, Sectors, News (no ChevronDown, no dropdown)
+  - Dropdown items (Visit, About) still show ChevronDown and open mega-menu on hover
+  - Active page state: current nav item shows brand color + persistent underline
+  - Polished mega-menu right column: background image with dark gradient overlay, feature text on top, CTA button at bottom. Visit uses hero-exhibition.png, About uses venue.png
+  - Mobile nav: accordion only for Visit/About, simple flat links for the rest
+- Built SponsorMarquee component: looping strip of 10 placeholder sponsor names with badge-style logos. CSS animation (50s, slow/elegant). Pauses on hover. Fade edges on both sides. "Official Partners & Sponsors" label with "Recruitment open" status. Full-width.
+- Placed SponsorMarquee in layout.tsx before SiteFooter — appears on all pages.
+- Rebuilt footer: full-width (px-6 lg:px-10, no max-w-frame), bigger logo (56px, was 40px).
+- Verified via agent-browser: header full-width with bigger logo, Visit/About dropdowns work with image feature panel, simple links navigate correctly, sponsor marquee appears before footer on both home and inner pages.
+
+Stage Summary:
+- Lint: passes clean.
+- Header: full-width, bigger logo, only 2 dropdowns (Visit, About) with polished image feature panels, 5 simple links.
+- Footer: full-width, bigger logo, sponsor marquee before it (on all pages).
+- Sponsor marquee: 10 placeholders, 50s loop, pauses on hover, fade edges.
+- Mega-menu right column: background image + dark gradient + text + CTA.
+- Active page state: current nav item highlighted in brand color.
