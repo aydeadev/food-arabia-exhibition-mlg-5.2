@@ -215,3 +215,52 @@ Final project state:
 - 13 modal types: visitor, exhibitor, contact, brochure, sector, exhibitor-directory, exhibitor-profile, news, programme, admin, floor-plan, speaker, gallery.
 - 8 API routes: visitor-registration, exhibitor-booking, contact, newsletter, brochure, admin/stats, admin/check-in, admin/export.
 - VLM visual quality rating: 8/10 (up from 7/10).
+
+---
+Task ID: 21
+Agent: main (user-directed)
+Task: Rollback to fddeb47 + restructure into multi-page architecture per user request.
+
+User Context:
+- User reported the automated review cycles drifted and made unwanted changes (duplicated sections, clutter).
+- User requested rollback to commit fddeb47, then splitting content into dedicated pages to reduce clutter.
+- Visual polish pass deferred to a later phase.
+
+Work Log:
+- Rolled back to commit fddeb47 (Task 13 — Exhibitor profile modal, speaker detail modal, gallery + lightbox, share button, CSV export).
+- Planned multi-page architecture: Home + 9 dedicated pages (Visit, Exhibit, Programme, Exhibitors, Sectors, Venue & Travel, News, About, Contact).
+- Updated navItems and footerQuickLinks in content.ts to use real page routes (/visit, /exhibit, /programme, /exhibitors, /sectors, /venue-travel, /news, /about, /contact) instead of anchor links.
+- Restructured root layout (layout.tsx) to include shared chrome: UIProvider, ScrollUtilities, ShareButton, SiteHeader, SiteFooter, Modals — so all pages share the same header/footer/modals without duplication.
+- Updated SiteHeader to detect home vs inner pages using usePathname(): transparent over hero on home, always solid on inner pages.
+- Fixed logo link from "#top" to "/".
+- Fixed mega-menu CTA from modal-triggering Button to proper Link.
+- Fixed mobile nav contact link to "/contact".
+- Created reusable PageHeader component with breadcrumbs, eyebrow, title, description, and optional CTA children. Dark background with brand gradient + grain texture.
+- Trimmed home page from 28 sections to 12: Hero, ValueTicker, FactsRail, ProofStats, MarketOpportunity, JourneySplit, Sectors, ProgrammePreview, ExhibitorsPreview, News, FinalCTA, PartnerRail.
+- Created 9 inner pages:
+  - /visit: PageHeader + JourneySplit + Experiences + FAQ + FinalCTA
+  - /exhibit: PageHeader + MarketOpportunity + ExhibitorsPreview + FAQ + FinalCTA
+  - /programme: PageHeader + ProgrammePreview + Speakers + EventFilm + FinalCTA
+  - /exhibitors: PageHeader + ExhibitorsPreview + FinalCTA
+  - /sectors: PageHeader + Sectors + FinalCTA
+  - /venue-travel: PageHeader + VenueTravel + FinalCTA
+  - /news: PageHeader + News + NewsletterSection
+  - /about: PageHeader + About + FinalCTA
+  - /contact: PageHeader + direct contact details (email/phone/venue cards + opening hours) + FinalCTA
+- Fixed journey-split "What you can source" link from Button asChild to proper Next.js Link.
+- Fixed news "View all news" link from anchor to Next.js Link to /news.
+- Each inner page has its own metadata (title + description) for SEO.
+- Verified all 10 pages load with correct titles and content via agent-browser.
+- VLM assessment: Home page clean (9 sections, 8/10), Visit page (9/10 with clear breadcrumb header).
+
+Stage Summary:
+- Lint: passes clean (0 errors).
+- Dev server: stable, all 10 routes return 200.
+- Home page: 12 sections (down from 28) — clean, not cluttered.
+- All 9 inner pages verified working with PageHeader + breadcrumbs.
+- Navigation uses real page routes throughout.
+- Shared chrome (header/footer/modals) in layout — no duplication.
+- Minor: button-in-button hydration warning (non-critical, page renders correctly).
+
+Next phase (per user):
+- Detailed visual polish on all aspects of the project.
