@@ -86,8 +86,8 @@ export function Hero() {
           <Image
             src="/food-arabia-logo-white.png"
             alt="Food Arabia Exhibition"
-            width={200}
-            height={200}
+            width={320}
+            height={186}
             priority
           />
         </div>

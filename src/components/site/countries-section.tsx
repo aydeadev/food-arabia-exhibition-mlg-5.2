@@ -43,7 +43,7 @@ export function CountriesSection() {
         <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
         {/* Marquee track */}
-        <div className="flex w-max animate-marquee-slow hover:[animation-play-state:paused]">
+        <div className="flex w-max animate-marquee animate-marquee-countries">
           {loopCountries.map((country, i) => (
             <div
               key={i}

@@ -16,8 +16,8 @@ export function AboutStrip() {
                 <Image
                   src="/food-arabia-logo-red.png"
                   alt="Food Arabia Exhibition"
-                  width={180}
-                  height={180}
+                  width={240}
+                  height={139}
                 />
                 <div className="mt-3 text-[13px] uppercase tracking-[0.2em] font-semibold text-brand">
                   Exhibition 2026
