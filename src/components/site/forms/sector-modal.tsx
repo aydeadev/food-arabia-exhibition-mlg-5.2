@@ -7,8 +7,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Users, Check, Package } from "lucide-react";
+import { ArrowUpRight, Users, Building2, Package } from "lucide-react";
 import { sectors } from "@/lib/content";
 import { useUI } from "@/components/site/ui-provider";
 
@@ -49,84 +48,117 @@ export function SectorModal({
     [sectorId]
   );
 
+  const img = sector ? (sectorImages[sector.id] ?? "/images/experiences/launches.png") : "";
+  const participants = sector ? (sectorParticipants[sector.id] ?? 40) : 0;
+
   return (
     <Dialog open={open && !!sector} onOpenChange={(o) => !o && onClose()}>
       <DialogContent
-        className="sm:max-w-[560px] max-h-[92vh] overflow-y-auto scroll-area-custom p-0"
+        className="sm:max-w-[600px] max-h-[92vh] overflow-y-auto scroll-area-custom p-0 border-0"
         aria-describedby={undefined}
       >
         {sector && (
           <>
             <DialogTitle className="sr-only">{sector.name}</DialogTitle>
 
-            {/* Image header */}
-            <div className="relative h-48 overflow-hidden rounded-t-lg">
+            {/* Full-width image — pointy corners, no rounded top */}
+            <div className="relative h-64 overflow-hidden">
               <Image
-                src={sectorImages[sector.id] ?? "/images/experiences/launches.png"}
+                src={img}
                 alt={sector.name}
                 fill
                 sizes="100vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
-              <div className="absolute bottom-4 left-5 right-5">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand mb-1">
-                  Sector
+              {/* Dark gradient from bottom for text overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
+
+              {/* Sector label + name overlaid on image */}
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand mb-1.5">
+                  Industry Sector
                 </div>
-                <h2 className="font-display text-xl font-bold text-ink">
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-white leading-tight">
                   {sector.name}
                 </h2>
               </div>
-              {/* Participant badge */}
-              <div className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm px-3 py-1.5 shadow-sm">
-                <Users className="h-3.5 w-3.5 text-brand" />
-                <span className="text-xs font-semibold text-ink">
-                  {sectorParticipants[sector.id] ?? 40}+ exhibitors
-                </span>
-              </div>
             </div>
 
-            {/* Content */}
-            <div className="p-5">
-              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+            {/* Content area — clean layout */}
+            <div className="p-6">
+              {/* Stats row — participant count + sector position */}
+              <div className="flex items-center gap-6 mb-5 pb-5 border-b border-border">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-10 w-10 items-center justify-center bg-brand/10">
+                    <Building2 className="h-5 w-5 text-brand" />
+                  </div>
+                  <div>
+                    <div className="font-display text-xl font-bold text-ink leading-none">
+                      {participants}
+                    </div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground mt-1">
+                      Participating Companies
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-10 w-10 items-center justify-center bg-brand/10">
+                    <Package className="h-5 w-5 text-brand" />
+                  </div>
+                  <div>
+                    <div className="font-display text-xl font-bold text-ink leading-none">
+                      {sector.items.length}
+                    </div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground mt-1">
+                      Subcategories
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Description */}
+              <p className="text-sm text-muted-foreground leading-relaxed mb-5">
                 {sector.description}
               </p>
 
-              {/* Subcategories */}
-              <div className="mb-4">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-2">
-                  Subcategories
+              {/* Subcategories — clean list, no chips */}
+              <div className="mb-6">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-3">
+                  What you&apos;ll find
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-2">
                   {sector.items.map((item) => (
-                    <span
+                    <div
                       key={item}
-                      className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-1 text-xs text-ink"
+                      className="flex items-center gap-2 text-sm text-ink/80"
                     >
-                      <Check className="h-3 w-3 text-brand" />
+                      <span className="h-1.5 w-1.5 bg-brand flex-shrink-0" />
                       {item}
-                    </span>
+                    </div>
                   ))}
                 </div>
               </div>
 
-              {/* Actions */}
-              <div className="flex gap-2 pt-2">
-                <Button
-                  variant="outline"
+              {/* Actions — clean buttons with arrow hover */}
+              <div className="flex gap-2">
+                <button
                   onClick={() => openModal("exhibitor-directory")}
-                  className="flex-1 border-border text-ink hover:bg-muted font-medium text-sm"
+                  className="group flex-1 inline-flex items-center justify-center gap-2 border border-border py-2.5 text-sm font-medium text-ink hover:border-brand hover:text-brand transition-colors"
                 >
-                  <Package className="mr-1 h-3.5 w-3.5" />
                   Browse Exhibitors
-                </Button>
-                <Button
+                  <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                    <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </button>
+                <button
                   onClick={() => openModal("exhibitor")}
-                  className="flex-1 bg-brand text-white hover:bg-brand-dark font-semibold text-sm"
+                  className="group flex-1 inline-flex items-center justify-center gap-2 bg-brand py-2.5 text-sm font-semibold text-white hover:bg-brand-dark transition-colors"
                 >
                   Exhibit Here
-                  <ArrowRight className="ml-1 h-3.5 w-3.5" />
-                </Button>
+                  <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                    <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </button>
               </div>
             </div>
           </>
