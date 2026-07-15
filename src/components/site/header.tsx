@@ -141,21 +141,13 @@ export function SiteHeader() {
               <Image
                 src={solid ? "/food-arabia-logo-dark.png" : "/food-arabia-logo-white.png"}
                 alt="Food Arabia Exhibition logo"
-                width={solid ? 140 : 160}
-                height={solid ? 81 : 93}
+                width={solid ? 110 : 120}
+                height={solid ? 64 : 70}
                 className="transition-all duration-300"
                 priority
               />
             </div>
             <div className="hidden sm:block leading-tight">
-              <div
-                className={cn(
-                  "font-display font-bold tracking-tight transition-colors",
-                  solid ? "text-ink text-xl" : "text-white text-2xl"
-                )}
-              >
-                Food Arabia
-              </div>
               <div
                 className={cn(
                   "text-[11px] uppercase tracking-[0.18em] font-medium transition-colors",

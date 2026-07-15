@@ -37,18 +37,15 @@ export function SiteFooter() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
           {/* Column 1 — event summary */}
           <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex flex-col items-start mb-4">
               <Image
                 src="/food-arabia-logo-white.png"
-                alt="Food Arabia"
+                alt="Food Arabia Exhibition"
                 width={180}
                 height={104}
               />
-              <div className="leading-tight">
-                <div className="font-display font-bold text-lg">Food Arabia</div>
-                <div className="text-[10px] uppercase tracking-[0.18em] text-white/50">
-                  Exhibition 2026
-                </div>
+              <div className="text-[10px] uppercase tracking-[0.18em] text-white/50 mt-2 text-center" style={{ width: "180px" }}>
+                Exhibition 2026
               </div>
             </div>
             <p className="text-sm text-white/60 leading-relaxed mb-4">
@@ -109,7 +106,7 @@ export function SiteFooter() {
               Practical Info
             </h3>
             <ul className="space-y-3">
-              {footerPracticalInfo.map((info) => (
+              {footerPracticalInfo.filter((info) => info.label !== "Email" && info.label !== "Phone").map((info) => (
                 <li key={info.label}>
                   <div className="text-[10px] uppercase tracking-wide text-white/40">
                     {info.label}
