@@ -92,25 +92,25 @@ export function Hero() {
           />
         </div>
 
-        {/* Rotating phrases — fixed height container to prevent underlap */}
-        <div className="relative h-[60px] md:h-[80px] w-full max-w-3xl flex items-center justify-center overflow-hidden">
+        {/* Rotating phrases — generous height to prevent clipping */}
+        <div className="relative h-[100px] md:h-[140px] w-full max-w-4xl flex items-center justify-center">
           {rotatingPhrases.map((phrase, i) => {
             const isActive = i === phraseIndex;
             const isPrev = i < phraseIndex || (i === rotatingPhrases.length - 1 && phraseIndex === 0);
             return (
               <p
                 key={i}
-                className="font-display font-bold text-white absolute inset-0 flex items-center justify-center text-center text-balance transition-all duration-1000 ease-in-out"
+                className="font-display font-bold text-white absolute inset-0 flex items-center justify-center text-center text-balance transition-all duration-1000 ease-in-out px-4"
                 style={{
                   fontSize: "clamp(1.25rem, 3.5vw, 2.5rem)",
-                  lineHeight: 1.2,
+                  lineHeight: 1.3,
                   letterSpacing: "-0.02em",
                   opacity: isActive ? 1 : 0,
                   transform: isActive
                     ? "translateY(0)"
                     : isPrev
-                      ? "translateY(-30px)"
-                      : "translateY(30px)",
+                      ? "translateY(-40px)"
+                      : "translateY(40px)",
                 }}
               >
                 {phrase}

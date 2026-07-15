@@ -147,16 +147,6 @@ export function SiteHeader() {
                 priority
               />
             </div>
-            <div className="hidden sm:block leading-tight">
-              <div
-                className={cn(
-                  "text-[11px] uppercase tracking-[0.18em] font-medium transition-colors",
-                  solid ? "text-muted-foreground" : "text-white/70"
-                )}
-              >
-                Exhibition 2026
-              </div>
-            </div>
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3">
