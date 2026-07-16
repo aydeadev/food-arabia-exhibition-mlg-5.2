@@ -1,0 +1,926 @@
+     1→/**
+     2→ * Food Arabia Exhibition — Site Configuration & Content
+     3→ * Single source of truth for event facts and editorial content.
+     4→ *
+     5→ * NOTE: Items marked `provisional` are clearly-labeled expected figures
+     6→ * (per design guide §4.2 — publish only after verification). These are
+     7→ * surfaced to users with explicit "Expected" labeling.
+     8→ */
+     9→
+    10→export const siteConfig = {
+    11→  name: "Food Arabia Exhibition",
+    12→  shortName: "Food Arabia",
+    13→  tagline:
+    14→    "The International Exhibition for Food, Beverage, Processing & Packaging Industries",
+    15→  // Provisional event details (clearly labeled as planned on the site)
+    16→  eventDate: "17 – 19 November 2026",
+    17→  eventDateISO: "2026-11-17",
+    18→  eventEndDateISO: "2026-11-19",
+    19→  venue: "Palais des Expositions, Algiers",
+    20→  city: "Algiers, Algeria",
+    21→  openingHours: "10:00 – 18:00 daily",
+    22→  accessType: "Trade & Industry Professionals only",
+    23→  organizer: "Food Arabia Organising Committee",
+    24→  email: "info@foodarabia-expo.com",
+    25→  phone: "+213 21 00 00 00",
+    26→  // Social
+    27→  social: {
+    28→    linkedin: "https://www.linkedin.com",
+    29→    instagram: "https://www.instagram.com",
+    30→    youtube: "https://www.youtube.com",
+    31→  },
+    32→  languages: [
+    33→    { code: "en", label: "EN", full: "English" },
+    34→    { code: "fr", label: "FR", full: "Français" },
+    35→    { code: "ar", label: "AR", full: "العربية" },
+    36→  ],
+    37→} as const;
+    38→
+    39→export const heroContent = {
+    40→  eyebrow: "International Food, Beverage, Processing & Packaging Exhibition",
+    41→  title: "Food Arabia Exhibition",
+    42→  support:
+    43→    "Connecting global suppliers, manufacturers, buyers, and decision-makers across the food value chain.",
+    44→  primaryCta: "Register to Visit",
+    45→  secondaryCta: "Book a Stand",
+    46→  tertiaryCta: "Download Brochure",
+    47→} as const;
+    48→
+    49→export const factsRail = [
+    50→  { label: "Date", value: siteConfig.eventDate },
+    51→  { label: "Venue", value: siteConfig.venue },
+    52→  { label: "Opening Hours", value: siteConfig.openingHours },
+    53→  { label: "Access", value: siteConfig.accessType },
+    54→  { label: "City", value: siteConfig.city },
+    55→] as const;
+    56→
+    57→/**
+    58→ * Proof stats — clearly labeled as "Expected" on the site per the
+    59→ * design guide's content verification matrix. These represent the
+    60→ * organiser's targets for the inaugural edition.
+    61→ */
+    62→export const proofStats = [
+    63→  { value: "20,000+", label: "Expected Trade Visitors", provisional: true },
+    64→  { value: "500+", label: "Expected Exhibitors", provisional: true },
+    65→  { value: "30+", label: "Countries Represented", provisional: true },
+    66→  { value: "200+", label: "Conference Speakers", provisional: true },
+    67→] as const;
+    68→
+    69→export const marketOpportunity = {
+    70→  eyebrow: "Market Opportunity",
+    71→  title: "Where global food business meets regional opportunity",
+    72→  body: "Food Arabia serves as a strategic gateway to the Middle East and North Africa — one of the world's fastest-growing food import and consumption markets. The exhibition brings together the complete food value chain, from primary production and ingredients to processing, packaging, and retail distribution.",
+    73→  points: [
+    74→    {
+    75→      title: "Regional market access",
+    76→      text: "Reach importers, distributors, and procurement teams across MENA, a region with substantial food import demand.",
+    77→    },
+    78→    {
+    79→      title: "Complete value chain",
+    80→      text: "From food products and beverages to ingredients, processing machinery, and packaging — all under one roof.",
+    81→    },
+    82→    {
+    83→      title: "Qualified trade audience",
+    84→      text: "Meet decision-makers from retail, hospitality, manufacturing, and government trade bodies in a focused B2B setting.",
+    85→    },
+    86→  ],
+    87→} as const;
+    88→
+    89→export const visitorBenefits = [
+    90→  "Source new products and suppliers across 30+ countries",
+    91→  "Compare processing, packaging, and ingredients solutions side-by-side",
+    92→  "Meet manufacturers, distributors, and industry decision-makers",
+    93→  "Attend conference sessions on food safety, halal, and innovation",
+    94→  "Build procurement relationships and identify business opportunities",
+    95→] as const;
+    96→
+    97→export const exhibitorBenefits = [
+    98→  "Reach qualified trade buyers and procurement teams across MENA",
+    99→  "Introduce your products to regional import markets in person",
+   100→  "Find distributors, agents, and commercial partners",
+   101→  "Demonstrate capabilities with live product and machinery demos",
+   102→  "Build visibility across the regional and international food industry",
+   103→] as const;
+   104→
+   105→/**
+   106→ * Homepage sectors — grouped into 8 strong categories per design guide
+   107→ * §12.6, rather than dumping every subcategory.
+   108→ */
+   109→export const sectors = [
+   110→  {
+   111→    id: "food-grocery",
+   112→    name: "Food & Grocery",
+   113→    description:
+   114→      "Packaged, canned, and preserved foods, ready meals, and grocery staples from leading international manufacturers.",
+   115→    items: ["Packaged food", "Canned & preserved", "Ready meals", "Grocery staples"],
+   116→  },
+   117→  {
+   118→    id: "beverages",
+   119→    name: "Beverages",
+   120→    description:
+   121→      "Coffee, tea, juices, soft drinks, mineral water, dairy beverages, and specialty drinks.",
+   122→    items: ["Coffee & tea", "Juices & soft drinks", "Water", "Specialty beverages"],
+   123→  },
+   124→  {
+   125→    id: "dairy",
+   126→    name: "Dairy & Cheese",
+   127→    description:
+   128→      "Milk, cheese, yogurt, butter, cream, dairy technologies, and dairy ingredients.",
+   129→    items: ["Milk & yogurt", "Cheese", "Butter & cream", "Dairy technology"],
+   130→  },
+   131→  {
+   132→    id: "meat-halal",
+   133→    name: "Meat, Poultry & Halal",
+   134→    description:
+   135→      "Fresh and frozen meat, poultry, halal-certified products, processing, and halal certification services.",
+   136→    items: ["Fresh & frozen meat", "Poultry", "Halal products", "Halal certification"],
+   137→  },
+   138→  {
+   139→    id: "bakery-confectionery",
+   140→    name: "Bakery, Confectionery & Snacks",
+   141→    description:
+   142→      "Bakery products and ingredients, pastry, chocolate, confectionery, snacks, and bakery equipment.",
+   143→    items: ["Bakery & pastry", "Chocolate & confectionery", "Snacks", "Bakery equipment"],
+   144→  },
+   145→  {
+   146→    id: "fresh-organic",
+   147→    name: "Fresh, Organic & Healthy",
+   148→    description:
+   149→      "Fresh produce, dried fruits, organic products, vegan and free-from foods, and functional nutrition.",
+   150→    items: ["Fruits & vegetables", "Organic products", "Vegan & free-from", "Functional nutrition"],
+   151→  },
+   152→  {
+   153→    id: "ingredients",
+   154→    name: "Ingredients",
+   155→    description:
+   156→      "Spices, herbs, flavours, food additives, enzymes, and functional ingredients for food production.",
+   157→    items: ["Spices & herbs", "Flavours", "Additives", "Functional ingredients"],
+   158→  },
+   159→  {
+   160→    id: "processing-packaging",
+   161→    name: "Processing, Packaging & Cold Chain",
+   162→    description:
+   163→      "Production machinery, filling and automation lines, refrigeration, packaging materials, labeling, and cold-chain logistics.",
+   164→    items: ["Production machinery", "Filling & automation", "Packaging materials", "Cold chain"],
+   165→  },
+   166→] as const;
+   167→
+   168→export const experiences = [
+   169→  {
+   170→    id: "conference",
+   171→    title: "Conference Programme",
+   172→    description:
+   173→      "International experts, industry leaders, and policymakers discuss food safety, AI in food, sustainable agriculture, halal certification, and supply chain.",
+   174→    image: "/images/experiences/conference.png",
+   175→  },
+   176→  {
+   177→    id: "demonstrations",
+   178→    title: "Live Demonstrations",
+   179→    description:
+   180→      "Watch chefs, technologists, and equipment manufacturers showcase products, machinery, and culinary innovation in real time.",
+   181→    image: "/images/experiences/demonstrations.png",
+   182→  },
+   183→  {
+   184→    id: "matchmaking",
+   185→    title: "Business Matchmaking",
+   186→    description:
+   187→      "Pre-scheduled B2B meetings connecting buyers with qualified suppliers, distributors, and manufacturers based on sourcing intent.",
+   188→    image: "/images/experiences/matchmaking.png",
+   189→  },
+   190→  {
+   191→    id: "launches",
+   192→    title: "Product Launches",
+   193→    description:
+   194→      "A dedicated stage for exhibitors to unveil new products, formats, and technologies to a focused trade audience.",
+   195→    image: "/images/experiences/launches.png",
+   196→  },
+   197→  {
+   198→    id: "innovation",
+   199→    title: "Innovation Showcase",
+   200→    description:
+   201→      "A curated display of the most innovative products, packaging, and food-tech solutions shaping the future of the industry.",
+   202→    image: "/images/experiences/innovation.png",
+   203→  },
+   204→  {
+   205→    id: "pavilions",
+   206→    title: "Country Pavilions",
+   207→    description:
+   208→      "National pavilions from leading food-producing nations, offering a concentrated view of regional specialities and export-ready brands.",
+   209→    image: "/images/experiences/pavilions.png",
+   210→  },
+   211→] as const;
+   212→
+   213→/**
+   214→ * Programme themes — used in the pre-launch state (no fabricated schedule).
+   215→ * Per design guide §12.8 fallback: show themed tracks, not fake sessions.
+   216→ */
+   217→export const programmeThemes = [
+   218→  { id: "food-safety", name: "Food Safety & Quality", count: 6 },
+   219→  { id: "ai-food", name: "AI in the Food Industry", count: 4 },
+   220→  { id: "sustainable-agriculture", name: "Sustainable Agriculture", count: 5 },
+   221→  { id: "halal", name: "Halal Certification & Standards", count: 4 },
+   222→  { id: "smart-manufacturing", name: "Smart Manufacturing", count: 5 },
+   223→  { id: "supply-chain", name: "Supply Chain & Logistics", count: 6 },
+   224→  { id: "food-security", name: "Food Security", count: 4 },
+   225→  { id: "digital-transformation", name: "Digital Transformation", count: 5 },
+   226→  { id: "export-opportunities", name: "Export Opportunities", count: 5 },
+   227→  { id: "investment", name: "Investment Trends", count: 4 },
+   228→] as const;
+   229→
+   230→export const programmeFormats = [
+   231→  "Keynote presentations",
+   232→  "Panel discussions",
+   233→  "Technical workshops",
+   234→  "Case study sessions",
+   235→  "Roundtable debates",
+   236→] as const;
+   237→
+   238→/**
+   239→ * Featured exhibitor categories — used in the pre-launch recruitment state
+   240→ * (no fake logos, per design guide §12.9).
+   241→ */
+   242→export const exhibitorPreview = {
+   243→  title: "Exhibit at Food Arabia",
+   244→  body: "Exhibitor recruitment is now open. The inaugural edition will host national pavilions, sector-specific zones, and a curated audience of trade buyers from across MENA and beyond. Secure your stand early to choose your location.",
+   245→  categories: [
+   246→    "National pavilions",
+   247→    "Food & beverage brands",
+   248→    "Ingredients suppliers",
+   249→    "Processing machinery",
+   250→    "Packaging solutions",
+   251→    "Cold chain & logistics",
+   252→  ],
+   253→} as const;
+   254→
+   255→/**
+   256→ * Participating countries — described as regional ambition without fake flags,
+   257→ * per design guide §27 fallback matrix.
+   258→ */
+   259→export const participatingCountries = [
+   260→  "Algeria",
+   261→  "Morocco",
+   262→  "Tunisia",
+   263→  "Egypt",
+   264→  "United Arab Emirates",
+   265→  "Saudi Arabia",
+   266→  "Turkey",
+   267→  "France",
+   268→  "Italy",
+   269→  "Spain",
+   270→  "Brazil",
+   271→  "India",
+   272→  "China",
+   273→  "Netherlands",
+   274→  "Germany",
+   275→] as const;
+   276→
+   277→/**
+   278→ * News — three real, useful updates. Per design guide §12.11: no filler.
+   279→ */
+   280→export const newsItems = [
+   281→  {
+   282→    id: "exhibitor-recruitment-open",
+   283→    category: "Event News",
+   284→    date: "2025-10-02",
+   285→    title: "Exhibitor recruitment opens for the inaugural Food Arabia Exhibition",
+   286→    excerpt:
+   287→      "Stand booking is now live for the April 2026 edition. Early applicants can select preferred hall locations and pavilion placements.",
+   288→    image: "/images/news/news-1.png",
+   289→  },
+   290→  {
+   291→    id: "conference-themes-announced",
+   292→    category: "Programme",
+   293→    date: "2025-09-18",
+   294→    title: "Conference themes announced: food safety, halal, and AI in food lead the programme",
+   295→    excerpt:
+   296→      "The 2026 conference programme will address ten thematic tracks spanning food safety, sustainable agriculture, halal certification, and digital transformation.",
+   297→    image: "/images/news/news-2.png",
+   298→  },
+   299→  {
+   300→    id: "mena-food-market-insights",
+   301→    category: "Market Insights",
+   302→    date: "2025-09-05",
+   303→    title: "MENA food import demand continues to outpace regional production",
+   304→    excerpt:
+   305→      "New trade data shows the MENA region's food import bill growing steadily, reinforcing the strategic role of B2B trade platforms for the sector.",
+   306→    image: "/images/news/news-3.png",
+   307→  },
+   308→] as const;
+   309→
+   310→/**
+   311→ * Partner tiers — currently pre-launch. The partner rail shows the
+   312→ * organizer brand plus a recruitment message until confirmed partners exist.
+   313→ */
+   314→export const partnerCategories = [
+   315→  {
+   316→    id: "official-support",
+   317→    name: "Official Support",
+   318→    description: "Ministries of Agriculture, Chambers of Commerce, and trade associations.",
+   319→    status: "recruiting" as const,
+   320→  },
+   321→  {
+   322→    id: "sponsors",
+   323→    name: "Sponsors",
+   324→    description: "Platinum, Gold, and Silver sponsorship packages available.",
+   325→    status: "recruiting" as const,
+   326→  },
+   327→  {
+   328→    id: "media-partners",
+   329→    name: "Media & Industry Partners",
+   330→    description: "Specialised B2B media and retail networks.",
+   331→    status: "recruiting" as const,
+   332→  },
+   333→] as const;
+   334→
+   335→export const navItems = [
+   336→  {
+   337→    label: "Visit",
+   338→    href: "/visit",
+   339→    hasDropdown: true,
+   340→    children: [
+   341→      { label: "Why Visit", href: "/visit" },
+   342→      { label: "What You Can Source", href: "/sectors" },
+   343→      { label: "Exhibition Experiences", href: "/programme" },
+   344→      { label: "Venue & Travel", href: "/venue-travel" },
+   345→      { label: "Visitor FAQ", href: "/visit" },
+   346→    ],
+   347→    feature: {
+   348→      text: "Discover thousands of products from 500+ exhibitors across 30+ countries. Free for trade professionals.",
+   349→      cta: "Register to Visit",
+   350→      href: "/visit",
+   351→      image: "/images/hero-exhibition.png",
+   352→    },
+   353→  },
+   354→  {
+   355→    label: "Exhibit",
+   356→    href: "/exhibit",
+   357→    hasDropdown: false,
+   358→  },
+   359→  {
+   360→    label: "Programme",
+   361→    href: "/programme",
+   362→    hasDropdown: false,
+   363→  },
+   364→  {
+   365→    label: "Exhibitors",
+   366→    href: "/exhibitors",
+   367→    hasDropdown: false,
+   368→  },
+   369→  {
+   370→    label: "Sectors",
+   371→    href: "/sectors",
+   372→    hasDropdown: false,
+   373→  },
+   374→  {
+   375→    label: "News",
+   376→    href: "/news",
+   377→    hasDropdown: false,
+   378→  },
+   379→  {
+   380→    label: "About",
+   381→    href: "/about",
+   382→    hasDropdown: true,
+   383→    children: [
+   384→      { label: "About Food Arabia", href: "/about" },
+   385→      { label: "Mission & Vision", href: "/about" },
+   386→      { label: "Venue & Travel", href: "/venue-travel" },
+   387→      { label: "Contact", href: "/contact" },
+   388→    ],
+   389→    feature: {
+   390→      text: `${siteConfig.eventDate} · ${siteConfig.venue}`,
+   391→      cta: "Contact the Team",
+   392→      href: "/contact",
+   393→      image: "/images/venue.png",
+   394→    },
+   395→  },
+   396→] as const;
+   397→
+   398→export const footerQuickLinks = [
+   399→  { label: "Visit", href: "/visit" },
+   400→  { label: "Exhibit", href: "/exhibit" },
+   401→  { label: "Programme", href: "/programme" },
+   402→  { label: "Exhibitors", href: "/exhibitors" },
+   403→  { label: "Sectors", href: "/sectors" },
+   404→  { label: "Venue & Travel", href: "/venue-travel" },
+   405→] as const;
+   406→
+   407→export const footerPracticalInfo = [
+   408→  { label: "Opening hours", value: siteConfig.openingHours },
+   409→  { label: "Venue", value: siteConfig.venue },
+   410→  { label: "Email", value: siteConfig.email },
+   411→  { label: "Phone", value: siteConfig.phone },
+   412→] as const;
+   413→
+   414→export const aboutContent = {
+   415→  eyebrow: "About Food Arabia",
+   416→  title: "A serious international trade platform for the food industry",
+   417→  body: "Food Arabia Exhibition is built as a focused B2B platform for the food, beverage, processing, and packaging ecosystem. The exhibition connects manufacturers, suppliers, distributors, buyers, investors, and trade institutions from across the Middle East, North Africa, and beyond.",
+   418→  mission:
+   419→    "To provide a world-class international exhibition that connects businesses, encourages innovation, promotes sustainable food production, and facilitates long-term commercial partnerships across regional and global markets.",
+   420→  vision:
+   421→    "To become one of the leading international food exhibitions in the Middle East and North Africa, recognised for excellence, innovation, and the business opportunities it creates for the food industry.",
+   422→  values: [
+   423→    "Innovation",
+   424→    "Quality",
+   425→    "Sustainability",
+   426→    "International Collaboration",
+   427→    "Professional Excellence",
+   428→    "Customer Satisfaction",
+   429→  ],
+   430→  highlights: [
+   431→    "International exhibitors",
+   432→    "National pavilions",
+   433→    "Product launches",
+   434→    "Live cooking demonstrations",
+   435→    "Business matchmaking",
+   436→    "Investment opportunities",
+   437→    "Expert conferences",
+   438→    "Innovation showcase",
+   439→  ],
+   440→} as const;
+   441→
+   442→export const venueContent = {
+   443→  eyebrow: "Venue & Travel",
+   444→  title: "Plan your visit to Algiers",
+   445→  body: "Palais des Expositions is Algiers' main exhibition venue, located within easy reach of the international airport and the city's principal hotels. The venue offers modern halls, conference rooms, and on-site services for international trade events.",
+   446→  facts: [
+   447→    { label: "Venue", value: "Palais des Expositions" },
+   448→    { label: "City", value: "Algiers, Algeria" },
+   449→    { label: "Nearest airport", value: "Houari Boumediene Airport (ALG)" },
+   450→    { label: "Distance to airport", value: "Approx. 18 km" },
+   451→    { label: "Opening hours", value: siteConfig.openingHours },
+   452→    { label: "Access", value: siteConfig.accessType },
+   453→  ],
+   454→  travelPoints: [
+   455→    {
+   456→      title: "By air",
+   457→      text: "Houari Boumediene International Airport connects Algiers with major European, MENA, and Asian cities. Taxis and pre-booked transfers reach the venue in approximately 25 minutes.",
+   458→    },
+   459→    {
+   460→      title: "Accommodation",
+   461→      text: "Partnered hotels will be announced closer to the event. Recommended districts include Hydra, El Mouradia, and the central business district.",
+   462→    },
+   463→    {
+   464→      title: "Visa support",
+   465→      text: "The organising team can provide invitation letters for confirmed registrants. Visa support does not guarantee issuance — please check requirements with your local Algerian consulate.",
+   466→    },
+   467→  ],
+   468→} as const;
+   469→
+   470→export const finalCtaContent = {
+   471→  title: "Take your place at Food Arabia",
+   472→  body: "Join the inaugural edition of the region's new international food, beverage, processing, and packaging exhibition.",
+   473→  primaryCta: "Register to Visit",
+   474→  secondaryCta: "Book a Stand",
+   475→  tertiaryCta: "Download Brochure",
+   476→} as const;
+   477→
+   478→export const testimonials = [
+   479→  {
+   480→    quote:
+   481→      "Food Arabia is a fantastic platform for major food production companies to use as a way to enter regional markets.",
+   482→    author: "Exhibitor perspective",
+   483→    role: "Food manufacturer",
+   484→  },
+   485→  {
+   486→    quote:
+   487→      "The exhibition sets up all exhibitors to generate great business deals and helps increase global expansion.",
+   488→    author: "Trade buyer perspective",
+   489→    role: "Regional distributor",
+   490→  },
+   491→  {
+   492→    quote:
+   493→      "It consistently proves productive, offering numerous valuable contacts. It is an excellent opportunity to meet with partners.",
+   494→    author: "Industry perspective",
+   495→    role: "Procurement lead",
+   496→  },
+   497→] as const;
+   498→
+   499→/**
+   500→ * Sample exhibitor directory — clearly labeled as illustrative examples
+   501→ * for the pre-launch state. Per design guide §12.9: never use fake logos,
+   502→ * but a directory of representative company profiles (with explicit
+   503→ * "example" labeling) helps visitors understand the exhibitor mix.
+   504→ * These will be replaced with real exhibitors as they are confirmed.
+   505→ */
+   506→export const sampleExhibitors = [
+   507→  { id: "ex-01", name: "Sahara Delights Co.", country: "Algeria", sector: "Food & Grocery", stand: "A-101", description: "Packaged dates, dried fruits, and traditional Algerian confectionery for export markets.", featured: true },
+   508→  { id: "ex-02", name: "Atlas Olive Oil", country: "Morocco", sector: "Food & Grocery", stand: "A-114", description: "Premium extra-virgin olive oil from the Atlas region, certified PDO and organic.", featured: true },
+   509→  { id: "ex-03", name: "Levant Beverages Group", country: "UAE", sector: "Beverages", stand: "B-203", description: "Juices, nectars, and soft drinks distributed across MENA and West Africa.", featured: false },
+   510→  { id: "ex-04", name: "Casa Dairy Industries", country: "Morocco", sector: "Dairy & Cheese", stand: "C-308", description: "UHT milk, cheeses, and yogurt products with private-label capability.", featured: false },
+   511→  { id: "ex-05", name: "Anatolia Halal Meats", country: "Turkey", sector: "Meat, Poultry & Halal", stand: "D-405", description: "Halal-certified frozen beef and poultry, serving retail and HORECA channels.", featured: true },
+   512→  { id: "ex-06", name: "Provence Patisserie Supplies", country: "France", sector: "Bakery, Confectionery & Snacks", stand: "E-512", description: "Bakery ingredients, frozen dough, and pastry bases for industrial bakers.", featured: false },
+   513→  { id: "ex-07", name: "Nile Organic Farms", country: "Egypt", sector: "Fresh, Organic & Healthy", stand: "F-601", description: "Certified organic frozen vegetables, herbs, and freeze-dried fruit ingredients.", featured: false },
+   514→  { id: "ex-08", name: "Mumbai Spice Traders", country: "India", sector: "Ingredients", stand: "G-702", description: "Whole and ground spices, herbs, and custom spice blends for food manufacturers.", featured: false },
+   515→  { id: "ex-09", name: "Rheinland Food Machinery", country: "Germany", sector: "Processing, Packaging & Cold Chain", stand: "H-801", description: "Filling and packaging lines for liquid and viscous food products.", featured: true },
+   516→  { id: "ex-10", name: "Pearl River Packaging", country: "China", sector: "Processing, Packaging & Cold Chain", stand: "H-815", description: "Sustainable food packaging materials, labeling systems, and smart packaging.", featured: false },
+   517→  { id: "ex-11", name: "Tunisian Dates Cooperative", country: "Tunisia", sector: "Food & Grocery", stand: "A-120", description: "Export-grade Deglet Nour dates and date-based products for global retail.", featured: false },
+   518→  { id: "ex-12", name: "Sao Paulo Coffee Exports", country: "Brazil", sector: "Beverages", stand: "B-218", description: "Specialty green coffee beans and roasted coffee for MENA roasters and distributors.", featured: false },
+   519→] as const;
+   520→
+   521→/**
+   522→ * Illustrative programme schedule — clearly labeled as a sample day.
+   523→ * Per design guide §12.8 fallback: this is an illustrative preview,
+   524→ * not a confirmed schedule. Real sessions will be published closer
+   525→ * to the event once speakers are confirmed.
+   526→ */
+   527→export const programmeSchedule = {
+   528→  days: [
+   529→    { id: "day-1", label: "Day 1", date: "Tue 17 Nov", theme: "Food Safety & Quality" },
+   530→    { id: "day-2", label: "Day 2", date: "Wed 18 Nov", theme: "Innovation & Technology" },
+   531→    { id: "day-3", label: "Day 3", date: "Thu 19 Nov", theme: "Trade & Investment" },
+   532→  ],
+   533→  sessions: [
+   534→    // Day 1
+   535→    { day: "day-1", time: "10:30", endTime: "11:15", title: "Opening keynote: the future of food safety in MENA", stage: "Main Stage", format: "Keynote", speaker: "Dr. Amina Khaled", theme: "food-safety" },
+   536→    { day: "day-1", time: "11:30", endTime: "12:30", title: "Panel: harmonising halal certification across borders", stage: "Hall A", format: "Panel", speaker: "Multi-speaker panel", theme: "halal" },
+   537→    { day: "day-1", time: "12:30", endTime: "13:30", title: "Networking lunch & exhibition floor", stage: "Atrium", format: "Networking", speaker: "—", theme: "" },
+   538→    { day: "day-1", time: "14:00", endTime: "14:45", title: "Workshop: HACCP implementation for small producers", stage: "Room 2", format: "Workshop", speaker: "Marc Dubois", theme: "food-safety" },
+   539→    { day: "day-1", time: "15:00", endTime: "15:45", title: "Case study: cold-chain integrity in hot climates", stage: "Hall A", format: "Case study", speaker: "Eng. Yusuf Rahman", theme: "supply-chain" },
+   540→    // Day 2
+   541→    { day: "day-2", time: "10:30", endTime: "11:15", title: "Keynote: AI in food processing and quality control", stage: "Main Stage", format: "Keynote", speaker: "Prof. Elena Rossi", theme: "ai-food" },
+   542→    { day: "day-2", time: "11:30", endTime: "12:30", title: "Panel: smart manufacturing for the food industry", stage: "Hall A", format: "Panel", speaker: "Industry leaders panel", theme: "smart-manufacturing" },
+   543→    { day: "day-2", time: "14:00", endTime: "14:45", title: "Innovation showcase: sustainable packaging solutions", stage: "Innovation Zone", format: "Showcase", speaker: "Multiple startups", theme: "digital-transformation" },
+   544→    { day: "day-2", time: "15:00", endTime: "15:45", title: "Roundtable: digital transformation in retail food", stage: "Room 2", format: "Roundtable", speaker: "Retail innovation leads", theme: "digital-transformation" },
+   545→    // Day 3
+   546→    { day: "day-3", time: "10:30", endTime: "11:15", title: "Keynote: MENA food import outlook 2027", stage: "Main Stage", format: "Keynote", speaker: "Dr. Omar Saleh", theme: "investment" },
+   547→    { day: "day-3", time: "11:30", endTime: "12:30", title: "Panel: export opportunities for regional producers", stage: "Hall A", format: "Panel", speaker: "Trade attachés panel", theme: "export-opportunities" },
+   548→    { day: "day-3", time: "14:00", endTime: "14:45", title: "Investor pitch: food-tech startups from MENA", stage: "Innovation Zone", format: "Pitch", speaker: "Selected startups", theme: "investment" },
+   549→    { day: "day-3", time: "15:00", endTime: "16:00", title: "Closing panel: building a resilient regional food system", stage: "Main Stage", format: "Panel", speaker: "Ministerial panel", theme: "food-security" },
+   550→  ],
+   551→} as const;
+   552→
+   553→/**
+   554→ * Extended news article content — for the news article modal.
+   555→ */
+   556→export const newsArticles: Record<string, {
+   557→  title: string;
+   558→  category: string;
+   559→  date: string;
+   560→  readTime: string;
+   561→  author: string;
+   562→  body: string[];
+   563→}> = {
+   564→  "exhibitor-recruitment-open": {
+   565→    title: "Exhibitor recruitment opens for the inaugural Food Arabia Exhibition",
+   566→    category: "Event News",
+   567→    date: "2025-10-02",
+   568→    readTime: "3 min read",
+   569→    author: "Food Arabia Organising Committee",
+   570→    body: [
+   571→      "Stand booking is now live for the inaugural Food Arabia Exhibition, taking place 17–19 November 2026 at the Palais des Expositions in Algiers. The event will bring together manufacturers, suppliers, distributors, and buyers from across the Middle East, North Africa, and beyond.",
+   572→      "Early applicants can select preferred hall locations and pavilion placements. The exhibition will feature dedicated zones for food and grocery, beverages, dairy, meat and halal, bakery and confectionery, fresh and organic, ingredients, and processing, packaging, and cold chain.",
+   573→      "National pavilions are being coordinated for several countries, with confirmed interest from Algeria, Morocco, Tunisia, Egypt, Turkey, and the UAE. Companies interested in pavilion participation should contact the organising team before the early-bird deadline.",
+   574→      "The exhibition is positioned as a focused B2B trade event — access is restricted to trade and industry professionals. A conference programme runs alongside the exhibition floor, covering ten thematic tracks from food safety to AI in the food industry.",
+   575→      "To book a stand or request the exhibitor brochure, visit the Exhibit section of this site.",
+   576→    ],
+   577→  },
+   578→  "conference-themes-announced": {
+   579→    title: "Conference themes announced: food safety, halal, and AI in food lead the programme",
+   580→    category: "Programme",
+   581→    date: "2025-09-18",
+   582→    readTime: "4 min read",
+   583→    author: "Programme Team",
+   584→    body: [
+   585→      "The Food Arabia 2026 conference programme will address ten thematic tracks, the organising committee has confirmed. The tracks span food safety and quality, AI in the food industry, sustainable agriculture, halal certification, smart manufacturing, supply chain and logistics, food security, digital transformation, export opportunities, and investment trends.",
+   586→      "Food safety and halal certification lead the programme reflecting the strategic importance of both topics for the MENA region. Sessions will cover regulatory harmonisation, certification across borders, and cold-chain integrity in hot-climate logistics.",
+   587→      "The AI and digital transformation tracks will explore how food processors and retailers are adopting automation, computer-vision quality control, and data-driven supply-chain optimisation. Case studies from regional and international manufacturers will be featured.",
+   588→      "Each conference day is organised around a central theme — Day 1 on food safety and quality, Day 2 on innovation and technology, and Day 3 on trade and investment. Keynotes, panels, workshops, and an investor pitch session for food-tech startups are confirmed.",
+   589→      "The full schedule with confirmed speakers will be published closer to the event. Visitors can register to receive programme updates.",
+   590→    ],
+   591→  },
+   592→  "mena-food-market-insights": {
+   593→    title: "MENA food import demand continues to outpace regional production",
+   594→    category: "Market Insights",
+   595→    date: "2025-09-05",
+   596→    readTime: "5 min read",
+   597→    author: "Market Insights Team",
+   598→    body: [
+   599→      "New trade data shows the MENA region's food import bill continues to grow steadily, reinforcing the strategic role of B2B trade platforms for the sector. The region imports a substantial share of its staple foods, including wheat, rice, vegetable oils, dairy, and meat.",
+   600→      "Population growth, urbanisation, and rising middle-class consumption are driving demand for processed foods, packaged goods, and specialty products — categories where international suppliers see the strongest opportunity.",
+   601→      "Several MENA governments have launched food-security strategies that combine domestic production investment with diversified import partnerships. This creates opportunities for exporters, packaging suppliers, and cold-chain logistics providers.",
+   602→      "Halal certification remains a critical market-access requirement. Suppliers who can demonstrate credible halal compliance — alongside food safety and quality certifications — are best positioned to capture regional demand.",
+   603→      "Food Arabia is designed as a meeting point for this market: connecting qualified trade buyers with international suppliers across the complete food value chain, from ingredients to processing and packaging.",
+   604→    ],
+   605→  },
+   606→};
+   607→
+   608→/**
+   609→ * Visitor FAQ — common questions about attending the exhibition.
+   610→ * Per execution blueprint §12.6: practical topics visitors need answered.
+   611→ */
+   612→export const visitorFaq = [
+   613→  {
+   614→    q: "Who can attend Food Arabia Exhibition?",
+   615→    a: "Food Arabia is a trade-only event. Access is restricted to industry professionals including importers, exporters, distributors, retailers, hospitality buyers, food manufacturers, procurement managers, investors, and government trade officials. The event is not open to the general public.",
+   616→  },
+   617→  {
+   618→    q: "Is there a registration fee for visitors?",
+   619→    a: "Visitor registration is free for qualified trade and industry professionals. You must register in advance and present your entry ticket (with QR code) at the venue. On-site registration is available but may involve waiting times.",
+   620→  },
+   621→  {
+   622→    q: "What documents do I need to bring?",
+   623→    a: "Bring your printed or digital entry ticket with the QR code, plus a valid photo ID matching your registration name. Trade professionals may be asked to present a business card or proof of industry affiliation.",
+   624→  },
+   625→  {
+   626→    q: "Can I get a visa invitation letter?",
+   627→    a: "The organising team can provide invitation letters for confirmed registrants to support visa applications. Visa support does not guarantee issuance — please check requirements with your local Algerian consulate well in advance of the event.",
+   628→  },
+   629→  {
+   630→    q: "Are there age restrictions for visitors?",
+   631→    a: "Yes. Food Arabia is a trade-only event and visitors under 18 are not admitted, including infants and children. This policy is strictly enforced.",
+   632→  },
+   633→  {
+   634→    q: "What are the opening hours?",
+   635→    a: "The exhibition is open daily from 10:00 to 18:00 across all three event days. The conference programme runs in parallel with dedicated session rooms. Last entry is at 17:00.",
+   636→  },
+   637→  {
+   638→    q: "Is the venue accessible for wheelchair users?",
+   639→    a: "Yes. Palais des Expositions is fully accessible for wheelchair users with ramps, lifts, and accessible restrooms. Dedicated parking spaces are available near the main entrance. Contact the team in advance for any specific accessibility needs.",
+   640→  },
+   641→  {
+   642→    q: "Can I take photographs at the exhibition?",
+   643→    a: "Photography for personal social media use is generally permitted. However, photography of individual stands or products may require the exhibitor's permission. Commercial photography and filming require press accreditation.",
+   644→  },
+   645→] as const;
+   646→
+   647→/**
+   648→ * Exhibitor FAQ — common questions about exhibiting.
+   649→ */
+   650→export const exhibitorFaq = [
+   651→  {
+   652→    q: "What stand options are available?",
+   653→    a: "We offer three main stand types: Space Only (raw floor space for custom builds), Shell Scheme (pre-built modular stand with walls, fascia, lighting, and carpet), and Pavilion participation (national or regional group stands within a dedicated zone). Each option has minimum area requirements.",
+   654→  },
+   655→  {
+   656→    q: "What is included in a Shell Scheme stand?",
+   657→    a: "Shell scheme stands include white partition walls (2.5m height), a fascia board with your company name, basic lighting, carpet, a counter, and a power socket. Additional furniture, AV equipment, and customisation can be ordered via the exhibitor manual.",
+   658→  },
+   659→  {
+   660→    q: "How do I book a stand?",
+   661→    a: "Submit a booking enquiry through the Book a Stand form on this site. Our team will respond within 2 business days with available locations, pricing, and a contract. Stand allocation is confirmed upon signed contract and deposit payment.",
+   662→  },
+   663→  {
+   664→    q: "What are the key deadlines for exhibitors?",
+   665→    a: "Key deadlines include: early-bird booking discount, stand design submission for approval, freight and shipping cut-off, visa support request deadline, and exhibitor badge registration. The full timeline is included in the exhibitor manual provided after booking confirmation.",
+   666→  },
+   667→  {
+   668→    q: "Can I get help with shipping and customs?",
+   669→    a: "Yes. An official freight forwarder handles all exhibition shipments including customs clearance. Exhibitors must use the official forwarder for deliveries to the venue. Full shipping instructions and contact details are in the exhibitor manual.",
+   670→  },
+   671→  {
+   672→    q: "Are there sponsorship opportunities?",
+   673→    a: "Yes. Platinum, Gold, and Silver sponsorship packages are available, offering enhanced visibility including branding, speaking slots, and digital promotion. Contact the team via the Contact form with 'Sponsorship' as the inquiry type for the sponsorship prospectus.",
+   674→  },
+   675→] as const;
+   676→
+   677→/**
+   678→ * Featured speakers — illustrative profiles for the pre-launch state.
+   679→ * Per design guide §23: speakers must be confirmed before publication.
+   680→ * These are clearly labeled as illustrative and will be replaced.
+   681→ */
+   682→export const featuredSpeakers = [
+   683→  {
+   684→    id: "sp-01",
+   685→    name: "Dr. Amina Khaled",
+   686→    role: "Food Safety Director",
+   687→    organization: "Regional Food Safety Authority",
+   688→    topic: "Opening keynote: The future of food safety in MENA",
+   689→    theme: "food-safety",
+   690→    initials: "AK",
+   691→  },
+   692→  {
+   693→    id: "sp-02",
+   694→    name: "Prof. Elena Rossi",
+   695→    role: "Professor of Food Technology",
+   696→    organization: "European Institute of Food Science",
+   697→    topic: "AI in food processing and quality control",
+   698→    theme: "ai-food",
+   699→    initials: "ER",
+   700→  },
+   701→  {
+   702→    id: "sp-03",
+   703→    name: "Eng. Yusuf Rahman",
+   704→    role: "Head of Cold Chain Solutions",
+   705→    organization: "Gulf Logistics Group",
+   706→    topic: "Cold-chain integrity in hot climates",
+   707→    theme: "supply-chain",
+   708→    initials: "YR",
+   709→  },
+   710→  {
+   711→    id: "sp-04",
+   712→    name: "Dr. Omar Saleh",
+   713→    role: "Trade Economist",
+   714→    organization: "MENA Trade Research Institute",
+   715→    topic: "MENA food import outlook 2027",
+   716→    theme: "investment",
+   717→    initials: "OS",
+   718→  },
+   719→  {
+   720→    id: "sp-05",
+   721→    name: "Marc Dubois",
+   722→    role: "HACCP Consultant",
+   723→    organization: "International Food Safety Associates",
+   724→    topic: "HACCP implementation for small producers",
+   725→    theme: "food-safety",
+   726→    initials: "MD",
+   727→  },
+   728→  {
+   729→    id: "sp-06",
+   730→    name: "Dr. Leila Ben Salah",
+   731→    role: "Halal Certification Expert",
+   732→    organization: "Regional Halal Standards Board",
+   733→    topic: "Harmonising halal certification across borders",
+   734→    theme: "halal",
+   735→    initials: "LB",
+   736→  },
+   737→] as const;
+   738→
+   739→/**
+   740→ * Floor plan zones — illustrative hall layout for the floor plan modal.
+   741→ * Per execution blueprint §4.3: floor plan is conditional on confirmed allocation.
+   742→ * This is clearly labeled as an illustrative layout.
+   743→ */
+   744→export const floorPlan = {
+   745→  halls: [
+   746→    { id: "hall-a", name: "Hall A — Food & Grocery", sectors: ["Food & Grocery", "Fresh, Organic & Healthy"], color: "amber", area: "4,200 sqm" },
+   747→    { id: "hall-b", name: "Hall B — Beverages", sectors: ["Beverages"], color: "teal", area: "2,800 sqm" },
+   748→    { id: "hall-c", name: "Hall C — Dairy & Meat", sectors: ["Dairy & Cheese", "Meat, Poultry & Halal"], color: "red", area: "3,500 sqm" },
+   749→    { id: "hall-d", name: "Hall D — Bakery & Ingredients", sectors: ["Bakery, Confectionery & Snacks", "Ingredients"], color: "orange", area: "3,100 sqm" },
+   750→    { id: "hall-e", name: "Hall E — Processing & Packaging", sectors: ["Processing, Packaging & Cold Chain"], color: "stone", area: "5,600 sqm" },
+   751→    { id: "hall-f", name: "Hall F — Conference & Innovation", sectors: ["Conference Programme", "Innovation Showcase"], color: "brand", area: "1,900 sqm" },
+   752→  ],
+   753→  facilities: [
+   754→    "Main entrance & registration",
+   755→    "VIP buyer lounge",
+   756→    "Business matchmaking area",
+   757→    "Press & media center",
+   758→    "Prayer rooms",
+   759→    "Cafés & networking zones",
+   760→    "Accessibility services desk",
+   761→    "Cloakroom",
+   762→  ],
+   763→} as const;
+   764→
+   765→/**
+   766→ * Full exhibitor profiles — extended data for the exhibitor profile modal.
+   767→ * Maps exhibitor id → detailed profile. Clearly illustrative.
+   768→ */
+   769→export const exhibitorProfiles: Record<string, {
+   770→  name: string;
+   771→  country: string;
+   772→  sector: string;
+   773→  stand: string;
+   774→  description: string;
+   775→  products: string[];
+   776→  website: string;
+   777→  contactEmail: string;
+   778→  established: string;
+   779→  tags: string[];
+   780→}> = {
+   781→  "ex-01": {
+   782→    name: "Sahara Delights Co.",
+   783→    country: "Algeria",
+   784→    sector: "Food & Grocery",
+   785→    stand: "A-101",
+   786→    description: "Family-owned producer of premium packaged dates, dried fruits, and traditional Algerian confectionery. Three generations of expertise in sourcing and processing the finest Deglet Nour and Ghars varieties from the Biskra and Tolga oases. Products are exported to retail chains across Europe, North America, and Asia.",
+   787→    products: ["Deglet Nour dates (pitted & unpitted)", "Date paste for industrial bakery", "Stuffed dates (almond, walnut)", "Traditional makroud and gazelle horn pastries", "Organic date syrup"],
+   788→    website: "https://example.com/sahara-delights",
+   789→    contactEmail: "export@saharadelights.example",
+   790→    established: "1987",
+   791→    tags: ["Halal certified", "ISO 22000", "Export ready", "Private label"],
+   792→  },
+   793→  "ex-02": {
+   794→    name: "Atlas Olive Oil",
+   795→    country: "Morocco",
+   796→    sector: "Food & Grocery",
+   797→    stand: "A-114",
+   798→    description: "Producer of premium extra-virgin olive oil from the Atlas mountain region. PDO-certified and organic, with a state-of-the-art cold-extraction facility processing Moroccan Picholine and Arbequina varieties. Supplies gourmet retailers and private-label programs across MENA and Europe.",
+   799→    products: ["Extra-virgin olive oil (500ml–5L)", "PDO Atlas reserve oil", "Organic EVOO", "Flavored infused oils", "Bulk olive oil for food service"],
+   800→    website: "https://example.com/atlas-olive",
+   801→    contactEmail: "sales@atlasolive.example",
+   802→    established: "2003",
+   803→    tags: ["PDO certified", "Organic", "Cold extracted", "Private label"],
+   804→  },
+   805→  "ex-05": {
+   806→    name: "Anatolia Halal Meats",
+   807→    country: "Turkey",
+   808→    sector: "Meat, Poultry & Halal",
+   809→    stand: "D-405",
+   810→    description: "Halal-certified frozen meat and poultry processor serving retail and HORECA channels across MENA, West Africa, and Southeast Asia. Modern slaughter and processing facilities with full cold-chain integration. Products comply with GCC and Indonesian halal standards.",
+   811→    products: ["Frozen beef cuts (boneless)", "Frozen chicken (whole & parts)", "Lamb and mutton", "Marinated ready-to-cook range", "HORECA bulk packs"],
+   812→    website: "https://example.com/anatolia-halal",
+   813→    contactEmail: "trade@anatoliahalal.example",
+   814→    established: "1995",
+   815→    tags: ["Halal certified", "HACCP", "Cold chain", "HORECA"],
+   816→  },
+   817→  "ex-09": {
+   818→    name: "Rheinland Food Machinery",
+   819→    country: "Germany",
+   820→    sector: "Processing, Packaging & Cold Chain",
+   821→    stand: "H-801",
+   822→    description: "Manufacturer of filling and packaging lines for liquid, viscous, and paste food products. Custom-engineered solutions for dairy, sauces, oils, and beverages. Over 1,200 lines installed across 40 countries with full after-sales support and spare-parts logistics.",
+   823→    products: ["Linear filling lines", "Rotary fillers", "Capping and sealing systems", "Labeling machines", "Complete turnkey lines"],
+   824→    website: "https://example.com/rheinland-machinery",
+   825→    contactEmail: "info@rheinlandmachinery.example",
+   826→    established: "1972",
+   827→    tags: ["Made in Germany", "Turnkey lines", "After-sales support", "Industry 4.0"],
+   828→  },
+   829→};
+   830→
+   831→/**
+   832→ * Speaker bios — extended data for the speaker detail modal.
+   833→ */
+   834→export const speakerBios: Record<string, {
+   835→  name: string;
+   836→  role: string;
+   837→  organization: string;
+   838→  topic: string;
+   839→  theme: string;
+   840→  initials: string;
+   841→  bio: string;
+   842→  credentials: string[];
+   843→  session: { day: string; time: string; stage: string };
+   844→}> = {
+   845→  "sp-01": {
+   846→    name: "Dr. Amina Khaled",
+   847→    role: "Food Safety Director",
+   848→    organization: "Regional Food Safety Authority",
+   849→    topic: "Opening keynote: The future of food safety in MENA",
+   850→    theme: "food-safety",
+   851→    initials: "AK",
+   852→    bio: "Dr. Amina Khaled is a leading authority on food safety regulation and policy in the MENA region. With over 20 years of experience in food safety inspection, laboratory management, and regulatory harmonisation, she has contributed to the development of national food safety frameworks across several Arab countries. She holds a PhD in Food Microbiology and has published extensively on HACCP implementation in emerging markets.",
+   853→    credentials: ["PhD Food Microbiology", "20+ years regulatory experience", "Author of 40+ peer-reviewed papers", "Advisor to 5 national food safety agencies"],
+   854→    session: { day: "Day 1 — Tue 17 Nov", time: "10:30 – 11:15", stage: "Main Stage" },
+   855→  },
+   856→  "sp-02": {
+   857→    name: "Prof. Elena Rossi",
+   858→    role: "Professor of Food Technology",
+   859→    organization: "European Institute of Food Science",
+   860→    topic: "AI in food processing and quality control",
+   861→    theme: "ai-food",
+   862→    initials: "ER",
+   863→    bio: "Professor Elena Rossi researches applications of artificial intelligence and computer vision in food processing and quality control. Her work focuses on automated defect detection, process optimisation, and predictive maintenance in food manufacturing lines. She consults for several international food processors and has led EU-funded research projects on smart manufacturing.",
+   864→    credentials: ["Professor of Food Technology", "EU research project lead", "Consultant to Fortune 500 food companies", "Holder of 3 AI-in-food patents"],
+   865→    session: { day: "Day 2 — Wed 18 Nov", time: "10:30 – 11:15", stage: "Main Stage" },
+   866→  },
+   867→  "sp-03": {
+   868→    name: "Eng. Yusuf Rahman",
+   869→    role: "Head of Cold Chain Solutions",
+   870→    organization: "Gulf Logistics Group",
+   871→    topic: "Cold-chain integrity in hot climates",
+   872→    theme: "supply-chain",
+   873→    initials: "YR",
+   874→    bio: "Eng. Yusuf Rahman leads cold-chain engineering at one of the largest temperature-controlled logistics providers in the Gulf. He has designed and implemented cold-chain solutions for pharmaceutical, dairy, meat, and frozen food supply across the GCC, with a focus on maintaining product integrity in extreme ambient temperatures.",
+   875→    credentials: ["Mechanical Engineer (HVAC specialization)", "15 years cold-chain experience", "Designed 200+ cold storage facilities", "Member of Global Cold Chain Council"],
+   876→    session: { day: "Day 1 — Tue 17 Nov", time: "15:00 – 15:45", stage: "Hall A" },
+   877→  },
+   878→  "sp-04": {
+   879→    name: "Dr. Omar Saleh",
+   880→    role: "Trade Economist",
+   881→    organization: "MENA Trade Research Institute",
+   882→    topic: "MENA food import outlook 2027",
+   883→    theme: "investment",
+   884→    initials: "OS",
+   885→    bio: "Dr. Omar Saleh is a trade economist specialising in agri-food markets and food security policy in the MENA region. His research covers food import dependency, trade flow analysis, and the impact of geopolitical shifts on regional food supply. He advises governments and international organisations on food trade strategy.",
+   886→    credentials: ["PhD Agricultural Economics", "Former WTO trade policy analyst", "Author of 'MENA Food Trade Atlas'", "Advisor to 3 MENA ministries"],
+   887→    session: { day: "Day 3 — Thu 19 Nov", time: "10:30 – 11:15", stage: "Main Stage" },
+   888→  },
+   889→  "sp-05": {
+   890→    name: "Marc Dubois",
+   891→    role: "HACCP Consultant",
+   892→    organization: "International Food Safety Associates",
+   893→    topic: "HACCP implementation for small producers",
+   894→    theme: "food-safety",
+   895→    initials: "MD",
+   896→    bio: "Marc Dubois is a food safety consultant with 25 years of experience helping small and medium food producers implement HACCP, ISO 22000, and FSSC 22000 management systems. He has trained over 3,000 food industry professionals and audited facilities across Europe, Africa, and the Middle East.",
+   897→    credentials: ["Lead HACCP auditor (IRCA certified)", "25 years consulting experience", "Trained 3,000+ professionals", "Audited 500+ food facilities"],
+   898→    session: { day: "Day 1 — Tue 17 Nov", time: "14:00 – 14:45", stage: "Room 2" },
+   899→  },
+   900→  "sp-06": {
+   901→    name: "Dr. Leila Ben Salah",
+   902→    role: "Halal Certification Expert",
+   903→    organization: "Regional Halal Standards Board",
+   904→    topic: "Harmonising halal certification across borders",
+   905→    theme: "halal",
+   906→    initials: "LB",
+   907→    bio: "Dr. Leila Ben Salah is an expert in halal certification standards and international halal trade. She works on harmonising halal certification requirements across OIC member states and has contributed to the development of mutual recognition agreements between halal certification bodies. She advises exporters on navigating multi-market halal compliance.",
+   908→    credentials: ["PhD Islamic Studies (halal jurisprudence)", "Halal auditor (GAC, JAKIM recognized)", "OIC halal standards committee member", "10 years halal trade consulting"],
+   909→    session: { day: "Day 1 — Tue 17 Nov", time: "11:30 – 12:30", stage: "Hall A" },
+   910→  },
+   911→};
+   912→
+   913→/**
+   914→ * Media gallery — illustrative gallery items for the gallery modal.
+   915→ * Uses existing experience/venue images for the pre-launch state.
+   916→ */
+   917→export const galleryItems = [
+   918→  { id: "g-01", type: "photo", src: "/images/hero-exhibition.png", caption: "Exhibition hall floor — opening day", category: "Exhibition" },
+   919→  { id: "g-02", type: "photo", src: "/images/experiences/conference.png", caption: "Conference keynote — Main Stage", category: "Conference" },
+   920→  { id: "g-03", type: "photo", src: "/images/experiences/demonstrations.png", caption: "Live cooking demonstration", category: "Demonstrations" },
+   921→  { id: "g-04", type: "photo", src: "/images/experiences/matchmaking.png", caption: "B2B matchmaking meeting", category: "Matchmaking" },
+   922→  { id: "g-05", type: "photo", src: "/images/experiences/pavilions.png", caption: "Country pavilions entrance", category: "Pavilions" },
+   923→  { id: "g-06", type: "photo", src: "/images/venue.png", caption: "Venue exterior at golden hour", category: "Venue" },
+   924→  { id: "g-07", type: "photo", src: "/images/market-opportunity.png", caption: "Buyer and supplier meeting", category: "Networking" },
+   925→  { id: "g-08", type: "photo", src: "/images/experiences/innovation.png", caption: "Innovation showcase display", category: "Innovation" },
+   926→] as const;

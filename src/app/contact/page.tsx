@@ -1,13 +1,34 @@
+import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
 import { FinalCTA } from "@/components/site/final-cta";
 import { siteConfig } from "@/lib/content";
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
 
 export const metadata = {
   title: "Contact — Food Arabia Exhibition",
   description:
     "Get in touch with the Food Arabia Exhibition team. Exhibitor enquiries, visitor support, sponsorship, and media contacts.",
 };
+
+const contactCards = [
+  {
+    icon: Mail,
+    label: "Email",
+    value: siteConfig.email,
+    href: `mailto:${siteConfig.email}`,
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: siteConfig.phone,
+    href: `tel:${siteConfig.phone.replace(/\s/g, "")}`,
+  },
+  {
+    icon: MapPin,
+    label: "Venue",
+    value: siteConfig.venue,
+    sub: siteConfig.city,
+  },
+];
 
 export default function ContactPage() {
   return (
@@ -19,52 +40,56 @@ export default function ContactPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
 
-      {/* Direct contact details */}
       <section className="py-16 md:py-20 bg-background">
         <div className="mx-auto max-w-frame container-px">
           <div className="grid md:grid-cols-3 gap-4 md:gap-6">
-            <div className="rounded-xl border border-border bg-card p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/10 text-brand mb-4">
-                <Mail className="h-5 w-5" />
-              </div>
-              <h3 className="font-display font-semibold text-ink text-base mb-1">Email</h3>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="text-sm text-brand hover:underline"
+            {contactCards.map((card, i) => (
+              <div
+                key={i}
+                className="border border-border bg-card p-6 flex flex-col"
               >
-                {siteConfig.email}
-              </a>
-            </div>
-            <div className="rounded-xl border border-border bg-card p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/10 text-brand mb-4">
-                <Phone className="h-5 w-5" />
+                <div className="flex h-10 w-10 items-center justify-center bg-brand/10 text-brand mb-4">
+                  <card.icon className="h-5 w-5" />
+                </div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground mb-1">
+                  {card.label}
+                </div>
+                {card.href ? (
+                  <a
+                    href={card.href}
+                    className="text-sm font-medium text-brand hover:underline break-words"
+                  >
+                    {card.value}
+                  </a>
+                ) : (
+                  <div className="text-sm font-medium text-ink break-words">
+                    {card.value}
+                  </div>
+                )}
+                {card.sub && (
+                  <div className="text-xs text-muted-foreground mt-1">
+                    {card.sub}
+                  </div>
+                )}
               </div>
-              <h3 className="font-display font-semibold text-ink text-base mb-1">Phone</h3>
-              <a
-                href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
-                className="text-sm text-brand hover:underline"
-              >
-                {siteConfig.phone}
-              </a>
-            </div>
-            <div className="rounded-xl border border-border bg-card p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand/10 text-brand mb-4">
-                <MapPin className="h-5 w-5" />
-              </div>
-              <h3 className="font-display font-semibold text-ink text-base mb-1">Venue</h3>
-              <p className="text-sm text-muted-foreground">{siteConfig.venue}</p>
-              <p className="text-sm text-muted-foreground">{siteConfig.city}</p>
-            </div>
+            ))}
           </div>
 
-          {/* Opening hours */}
-          <div className="mt-6 rounded-xl border border-border bg-secondary/50 p-6 flex items-center gap-4">
-            <Clock className="h-5 w-5 text-brand flex-shrink-0" />
+          {/* Opening hours card */}
+          <div className="mt-6 border border-border bg-secondary/50 p-6 flex items-center gap-4">
+            <div className="flex h-10 w-10 items-center justify-center bg-brand/10 text-brand flex-shrink-0">
+              <Clock className="h-5 w-5" />
+            </div>
             <div>
-              <div className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                 Opening Hours
               </div>
-              <div className="text-sm text-ink">{siteConfig.openingHours}</div>
+              <div className="text-sm font-medium text-ink mt-0.5">
+                {siteConfig.openingHours}
+              </div>
+              <div className="text-xs text-muted-foreground mt-0.5">
+                Across all three event days · {siteConfig.eventDate}
+              </div>
             </div>
           </div>
         </div>
