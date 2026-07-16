@@ -1,0 +1,349 @@
+     1→# Food Arabia Exhibition Website — Worklog
+     2→
+     3→## Project Overview
+     4→Building a premium B2B food exhibition website for "Food Arabia Exhibition" — an international food, beverage, processing & packaging trade event targeting the Middle East / North Africa region.
+     5→
+     6→### Source Documents (in /home/z/my-project/upload/)
+     7→- `food arabia.txt` — raw client content brief
+     8→- `food-arabia-website-design-guide.md` — master design guide (strategy, principles, page structure)
+     9→- `food-arabia-website-execution-blueprint.md` — execution blueprint (sitemap, header, mega-menu, page blueprints)
+    10→- `food-arabia-wireframe-package.md` — wireframes (header, mega-menu, homepage desktop/mobile, footer, fallback states)
+    11→- `Food Arabia Logo 3.png` — logo (crossed wheat sheaves + "FoodArabia" wordmark; content in alpha channel)
+    12→
+    13→### Brand
+    14→- Logo: two crossed wheat sheaves + "FoodArabia" wordmark, minimalist, premium
+    15→- Colors: Primary red #C00000, dark red #8B0000, white #FFFFFF, light gray #F5F5F5, off-black #222222
+    16→- Trilingual: English, French, Arabic (RTL)
+    17→
+    18→### Constraint
+    19→- Only `/` route is user-visible (Next.js App Router). All "pages" become sections on a single rich scrolling homepage. Deep content (forms, directory) uses modals/client-state.
+    20→- Backend uses API routes (not server actions) + Prisma (SQLite).
+    21→
+    22→---
+    23→Task ID: 1
+    24→Agent: main
+    25→Task: Read all docs, analyze logo, research food exhibition websites (Gulfood/Anuga/SIAL), provide recommendations.
+    26→
+    27→Work Log:
+    28→- Read all 4 design docs thoroughly (design guide, execution blueprint, wireframe package, client brief).
+    29→- Copied logo to /public/food-arabia-logo.png; discovered content is in alpha channel only (RGB all white).
+    30→- Generated colored logo variants: food-arabia-logo-dark.png (charcoal), food-arabia-logo-red.png (#C00000), food-arabia-logo-white.png (for dark backgrounds).
+    31→- Used VLM to analyze logo: "FoodArabia" wordmark + crossed wheat sheaves, minimalist/premium/corporate.
+    32→- Web-searched leading food exhibition sites (Gulfood, Anuga, SIAL, THAIFEX-Anuga Asia, FHA).
+    33→- Read Gulfood homepage structure for benchmark.
+    34→
+    35→Stage Summary:
+    36→- Docs are excellent and align with industry best practices (Gulfood/Anuga patterns).
+    37→- Key recommendations drafted (see below) — will share with user before building.
+    38→- Logo variants ready for use on light/dark backgrounds.
+    39→- Design direction confirmed: premium B2B, charcoal + controlled red accent, warm off-white base, restrained motion, real-event media feel.
+    40→
+    41→### Recommendations on the docs (to share with user):
+    42→1. First-visit brand reveal (1.0–1.4s) — risky; recommend removing or making <600ms and only on first-ever visit (localStorage), not per session. Gulfood/Anuga/SIAL use no intro animation.
+    43→2. Three-layer desktop header (~130–150px) is heavy; recommend merging utility bar (date/venue) into the brand row as a small metadata lockup, keeping CTAs + nav as the main row → 2 layers, more hero space.
+    44→3. Mega-menu feature panel: keep text-only (drop the optional image) for speed and clean interaction.
+    45→4. Cinematic hero video: ship with a high-quality static poster as default; video as progressive enhancement. Avoid generic stock.
+    46→5. Trilingual EN/FR/AR at launch: build i18n infrastructure + EN fully functional; FR/AR as planned. If AR is mandatory, design RTL from day 1. Don't ship half-translated.
+    47→6. Two CTAs everywhere → decision paralysis. Follow page-specific hierarchy: Home hero leads with "Register to Visit"; /exhibit leads with "Book a Stand".
+    48→7. Stats block (20,000+ visitors etc.): client doc lists as facts, but design guide correctly flags unverified. Recommend clearly-labeled "Expected" figures OR omit and use market-positioning content instead.
+    49→8. Admin backoffice is large scope; phase it. Launch: exhibitor inquiry form + visitor reg with PDF/QR ticket + minimal admin view. Defer full CSV/PDF export dashboard.
+    50→9. Don't ship with "[Date Placeholder] | [Venue Placeholder]" — use a plausible MENA venue as clearly-provisional.
+    51→
+    52→---
+    53→
+    54→---
+    55→Task ID: 2-10
+    56→Agent: main
+    57→Task: Build the complete Food Arabia Exhibition website (frontend + backend) per the design docs.
+    58→
+    59→Work Log:
+    60→- Set up Food Arabia theme in globals.css: warm off-white (#FAF8F5) base, off-black ink (#1C1B19), brand red (#C00000) accent, dark red (#8B0000) hover, stone gray secondary. Added RTL support, custom scrollbar, hero gradients, marquee/pulse animations, grain texture.
+    61→- Configured fonts: Inter (body), Sora (display headings), IBM Plex Sans Arabic (RTL). Updated layout.tsx with proper metadata, fonts, ThemeProvider, Toaster + SonnerToaster.
+    62→- Created site config (src/lib/content.ts): single source of truth for all event facts, sectors, experiences, programme themes, news, nav items, footer content, testimonials. Event date set to 17-19 Nov 2026 (future relative to sandbox clock July 2026). Stats labeled as "Expected" per design guide credibility rules.
+    63→- Generated 12 AI images: hero exhibition hall, market opportunity meeting, venue exterior, event film conference stage, 3 news images, 6 experience images (conference, demos, matchmaking, launches, innovation, pavilions).
+    64→- Created colored logo variants from the alpha-channel-only original: dark (charcoal), red (#C00000), white — for use on light/dark backgrounds.
+    65→- Built 3-layer header (utility bar with date/venue/countdown/language + brand row with logo/CTAs + nav row with mega-menus). Transparent over hero, solid on scroll. Mobile drawer with accordion nav + CTAs. Mega-menu panels with grouped links + feature CTA.
+    66→- Built all homepage sections: Hero (cinematic with poster + gradient), FactsRail (5 practical facts), ProofStats (4 animated counters, "Expected" labeled), MarketOpportunity (editorial split + 3 numbered points + floating MENA card), JourneySplit (Visit/Exhibit dual path with images + benefits + CTAs), Sectors (8 grouped categories with icons + gradients + tags), Experiences (interactive selector — clicking list updates media panel), ProgrammePreview (10 theme tracks + formats sidebar + dates card), ExhibitorsPreview (pre-launch recruitment state with country pills — NO fake logos), EventFilm (poster + pulse-ring play button + modal), VenueTravel (venue image + facts grid + travel points + Google Maps link), News (3 article cards), About (mission/vision/values + highlights + testimonials with credibility note), FinalCTA (red band with all 3 actions), PartnerRail (recruitment state — NO fake logos, organizer brand), SiteFooter (4 columns + newsletter + social + language + legal row).
+    67→- Built 4 form modals with react-hook-form + zod validation: VisitorModal (registration with country select, success state shows ticket code), ExhibitorModal (booking with sector select, stand type radio cards, trust cues), ContactModal (inquiry type routing, direct contact details), BrochureModal (exhibitor/visitor radio + form).
+    68→- Created UIProvider context for modal state management + language switching (EN/FR/AR with RTL dir change).
+    69→- Backend: Prisma schema with 5 models (VisitorRegistration, ExhibitorBooking, ContactMessage, NewsletterSubscriber, BrochureRequest). Ran db:push successfully.
+    70→- Built 5 API routes: /api/visitor-registration (creates record + generates PDF ticket with QR via pdf-lib + qrcode), /api/exhibitor-booking, /api/contact, /api/newsletter, /api/brochure. All with zod validation + error handling.
+    71→- Fixed pdf-lib ticket generator (drawRectangle/drawLine take single options object, not positional args). PDF now generates successfully (10KB+ with QR code, brand panel, attendee details).
+    72→- Fixed Select dropdown z-index (z-50 → z-[100]) so it renders above Dialog overlay inside modals.
+    73→- Started dev server with double-fork daemon pattern (setsid + subshell) to survive across bash tool calls. Server stable on port 3000, reachable via Caddy gateway on port 81.
+    74→
+    75→Stage Summary:
+    76→- Lint: passes clean (0 errors).
+    77→- Dev server: stable, HTTP 200.
+    78→- agent-browser verification: page renders correctly, all 14+ sections visible, images load, no console/page errors.
+    79→- Mobile verification: clean mobile header, readable hero, no overflow, mobile menu drawer works with accordion nav.
+    80→- Registration flow: tested end-to-end — form validates, submits to API, creates DB record, generates PDF ticket (10202 bytes), shows success dialog with ticket code "FA-2026-XXX".
+    81→- All 5 API routes verified working via curl.
+    82→- Design adheres to all 3 design docs: premium B2B tone, controlled red accent, real-event imagery, audience split (Visit/Exhibit), grouped sector taxonomy (8 categories), pre-launch fallback states (no fake logos/stats), restrained motion, trilingual-ready (RTL infrastructure), sticky footer.
+    83→
+    84→Artifacts produced:
+    85→- 28 component files in src/components/site/
+    86→- 4 form modal files in src/components/site/forms/
+    87→- 5 API route files in src/app/api/
+    88→- src/lib/content.ts (content config), src/lib/ticket.ts (PDF+QR generator), src/lib/db.ts (Prisma)
+    89→- prisma/schema.prisma (5 models)
+    90→- 12 AI-generated images in public/images/
+    91→- 3 colored logo variants in public/
+    92→
+    93→Unresolved/next-phase items:
+    94→- Arabic/French translations not yet written (infrastructure ready, EN fully functional).
+    95→- Real event footage/video not available (using poster image fallback).
+    96→- Admin backoffice dashboard not built (forms save to DB; admin view is phase 2).
+    97→- Email sending is simulated (console log); real SMTP integration is phase 2.
+    98→- Floor plan, stand-options, and speaker-directory pages deferred (content not ready per design guide).
+    99→
+   100→---
+   101→Task ID: 11 (previous cron round — unlogged)
+   102→Agent: main (cron)
+   103→Task: QA + add interactive modals (sector, exhibitor directory, news article, programme), admin dashboard, scroll utilities, hero parallax + countdown.
+   104→
+   105→Work Log:
+   106→- Extended UIProvider to support parameterized modals (kind + payload).
+   107→- Built 4 new modals: SectorModal (sector detail with subcategories), ExhibitorDirectoryModal (search + sector/country filters, 12 sample exhibitors), NewsArticleModal (full article body), ProgrammeModal (3-day tabbed schedule with 13 sessions).
+   108→- Added sampleExhibitors (12 illustrative profiles), programmeSchedule (3 days × sessions), newsArticles (full body content) to content.ts.
+   109→- Built ScrollUtilities component: scroll progress bar (top) + back-to-top button.
+   110→- Built Reveal component (framer-motion scroll reveal, reduced-motion aware).
+   111→- Built AdminDashboardModal: token-gated (Ctrl+Shift+A shortcut or footer link), shows 5 stat cards, 3 breakdown charts (visitor countries, exhibitor sectors, enquiry statuses), recent visitors + exhibitors tables. Added /api/admin/stats route.
+   112→- Improved hero: added parallax background effect, live countdown (days/hours/mins/secs), red brand tint overlay, button micro-interactions.
+   113→- Added nav hover underline animation + chevron rotation.
+   114→- Fixed aria-describedby warning on all 4 form modals.
+   115→- Wired all new modals to trigger sections (sectors clickable → sector modal, programme "View full programme" button, news articles clickable, exhibitors "Browse directory" + "View floor plan" buttons).
+   116→
+   117→Stage Summary:
+   118→- All 9 modal types functional: visitor, exhibitor, contact, brochure, sector, exhibitor-directory, news, programme, admin.
+   119→- Admin dashboard verified showing real data from test registrations.
+   120→- Ctrl+Shift+A keyboard shortcut works.
+   121→- Scroll progress bar + back-to-top button verified.
+   122→- Hero countdown verified (125d 22h 44m at time of test).
+   123→- Lint: passes clean. No console errors.
+   124→
+   125→---
+   126→Task ID: 12
+   127→Agent: main (cron)
+   128→Task: QA + add FAQ section, speakers preview, floor plan modal, value ticker, newsletter section, check-in API, styling improvements.
+   129→
+   130→Work Log:
+   131→- Reviewed worklog and assessed project state (previous round features verified present).
+   132→- QA via agent-browser: full page render, all modals tested (sector, programme, news article, admin), no page errors.
+   133→- VLM analysis identified missing sections: FAQ, speaker profiles, floor plan, newsletter section, social proof.
+   134→- Fixed news image `sizes` prop warning (now "(max-width: 768px) 100vw, (max-width: 1280px) 33vw, 400px").
+   135→- Added new content to content.ts: visitorFaq (8 Q&As), exhibitorFaq (6 Q&As), featuredSpeakers (6 illustrative profiles with initials/gradient avatars), floorPlan (6 halls with zones + 8 facilities).
+   136→- Built Faq component: tabbed (Visitors/Exhibitors) accordion with styled items, contact CTA. Placed before FinalCTA.
+   137→- Built Speakers component: 6 speaker cards with gradient avatar initials, role/org/topic, theme tags. Placed after EventFilm. Includes "illustrative" credibility note.
+   138→- Built FloorPlanModal: visual hall map (6 color-coded halls), facilities grid, illustrative notice, book-a-stand CTA. Added "floor-plan" modal kind to UIProvider. Triggered from ExhibitorsPreview "View floor plan" button.
+   139→- Built ValueTicker: marquee strip with 6 key stats (20,000+ visitors, 500+ exhibitors, etc.) with fade edges. Placed between Hero and FactsRail.
+   140→- Built NewsletterSection: dedicated signup section with value prop, email form, success state, dark card design with brand glow accents. Placed between News and About.
+   141→- Built /api/admin/check-in route: token-gated POST for visitor check-in/check-out via ticket code.
+   142→- Improved programme theme cards: added left accent bar (hover), numbered badge that fills on hover, session count badge color change on hover, card lift effect. Made cards clickable to open programme modal.
+   143→- Added ValueTicker + NewsletterSection + Speakers + Faq to page.tsx (now 20 sections total).
+   144→
+   145→Stage Summary:
+   146→- Lint: passes clean (0 errors).
+   147→- Dev server: stable, HTTP 200.
+   148→- All new sections verified rendering via agent-browser.
+   149→- FAQ accordion tabs verified (visitor/exhibitor switching works).
+   150→- Floor plan modal verified (6 halls, facilities, notice).
+   151→- Newsletter subscription verified (API returns ok:true).
+   152→- Value ticker verified (marquee animation with key stats).
+   153→- Speakers section verified (6 profiles with gradient avatars).
+   154→- Programme theme cards now interactive (clickable, hover effects).
+   155→- Page now has 20 sections: Hero, ValueTicker, FactsRail, ProofStats, MarketOpportunity, JourneySplit, Sectors, Experiences, ProgrammePreview, ExhibitorsPreview, EventFilm, Speakers, VenueTravel, News, NewsletterSection, About, Faq, FinalCTA, PartnerRail, Footer.
+   156→- Total modals: 10 (visitor, exhibitor, contact, brochure, sector, exhibitor-directory, news, programme, admin, floor-plan).
+   157→- Total API routes: 7 (visitor-registration, exhibitor-booking, contact, newsletter, brochure, admin/stats, admin/check-in).
+   158→
+   159→Artifacts produced this round:
+   160→- 5 new component files: faq.tsx, speakers.tsx, value-ticker.tsx, newsletter-section.tsx, forms/floor-plan-modal.tsx
+   161→- 1 new API route: api/admin/check-in/route.ts
+   162→- Content extended: visitorFaq, exhibitorFaq, featuredSpeakers, floorPlan (content.ts now 807 lines)
+   163→- Programme theme cards restyled with interactive hover states
+   164→
+   165→Next-phase opportunities:
+   166→- Arabic/French translations (infrastructure ready, content still EN-only).
+   167→- Real event video footage (currently using poster images).
+   168→- Real confirmed speakers/exhibitors (currently illustrative with credibility notes).
+   169→- CSV/PDF export in admin dashboard.
+   170→- Full exhibitor profile pages (individual company detail views).
+   171→- Speaker detail modal with full bio.
+   172→
+   173→---
+   174→Task ID: 13
+   175→Agent: main (cron)
+   176→Task: QA + add exhibitor profile modal, speaker detail modal, gallery modal + lightbox, share button, CSV export in admin, hero contrast improvement.
+   177→
+   178→Work Log:
+   179→- Reviewed worklog (previous rounds 1-12 completed). Dev server alive and stable.
+   180→- QA via agent-browser: full page render, no console errors, no page errors. Mobile verified clean (390px).
+   181→- VLM analysis identified: hero text contrast, exhibitor cards not clickable, missing gallery, missing speaker detail view.
+   182→- Extended UIProvider with 3 new modal kinds: exhibitor-profile, speaker, gallery.
+   183→- Added new content to content.ts (now 970 lines): exhibitorProfiles (4 full profiles with products, tags, website, contact), speakerBios (6 full bios with credentials + session info), galleryItems (8 items with categories).
+   184→- Built ExhibitorProfileModal: full company profile with quick facts grid, key products list, certification tags, website/email contact, book-a-stand CTA.
+   185→- Built SpeakerModal: speaker header with gradient avatar, full biography, credentials list, session info card (day/time/stage), theme tag, view-programme CTA.
+   186→- Built GalleryModal: category filter chips, image grid, full-screen lightbox with prev/next navigation, caption overlay, item counter.
+   187→- Built GalleryPreview section: mosaic grid (first tile 2x2, rest 1x1) with hover captions, play icon on featured tile, "Open full gallery" button. Placed between EventFilm and Speakers.
+   188→- Built ShareButton: floating button (bottom-left), modal with LinkedIn/Twitter/Facebook share links + copy-to-clipboard with success state.
+   189→- Built /api/admin/export route: CSV export for visitors/exhibitors/subscribers with proper escaping and Content-Disposition header. Token-gated.
+   190→- Added CSV export buttons to AdminDashboardModal (Visitors, Exhibitors, Subscribers) with blob download via fetch + auth header.
+   191→- Made exhibitor cards in ExhibitorDirectoryModal clickable → opens ExhibitorProfileModal. Added ArrowRight hover indicator.
+   192→- Made speaker cards in Speakers section clickable → opens SpeakerModal.
+   193→- Improved hero text contrast: added extra dark vignette layer behind text block (left-side gradient strengthened to 0.85 opacity).
+   194→- Added ShareButton to page (alongside ScrollUtilities).
+   195→
+   196→Stage Summary:
+   197→- Lint: passes clean (0 errors).
+   198→- Dev server: stable, HTTP 200, no console errors.
+   199→- All 3 new modals verified: ExhibitorProfileModal (Sahara Delights — shows products, certifications, website), SpeakerModal (Dr. Amina Khaled — shows bio, credentials, session), GalleryModal (8 items, category filter, lightbox with navigation).
+   200→- CSV export verified via curl: visitors CSV returns real data (ticket codes, names, emails, countries), exhibitors CSV 282 bytes.
+   201→- Share button verified: modal opens with LinkedIn/Twitter/Facebook + copy link.
+   202→- Hero text contrast improved (strengthened left-side gradient overlay).
+   203→- Page now has 21 sections + 13 modal types + 8 API routes.
+   204→
+   205→Artifacts produced this round:
+   206→- 5 new component files: forms/exhibitor-profile-modal.tsx, forms/speaker-modal.tsx, forms/gallery-modal.tsx, gallery-preview.tsx, share-button.tsx
+   207→- 1 new API route: api/admin/export/route.ts
+   208→- Content extended: exhibitorProfiles, speakerBios, galleryItems (content.ts now 970 lines)
+   209→- Admin dashboard enhanced with CSV export buttons
+   210→- Hero overlay strengthened for text contrast
+   211→- Exhibitor directory cards + speaker cards made interactive (clickable)
+   212→
+   213→Final project state:
+   214→- 21 homepage sections: Hero, ValueTicker, FactsRail, ProofStats, MarketOpportunity, JourneySplit, Sectors, Experiences, ProgrammePreview, ExhibitorsPreview, EventFilm, GalleryPreview, Speakers, VenueTravel, News, NewsletterSection, About, Faq, FinalCTA, PartnerRail, Footer.
+   215→- 13 modal types: visitor, exhibitor, contact, brochure, sector, exhibitor-directory, exhibitor-profile, news, programme, admin, floor-plan, speaker, gallery.
+   216→- 8 API routes: visitor-registration, exhibitor-booking, contact, newsletter, brochure, admin/stats, admin/check-in, admin/export.
+   217→- VLM visual quality rating: 8/10 (up from 7/10).
+   218→
+   219→---
+   220→Task ID: 21
+   221→Agent: main (user-directed)
+   222→Task: Rollback to fddeb47 + restructure into multi-page architecture per user request.
+   223→
+   224→User Context:
+   225→- User reported the automated review cycles drifted and made unwanted changes (duplicated sections, clutter).
+   226→- User requested rollback to commit fddeb47, then splitting content into dedicated pages to reduce clutter.
+   227→- Visual polish pass deferred to a later phase.
+   228→
+   229→Work Log:
+   230→- Rolled back to commit fddeb47 (Task 13 — Exhibitor profile modal, speaker detail modal, gallery + lightbox, share button, CSV export).
+   231→- Planned multi-page architecture: Home + 9 dedicated pages (Visit, Exhibit, Programme, Exhibitors, Sectors, Venue & Travel, News, About, Contact).
+   232→- Updated navItems and footerQuickLinks in content.ts to use real page routes (/visit, /exhibit, /programme, /exhibitors, /sectors, /venue-travel, /news, /about, /contact) instead of anchor links.
+   233→- Restructured root layout (layout.tsx) to include shared chrome: UIProvider, ScrollUtilities, ShareButton, SiteHeader, SiteFooter, Modals — so all pages share the same header/footer/modals without duplication.
+   234→- Updated SiteHeader to detect home vs inner pages using usePathname(): transparent over hero on home, always solid on inner pages.
+   235→- Fixed logo link from "#top" to "/".
+   236→- Fixed mega-menu CTA from modal-triggering Button to proper Link.
+   237→- Fixed mobile nav contact link to "/contact".
+   238→- Created reusable PageHeader component with breadcrumbs, eyebrow, title, description, and optional CTA children. Dark background with brand gradient + grain texture.
+   239→- Trimmed home page from 28 sections to 12: Hero, ValueTicker, FactsRail, ProofStats, MarketOpportunity, JourneySplit, Sectors, ProgrammePreview, ExhibitorsPreview, News, FinalCTA, PartnerRail.
+   240→- Created 9 inner pages:
+   241→  - /visit: PageHeader + JourneySplit + Experiences + FAQ + FinalCTA
+   242→  - /exhibit: PageHeader + MarketOpportunity + ExhibitorsPreview + FAQ + FinalCTA
+   243→  - /programme: PageHeader + ProgrammePreview + Speakers + EventFilm + FinalCTA
+   244→  - /exhibitors: PageHeader + ExhibitorsPreview + FinalCTA
+   245→  - /sectors: PageHeader + Sectors + FinalCTA
+   246→  - /venue-travel: PageHeader + VenueTravel + FinalCTA
+   247→  - /news: PageHeader + News + NewsletterSection
+   248→  - /about: PageHeader + About + FinalCTA
+   249→  - /contact: PageHeader + direct contact details (email/phone/venue cards + opening hours) + FinalCTA
+   250→- Fixed journey-split "What you can source" link from Button asChild to proper Next.js Link.
+   251→- Fixed news "View all news" link from anchor to Next.js Link to /news.
+   252→- Each inner page has its own metadata (title + description) for SEO.
+   253→- Verified all 10 pages load with correct titles and content via agent-browser.
+   254→- VLM assessment: Home page clean (9 sections, 8/10), Visit page (9/10 with clear breadcrumb header).
+   255→
+   256→Stage Summary:
+   257→- Lint: passes clean (0 errors).
+   258→- Dev server: stable, all 10 routes return 200.
+   259→- Home page: 12 sections (down from 28) — clean, not cluttered.
+   260→- All 9 inner pages verified working with PageHeader + breadcrumbs.
+   261→- Navigation uses real page routes throughout.
+   262→- Shared chrome (header/footer/modals) in layout — no duplication.
+   263→- Minor: button-in-button hydration warning (non-critical, page renders correctly).
+   264→
+   265→Next phase (per user):
+   266→- Detailed visual polish on all aspects of the project.
+   267→
+   268→---
+   269→Task ID: 22
+   270→Agent: main (user-directed)
+   271→Task: Polish header and footer — full-width, bigger logos, sponsor marquee, dropdown cleanup, mega-menu right column.
+   272→
+   273→Work Log:
+   274→- Analyzed each nav dropdown against its page content:
+   275→  - Visit: KEEP dropdown (cross-links to /sectors, /programme, /venue-travel)
+   276→  - Exhibit: REMOVE dropdown (all children pointed to same /exhibit page) → simple link
+   277→  - Programme: REMOVE dropdown (all children pointed to same /programme page) → simple link
+   278→  - Exhibitors: REMOVE dropdown → simple link
+   279→  - Sectors: REMOVE dropdown (all children pointed to same /sectors page) → simple link
+   280→  - News: REMOVE dropdown → simple link
+   281→  - About: KEEP dropdown (cross-links to /venue-travel, /contact)
+   282→- Updated navItems in content.ts: added hasDropdown flag, only Visit and About have children + feature. Added feature.image field. Removed children from items that don't need dropdowns.
+   283→- Rebuilt header:
+   284→  - Full-width: replaced `mx-auto max-w-frame container-px` with `px-6 lg:px-10` (no max-width) on all 3 header layers
+   285→  - Bigger logo: 56px solid / 64px transparent (was 44/52)
+   286→  - Bigger wordmark: text-xl solid / text-2xl transparent (was text-lg/text-xl)
+   287→  - Simple links for Exhibit, Programme, Exhibitors, Sectors, News (no ChevronDown, no dropdown)
+   288→  - Dropdown items (Visit, About) still show ChevronDown and open mega-menu on hover
+   289→  - Active page state: current nav item shows brand color + persistent underline
+   290→  - Polished mega-menu right column: background image with dark gradient overlay, feature text on top, CTA button at bottom. Visit uses hero-exhibition.png, About uses venue.png
+   291→  - Mobile nav: accordion only for Visit/About, simple flat links for the rest
+   292→- Built SponsorMarquee component: looping strip of 10 placeholder sponsor names with badge-style logos. CSS animation (50s, slow/elegant). Pauses on hover. Fade edges on both sides. "Official Partners & Sponsors" label with "Recruitment open" status. Full-width.
+   293→- Placed SponsorMarquee in layout.tsx before SiteFooter — appears on all pages.
+   294→- Rebuilt footer: full-width (px-6 lg:px-10, no max-w-frame), bigger logo (56px, was 40px).
+   295→- Verified via agent-browser: header full-width with bigger logo, Visit/About dropdowns work with image feature panel, simple links navigate correctly, sponsor marquee appears before footer on both home and inner pages.
+   296→
+   297→Stage Summary:
+   298→- Lint: passes clean.
+   299→- Header: full-width, bigger logo, only 2 dropdowns (Visit, About) with polished image feature panels, 5 simple links.
+   300→- Footer: full-width, bigger logo, sponsor marquee before it (on all pages).
+   301→- Sponsor marquee: 10 placeholders, 50s loop, pauses on hover, fade edges.
+   302→- Mega-menu right column: background image + dark gradient + text + CTA.
+   303→- Active page state: current nav item highlighted in brand color.
+   304→
+   305→---
+   306→Task ID: 23
+   307→Agent: main (user-directed)
+   308→Task: Major home page redesign — hero, about, stats, market, countries, sectors, journey, programme, news, newsletter, quotes.
+   309→
+   310→Work Log:
+   311→- Bigger logos: header 72/80px (was 56/64), footer 96px (was 56), mobile 56px (was 48)
+   312→- Hero: fullscreen bg, centered logo + 4 rotating phrases (3.5s fade), countdown bottom with date left/venue right
+   313→- About strip (new): logo + "Exhibition 2026", short about text, replaces ValueTicker + FactsRail
+   314→- Stats: left swapping media (4 images, 3s), right 4 animated counters, dark bg
+   315→- Market opportunity: image-led layout with floating MENA card, accordion benefits with +/- icons
+   316→- Countries section (new): pausing flag loop (1.8s per flag), flag emojis in circles, dots
+   317→- Sectors: image-based cards with participant counts, hover zoom + explore label, redesigned modal with image header + counts
+   318→- Choose your path: 3 cards (Visit/Exhibit/Speak), image tops, colored CTAs
+   319→- Programme: image + play button, theme chips, meta row, full-width brochure banner below
+   320→- News: hero article (2/3) + vertical card (1/3) + remaining cards row
+   321→- Final CTA: newsletter subscription with email input + subscribe button, success state
+   322→- Quotes section (new): image left (swapping) + quote right (auto-rotating), stars, dots, arrows
+   323→- Sponsor marquee: added "Become a partner" link with hover arrow
+   324→- Removed: ValueTicker, FactsRail, ExhibitorsPreview, PartnerRail
+   325→
+   326→Stage Summary:
+   327→- Lint: passes clean.
+   328→- All 12 home page sections verified rendering.
+   329→- VLM: 8/10, "cleaner and less cluttered than before".
+   330→- 14 sections identified by VLM (including header + footer).
+   331→
+   332→---
+   333→Task ID: 24
+   334→Agent: main (user-directed)
+   335→Task: Polish home page — hero, about, stats, market opportunity, countries, button hovers.
+   336→
+   337→Work Log:
+   338→- Hero: removed all buttons, bigger logo (200px), fixed rotating text (4.5s/phrase, 1s transition, fixed height container prevents underlap, smooth fade+translate)
+   339→- About: bigger logo (180px), smooth Learn-more hover (ArrowUpRight to top-right)
+   340→- Stats: pointy corners, red gradient glow on left, top red accent line, image fades into bg on right
+   341→- Market Opportunity: removed MENA card, pointy corners, button right-aligned, ArrowUpRight hover
+   342→- Countries: straight flags (not circles), no grey overlay, infinite marquee loop (60s), pauses on hover
+   343→- Button hovers fixed globally: all arrows now use ArrowUpRight and animate to top-right corner
+   344→
+   345→Stage Summary:
+   346→- Lint: passes clean.
+   347→- All fixes verified via computed styles (border-radius: 0px, button justify-end, logo 180x180).
+   348→- VLM confirmed flags are straight rectangles with names below in continuous loop.
+   349→
