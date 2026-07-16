@@ -129,7 +129,7 @@ export function SiteHeader() {
         <div
           className={cn(
             "flex items-center justify-between transition-all duration-300",
-            solid ? "h-16" : "h-20"
+            solid ? "h-16 py-2" : "h-20"
           )}
         >
           <Link

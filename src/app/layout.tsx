@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/site/footer";
 import { Modals } from "@/components/site/modals";
 import { ScrollUtilities } from "@/components/site/scroll-utilities";
 import { ShareButton } from "@/components/site/share-button";
+import { IntroScreen } from "@/components/site/intro-screen";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -78,6 +79,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <UIProvider>
+            <IntroScreen />
             <div className="min-h-screen flex flex-col bg-background">
               <ScrollUtilities />
               <ShareButton />
