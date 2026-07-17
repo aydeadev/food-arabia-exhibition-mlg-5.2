@@ -5,16 +5,20 @@ import {
   LayoutGrid,
   Layers,
   Tag,
+  ArrowUpRight,
+  MapPin,
 } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
-import {
-  ProgrammePreview,
-  BrochureBanner,
-} from "@/components/site/programme-preview";
 import { Speakers } from "@/components/site/speakers";
 import { FinalCTA } from "@/components/site/final-cta";
 import { Reveal } from "@/components/site/reveal";
-import { programmeThemes, programmeFormats, siteConfig } from "@/lib/content";
+import { CTAButton } from "@/components/site/cta-button";
+import {
+  programmeThemes,
+  programmeFormats,
+  programmeSchedule,
+  siteConfig,
+} from "@/lib/content";
 
 export const metadata = {
   title: "Programme — Food Arabia Exhibition",
@@ -291,8 +295,106 @@ export default function ProgrammePage() {
         </div>
       </section>
 
-      <ProgrammePreview />
-      <BrochureBanner />
+      {/* Programme Schedule Preview — 3-day schedule */}
+      <section className="py-20 md:py-28 bg-secondary/50">
+        <div className="mx-auto max-w-frame container-px">
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+              <div className="max-w-2xl">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="h-px w-8 bg-brand" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+                    Programme Schedule Preview
+                  </span>
+                </div>
+                <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-ink leading-[1.1] text-balance">
+                  Three days, mapped hour by hour
+                </h2>
+                <p className="mt-4 text-base text-muted-foreground leading-relaxed">
+                  A preview of the daily schedule across the three event days.
+                  Each day is anchored by a headline theme, with keynotes,
+                  panels, workshops, and networking running in parallel to the
+                  exhibition floor. The full schedule with confirmed speakers
+                  will be published closer to the event.
+                </p>
+              </div>
+              <CTAButton
+                modal="brochure"
+                label="Download Programme"
+                className="group inline-flex items-center gap-2 bg-ink px-6 py-3 text-sm font-semibold text-white hover:bg-brand transition-colors self-start md:self-auto"
+              />
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
+            {programmeSchedule.days.map((day, dayIdx) => {
+              const daySessions = programmeSchedule.sessions.filter(
+                (s) => s.day === day.id
+              );
+              return (
+                <Reveal key={day.id} delay={dayIdx * 0.1}>
+                  <div className="h-full flex flex-col border border-border bg-card">
+                    {/* Day header */}
+                    <div className="bg-ink text-white p-5 md:p-6">
+                      <div className="flex items-baseline justify-between mb-1">
+                        <span className="font-display text-2xl font-bold text-white">
+                          {day.label}
+                        </span>
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
+                          {day.date}
+                        </span>
+                      </div>
+                      <div className="text-xs text-white/60 uppercase tracking-[0.14em]">
+                        {day.theme}
+                      </div>
+                    </div>
+                    {/* Sessions list */}
+                    <ul className="divide-y divide-border">
+                      {daySessions.map((session, i) => (
+                        <li
+                          key={i}
+                          className="p-4 md:p-5 hover:bg-secondary/40 transition-colors"
+                        >
+                          <div className="flex items-baseline justify-between gap-3 mb-1.5">
+                            <div className="flex items-center gap-2 text-xs font-semibold text-brand tabular-nums">
+                              <Clock className="h-3 w-3" />
+                              {session.time}–{session.endTime}
+                            </div>
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                              {session.format}
+                            </span>
+                          </div>
+                          <h3 className="font-display font-semibold text-ink text-sm leading-snug mb-2">
+                            {session.title}
+                          </h3>
+                          <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+                            <span className="inline-flex items-center gap-1">
+                              <MapPin className="h-3 w-3 text-brand/70" />
+                              {session.stage}
+                            </span>
+                            <span className="inline-flex items-center gap-1">
+                              <Mic2 className="h-3 w-3 text-brand/70" />
+                              {session.speaker}
+                            </span>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <Reveal delay={0.2}>
+            <p className="mt-6 text-xs text-muted-foreground italic">
+              Illustrative schedule. Sessions, times, and speakers are
+              provisional and will be confirmed closer to the event.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       <Speakers />
       <FinalCTA />
     </>

@@ -17,9 +17,10 @@ import {
   TrendingUp,
   Factory,
   ClipboardList,
+  Plane,
+  Navigation,
 } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
-import { Experiences } from "@/components/site/experiences";
 import { Faq } from "@/components/site/faq";
 import { FinalCTA } from "@/components/site/final-cta";
 import { Reveal } from "@/components/site/reveal";
@@ -403,7 +404,107 @@ export default function VisitPage() {
         </div>
       </section>
 
-      <Experiences />
+      {/* Venue & Travel preview */}
+      <section className="py-20 md:py-28 bg-background">
+        <div className="mx-auto max-w-frame container-px">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <Reveal className="lg:col-span-5">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="h-px w-8 bg-brand" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+                  Venue &amp; Travel
+                </span>
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-ink leading-[1.1] text-balance mb-5">
+                Plan your journey to Algiers
+              </h2>
+              <p className="text-base text-muted-foreground leading-relaxed mb-8">
+                Food Arabia is held at Palais des Expositions in Algiers —
+                Algeria&apos;s largest exhibition venue, with direct international
+                access via Houari Boumediene Airport. Find everything you need
+                to plan travel, accommodation, and on-site arrival on the
+                dedicated venue &amp; travel page.
+              </p>
+              <Link
+                href="/venue-travel"
+                className="group inline-flex items-center gap-2 bg-ink px-6 py-3 text-sm font-semibold text-white hover:bg-brand transition-colors"
+              >
+                Plan Your Journey
+                <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                  <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </Link>
+            </Reveal>
+            <Reveal delay={0.1} className="lg:col-span-7">
+              <div className="border border-border bg-card p-6 md:p-8">
+                {/* Venue identity */}
+                <div className="flex items-start gap-4 pb-6 border-b border-border">
+                  <div className="flex h-12 w-12 items-center justify-center bg-brand/10 text-brand flex-shrink-0">
+                    <Building2 className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground mb-1">
+                      Venue
+                    </div>
+                    <h3 className="font-display font-bold text-ink text-lg leading-tight">
+                      {siteConfig.venue}
+                    </h3>
+                    <div className="text-sm text-muted-foreground mt-0.5">
+                      {siteConfig.city}
+                    </div>
+                  </div>
+                </div>
+                {/* 3 key facts */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
+                  <div className="border-l-2 border-brand pl-4">
+                    <div className="flex items-center gap-1.5 text-brand mb-1.5">
+                      <Plane className="h-4 w-4" />
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em]">
+                        Nearest Airport
+                      </span>
+                    </div>
+                    <div className="text-sm font-medium text-ink">
+                      Houari Boumediene (ALG)
+                    </div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      ~18 km from venue
+                    </div>
+                  </div>
+                  <div className="border-l-2 border-brand pl-4">
+                    <div className="flex items-center gap-1.5 text-brand mb-1.5">
+                      <Navigation className="h-4 w-4" />
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em]">
+                        Transfer Time
+                      </span>
+                    </div>
+                    <div className="text-sm font-medium text-ink">
+                      ~25 minutes
+                    </div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      Taxi or pre-booked transfer
+                    </div>
+                  </div>
+                  <div className="border-l-2 border-brand pl-4">
+                    <div className="flex items-center gap-1.5 text-brand mb-1.5">
+                      <Hotel className="h-4 w-4" />
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em]">
+                        Partner Hotels
+                      </span>
+                    </div>
+                    <div className="text-sm font-medium text-ink">
+                      Hydra &amp; El Mouradia
+                    </div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      Negotiated event rates
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <Faq />
       <FinalCTA />
     </>

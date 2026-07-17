@@ -1,8 +1,6 @@
+import Link from "next/link";
 import {
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
+  ArrowUpRight,
   Globe2,
   Building2,
   Trophy,
@@ -101,33 +99,6 @@ const organizerInfo = {
     "Marketing, communications, and press accreditation",
   ],
 };
-
-const contactCards = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: siteConfig.phone,
-    href: `tel:${siteConfig.phone.replace(/\s/g, "")}`,
-  },
-  {
-    icon: MapPin,
-    label: "Venue",
-    value: siteConfig.venue,
-    sub: siteConfig.city,
-  },
-  {
-    icon: Clock,
-    label: "Opening Hours",
-    value: siteConfig.openingHours,
-    sub: "Across all three event days",
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -237,76 +208,39 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Contact section — cards + map embed */}
+      {/* CTA — link to /contact */}
       <section className="py-20 md:py-28 bg-secondary/50">
         <div className="mx-auto max-w-frame container-px">
           <Reveal>
-            <div className="max-w-2xl mb-10">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="h-px w-8 bg-brand" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
-                  Contact &amp; Location
-                </span>
-              </div>
-              <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-ink leading-[1.1] text-balance">
-                Talk to the team or visit us in Algiers
-              </h2>
-              <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-                Reach the organising team by email or phone, or visit the venue
-                during event days for in-person enquiries.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-8">
-            {contactCards.map((card, i) => (
-              <Reveal key={i} delay={(i % 4) * 0.05}>
-                <div className="h-full border border-border bg-card p-6 flex flex-col">
-                  <div className="flex h-10 w-10 items-center justify-center bg-brand/10 text-brand mb-4">
-                    <card.icon className="h-5 w-5" />
-                  </div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground mb-1">
-                    {card.label}
-                  </div>
-                  {card.href ? (
-                    <a
-                      href={card.href}
-                      className="text-sm font-medium text-brand hover:underline break-words"
-                    >
-                      {card.value}
-                    </a>
-                  ) : (
-                    <div className="text-sm font-medium text-ink break-words">
-                      {card.value}
-                    </div>
-                  )}
-                  {card.sub && (
-                    <div className="text-xs text-muted-foreground mt-1">
-                      {card.sub}
-                    </div>
-                  )}
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center border border-border bg-card p-8 md:p-12">
+              <div className="lg:col-span-8">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="h-px w-8 bg-brand" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+                    Talk to the Team
+                  </span>
                 </div>
-              </Reveal>
-            ))}
-          </div>
-
-          {/* Map embed */}
-          <Reveal delay={0.1}>
-            <div className="relative w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden border border-border bg-card">
-              <iframe
-                title="Food Arabia venue location — Palais des Expositions, Algiers"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=2.9%2C36.7%2C3.1%2C36.85&layer=mapnik&marker=36.7762%2C3.0589"
-                className="w-full h-full"
-                style={{ border: 0 }}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-            <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
-              <Globe2 className="h-4 w-4 text-brand" />
-              <span>
-                {siteConfig.venue} · {siteConfig.city}
-              </span>
+                <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-ink leading-[1.1] text-balance">
+                  Get in touch with our team
+                </h2>
+                <p className="mt-4 text-base text-muted-foreground leading-relaxed max-w-xl">
+                  For exhibitor enquiries, visitor registration support,
+                  sponsorship, press accreditation, or general questions — our
+                  team is ready to help. Visit the contact page for full details,
+                  including email, phone, and venue location.
+                </p>
+              </div>
+              <div className="lg:col-span-4 flex lg:justify-end">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-2 bg-ink px-6 py-3 text-sm font-semibold text-white hover:bg-brand transition-colors"
+                >
+                  Contact the Team
+                  <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                    <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </Link>
+              </div>
             </div>
           </Reveal>
         </div>

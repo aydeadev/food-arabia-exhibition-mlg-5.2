@@ -1,8 +1,8 @@
 import { ArrowUpRight, Star, Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
-import { Sectors } from "@/components/site/sectors";
 import { FinalCTA } from "@/components/site/final-cta";
 import { Reveal } from "@/components/site/reveal";
+import { CTAButton } from "@/components/site/cta-button";
 import { sectors } from "@/lib/content";
 
 export const metadata = {
@@ -196,7 +196,44 @@ export default function SectorsPage() {
         </div>
       </section>
 
-      <Sectors />
+      {/* CTA — sector-specific actions */}
+      <section className="py-20 md:py-28 bg-ink text-white">
+        <div className="mx-auto max-w-frame container-px">
+          <Reveal>
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="h-px w-8 bg-brand" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+                    Find Your Sector
+                  </span>
+                </div>
+                <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-white leading-[1.1] text-balance">
+                  Browse the directory or take a stand in your zone
+                </h2>
+                <p className="mt-4 text-base text-white/70 leading-relaxed max-w-xl">
+                  Use the exhibitor directory to find suppliers and partners by
+                  sector — or secure your stand in the zone that matches your
+                  product category and target audience.
+                </p>
+              </div>
+              <div className="lg:col-span-5 flex flex-col sm:flex-row gap-3 lg:justify-end">
+                <CTAButton
+                  modal="contact"
+                  label="Browse Exhibitor Directory"
+                  className="group inline-flex items-center gap-2 bg-white px-6 py-3 text-sm font-semibold text-ink hover:bg-brand hover:text-white transition-colors"
+                />
+                <CTAButton
+                  modal="exhibitor"
+                  label="Exhibit in Your Sector"
+                  className="group inline-flex items-center gap-2 border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:border-brand hover:text-brand transition-colors"
+                />
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <FinalCTA />
     </>
   );

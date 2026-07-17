@@ -11,9 +11,10 @@ import {
   Target,
   Network,
   Lightbulb,
+  Landmark,
+  Map as MapIcon,
 } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
-import { MarketOpportunity } from "@/components/site/market-opportunity";
 import { Faq } from "@/components/site/faq";
 import { FinalCTA } from "@/components/site/final-cta";
 import { Reveal } from "@/components/site/reveal";
@@ -135,6 +136,39 @@ const supportItems = [
       "Staff badge registration",
       "Health & safety compliance",
     ],
+  },
+];
+
+const marketAccessPoints = [
+  {
+    icon: TrendingUp,
+    title: "Growing food import demand",
+    description:
+      "MENA imports a substantial share of its staple foods — wheat, rice, vegetable oils, dairy, and meat. Population growth and rising consumption keep the import bill on a steady upward trend, creating durable demand for international suppliers.",
+  },
+  {
+    icon: MapIcon,
+    title: "Strategic trade corridors",
+    description:
+      "Algiers sits at the crossroads of Europe, Africa, and the Middle East — with direct shipping routes to Marseille, Genoa, Barcelona, and Dubai. Exhibitors gain proximity to multiple regional distribution hubs from a single venue.",
+  },
+  {
+    icon: Landmark,
+    title: "Government food-security support",
+    description:
+      "Several MENA governments have launched food-security strategies combining domestic production investment with diversified import partnerships — opening public-sector and procurement-led opportunities for exhibitors.",
+  },
+  {
+    icon: Globe2,
+    title: "Halal market gateway",
+    description:
+      "Credible halal compliance is a critical market-access requirement across the region. Exhibitors who can demonstrate GCC, Indonesian, or OIC-standard certification are best positioned to capture regional demand.",
+  },
+  {
+    icon: Network,
+    title: "Diversifying supply partnerships",
+    description:
+      "Regional buyers are actively diversifying suppliers away from single-source dependencies — a trend accelerated by recent supply-chain shocks. Food Arabia brings those buyers to your stand to start new conversations.",
   },
 ];
 
@@ -347,7 +381,64 @@ export default function ExhibitPage() {
         </div>
       </section>
 
-      <MarketOpportunity />
+      {/* Market Access — MENA benefits for exhibitors */}
+      <section className="py-20 md:py-28 bg-secondary/50">
+        <div className="mx-auto max-w-frame container-px">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <Reveal className="lg:col-span-5">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="h-px w-8 bg-brand" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+                  Market Access
+                </span>
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-ink leading-[1.1] text-balance mb-5">
+                Why the MENA market matters for exhibitors
+              </h2>
+              <p className="text-base text-muted-foreground leading-relaxed mb-8">
+                The Middle East and North Africa region is one of the world&apos;s
+                fastest-growing food import markets — combining rising
+                consumption, strategic trade corridors, and active government
+                support for food security. Food Arabia is positioned to give
+                exhibitors direct access to this opportunity.
+              </p>
+              <CTAButton
+                modal="exhibitor"
+                label="Book a Stand"
+                className="group inline-flex items-center gap-2 bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark transition-colors"
+              />
+            </Reveal>
+            <Reveal delay={0.1} className="lg:col-span-7">
+              <ul className="border-y border-border divide-y divide-border bg-card">
+                {marketAccessPoints.map((point, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-5 p-5 md:p-6"
+                  >
+                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center bg-brand/10 text-brand">
+                      <point.icon className="h-5 w-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-baseline justify-between gap-4 mb-1">
+                        <h3 className="font-display font-bold text-ink text-base">
+                          {point.title}
+                        </h3>
+                        <span className="font-display text-xs font-bold text-brand/70 tabular-nums">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {point.description}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <Faq />
       <FinalCTA />
     </>
