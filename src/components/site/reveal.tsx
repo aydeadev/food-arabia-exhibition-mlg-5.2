@@ -1,49 +1,46 @@
 "use client";
 
-import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { ReactNode } from "react";
 
 interface RevealProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
+  /** Delay in seconds for staggering elements */
   delay?: number;
+  /** Distance to travel upwards (kept subtle at 16px) */
   y?: number;
-  as?: "div" | "section" | "article" | "li" | "span";
 }
 
 /**
- * Scroll-reveal wrapper using framer-motion.
- * Fades + slides content in when it enters the viewport (once).
- * Respects prefers-reduced-motion.
+ * Reveal — The standard scroll-triggered animation for Food Arabia.
+ * Subtle, professional, triggers once, respects accessibility settings.
  */
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-  y = 24,
-  as = "div",
-}: RevealProps) {
-  const reduceMotion = useReducedMotion();
-  const MotionTag = motion[as] as typeof motion.div;
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+export function Reveal({ children, className, delay = 0, y = 16 }: RevealProps) {
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <MotionTag
-      className={cn(className)}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{
-        duration: 0.6,
-        delay,
-        ease: [0.16, 1, 0.3, 1],
+    <motion.div
+      className={className}
+      initial={{ 
+        opacity: 0, 
+        y: shouldReduceMotion ? 0 : y 
+      }}
+      whileInView={{ 
+        opacity: 1, 
+        y: 0 
+      }}
+      viewport={{ 
+        once: true, 
+        margin: "-10% 0px -10% 0px" /* Triggers when 10% into the viewport */
+      }}
+      transition={{ 
+        duration: 0.7, 
+        delay, 
+        ease: [0.22, 1, 0.36, 1] /* Smooth deceleration, zero bounce */
       }}
     >
       {children}
-    </MotionTag>
+    </motion.div>
   );
 }

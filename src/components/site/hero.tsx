@@ -40,7 +40,6 @@ export function Hero() {
     setMounted(true);
   }, []);
 
-  // Slower rotation — 4.5s per phrase for a cinematic feel
   React.useEffect(() => {
     if (!mounted) return;
     const id = setInterval(() => {
@@ -54,8 +53,32 @@ export function Hero() {
       id="top"
       className="relative min-h-[100svh] w-full overflow-hidden bg-ink flex flex-col"
     >
-      {/* Background image */}
+      {/* Slow zoom keyframe — self-contained, no globals edit needed */}
+      <style>{`
+        @keyframes hero-zoom {
+          from { transform: scale(1); }
+          to { transform: scale(1.06); }
+        }
+        @keyframes scroll-line {
+          0% { transform: scaleY(0); transform-origin: top; }
+          45% { transform: scaleY(1); transform-origin: top; }
+          55% { transform: scaleY(1); transform-origin: bottom; }
+          100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+      `}</style>
+
+      {/* ─── Background Media ─── */}
       <div className="absolute inset-0">
+        {/*
+          VIDEO-READY: When client provides video, replace the <Image> below with:
+          <video
+            autoPlay muted loop playsInline
+            className="h-full w-full object-cover"
+            style={{ animation: "hero-zoom 25s ease-in-out infinite alternate" }}
+          >
+            <source src="/videos/hero.mp4" type="video/mp4" />
+          </video>
+        */}
         <Image
           src="/images/hero-exhibition.png"
           alt=""
@@ -63,25 +86,29 @@ export function Hero() {
           priority
           sizes="100vw"
           className="object-cover"
+          style={{ animation: "hero-zoom 25s ease-in-out infinite alternate" }}
         />
-        {/* Dark overlay for text readability */}
+        {/* Overlay — refined gradient for better bottom contrast */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(20,19,15,0.55) 0%, rgba(20,19,15,0.6) 50%, rgba(20,19,15,0.85) 100%)",
+              "linear-gradient(180deg, rgba(20,19,15,0.45) 0%, rgba(20,19,15,0.5) 40%, rgba(20,19,15,0.75) 75%, rgba(20,19,15,0.9) 100%)",
           }}
           aria-hidden
         />
       </div>
 
-      {/* Center — big logo + rotating phrases */}
+      {/* ─── Center: Logo + Rotating Phrases ─── */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6">
-        {/* Big logo */}
+        {/* Logo — gentle rise entrance (no scale) */}
         <div
-          className={`mb-10 transition-all duration-1000 ${
-            mounted ? "opacity-100 scale-100" : "opacity-0 scale-90"
-          }`}
+          className="mb-10 transition-all duration-1000"
+          style={{
+            transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+            opacity: mounted ? 1 : 0,
+            transform: mounted ? "translateY(0)" : "translateY(12px)",
+          }}
         >
           <Image
             src="/food-arabia-logo-white.png"
@@ -92,15 +119,17 @@ export function Hero() {
           />
         </div>
 
-        {/* Rotating phrases — generous height to prevent clipping */}
+        {/* Rotating phrases */}
         <div className="relative h-[100px] md:h-[140px] w-full max-w-4xl flex items-center justify-center">
           {rotatingPhrases.map((phrase, i) => {
             const isActive = i === phraseIndex;
-            const isPrev = i < phraseIndex || (i === rotatingPhrases.length - 1 && phraseIndex === 0);
+            const isPrev =
+              i < phraseIndex ||
+              (i === rotatingPhrases.length - 1 && phraseIndex === 0);
             return (
               <p
                 key={i}
-                className="font-display font-bold text-white absolute inset-0 flex items-center justify-center text-center text-balance transition-all duration-1000 ease-in-out px-4"
+                className="font-display font-bold text-white absolute inset-0 flex items-center justify-center text-center text-balance px-4"
                 style={{
                   fontSize: "clamp(1.25rem, 3.5vw, 2.5rem)",
                   lineHeight: 1.3,
@@ -109,8 +138,9 @@ export function Hero() {
                   transform: isActive
                     ? "translateY(0)"
                     : isPrev
-                      ? "translateY(-40px)"
-                      : "translateY(40px)",
+                      ? "translateY(-24px)"
+                      : "translateY(24px)",
+                  transition: "opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1)",
                 }}
               >
                 {phrase}
@@ -120,10 +150,13 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Bottom — countdown with date/venue flanking */}
+      {/* ─── Bottom: Countdown + Date/Venue ─── */}
       <div className="relative z-10 pb-10 md:pb-12">
         <div className="px-6 lg:px-10">
           <div className="mx-auto max-w-4xl">
+            {/* Subtle hairline separator */}
+            <div className="h-px w-full bg-white/10 mb-8" />
+
             <div className="grid grid-cols-3 items-center gap-4">
               {/* Left — date */}
               <div className="text-right">
@@ -145,7 +178,9 @@ export function Hero() {
                 ].map((unit, i) => (
                   <React.Fragment key={unit.label}>
                     {i > 0 && (
-                      <span className="font-display text-lg md:text-xl font-bold text-white/30">:</span>
+                      <span className="font-display text-lg md:text-xl font-bold text-white/30">
+                        :
+                      </span>
                     )}
                     <div className="flex flex-col items-center">
                       <div className="font-display text-xl md:text-3xl font-bold text-white tabular-nums leading-none">
@@ -168,6 +203,14 @@ export function Hero() {
                   {siteConfig.venue}
                 </div>
               </div>
+            </div>
+
+            {/* Scroll indicator — minimal animated line */}
+            <div className="flex justify-center mt-10">
+              <div
+                className="w-px h-8 bg-white/30"
+                style={{ animation: "scroll-line 2s ease-in-out infinite" }}
+              />
             </div>
           </div>
         </div>

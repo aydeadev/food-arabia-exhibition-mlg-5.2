@@ -1,12 +1,19 @@
-"use client";
-
-import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { newsItems } from "@/lib/content";
 import { SectionHeading } from "@/components/site/section-heading";
-import { useUI } from "@/components/site/ui-provider";
+import { Reveal } from "./reveal";
+
+const SMOOTH = "cubic-bezier(0.22,1,0.36,1)";
+
+// Article routing with fallback (same pattern as sectors).
+// EMPTY for now → every card lands on /news. Add a slug here when its
+// /news/[slug] page exists and it will auto-route.
+const NEWS_PAGES_READY: string[] = [];
+function articleHref(id: string): string {
+  return NEWS_PAGES_READY.includes(id) ? `/news/${id}` : "/news";
+}
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", {
@@ -16,121 +23,143 @@ function formatDate(iso: string) {
   });
 }
 
+/** Thin brand rule that wipes in from the left on hover (the card's only motion) */
+function TopWipe() {
+  return (
+    <span
+      aria-hidden
+      className="absolute inset-x-0 top-0 z-20 h-0.5 origin-left scale-x-0 bg-brand transition-transform duration-500 group-hover:scale-x-100"
+      style={{ transitionTimingFunction: SMOOTH }}
+    />
+  );
+}
+
 export function News() {
-  const { openModal } = useUI();
-  const [hero, ...rest] = newsItems;
+  const lead = newsItems[0];
+  const secondaries = newsItems.slice(1, 4); // home shows the best 3–4; /news holds all
+
+  if (!lead) return null;
+
+  // Count-aware columns → never an empty cell (2 items = 2 cols, 3 = 3 cols)
+  const secCols =
+    secondaries.length >= 3
+      ? "sm:grid-cols-3"
+      : secondaries.length === 2
+        ? "sm:grid-cols-2"
+        : "sm:grid-cols-1";
 
   return (
-    <section className="py-20 md:py-28 bg-background">
+    <section className="bg-background py-20 md:py-28">
       <div className="px-6 lg:px-10">
         <div className="mx-auto max-w-6xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <SectionHeading
-              eyebrow="News & Insights"
-              title="Updates from Food Arabia"
-              align="left"
-              className="!mb-0"
-            />
-            <Link
-              href="/news"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-dark"
-            >
-              View all news
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-
-          {/* Hero article (left 2/3) + first small article (right 1/3) */}
-          <div className="grid md:grid-cols-3 gap-4 mb-4">
-            {/* Hero article */}
-            <article
-              onClick={() => openModal("news", hero.id)}
-              className="group relative md:col-span-2 rounded-2xl overflow-hidden cursor-pointer h-80 md:h-96"
-            >
-              <Image
-                src={hero.image}
-                alt={hero.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 66vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+          {/* Heading row */}
+          <Reveal>
+            <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <SectionHeading
+                eyebrow="News & Insights"
+                title="Updates from Food Arabia"
+                align="left"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="rounded bg-brand px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
-                    {hero.category}
-                  </span>
-                  <span className="text-xs text-white/60">{formatDate(hero.date)}</span>
-                </div>
-                <h3 className="font-display text-xl md:text-2xl font-bold text-white leading-tight text-balance">
-                  {hero.title}
-                </h3>
-                <p className="mt-2 text-sm text-white/70 line-clamp-2 max-w-lg">{hero.excerpt}</p>
-              </div>
-            </article>
-
-            {/* Second article — vertical card */}
-            {rest[0] && (
-              <article
-                onClick={() => openModal("news", rest[0].id)}
-                className="group relative rounded-2xl overflow-hidden cursor-pointer h-80 md:h-96"
+              <Link
+                href="/news"
+                className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
               >
+                View all news
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </Reveal>
+
+          {/* ── Lead story — horizontal editorial card ── */}
+          <Reveal>
+            <Link
+              href={articleHref(lead.id)}
+              aria-label={lead.title}
+              className="group relative block overflow-hidden border border-border bg-card transition-colors duration-300 hover:border-ink/20 md:grid md:h-[400px] md:grid-cols-2"
+            >
+              <TopWipe />
+
+              {/* Image left — fixed 400px on desktop, intrinsic ratio on mobile (never collapses) */}
+              <div className="relative aspect-[16/10] md:aspect-auto">
                 <Image
-                  src={rest[0].image}
-                  alt={rest[0].title}
+                  src={lead.image}
+                  alt={lead.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-5">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="rounded bg-brand px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
-                      {rest[0].category}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-base font-bold text-white leading-tight text-balance">
-                    {rest[0].title}
-                  </h3>
-                </div>
-              </article>
-            )}
-          </div>
+              </div>
 
-          {/* Remaining articles row */}
-          <div className="grid md:grid-cols-3 gap-4">
-            {rest.slice(1).map((item) => (
-              <article
-                key={item.id}
-                onClick={() => openModal("news", item.id)}
-                className="group flex flex-col rounded-xl border border-border bg-card overflow-hidden cursor-pointer hover:shadow-md transition-all"
-              >
-                <div className="relative h-40 overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+              {/* Text right */}
+              <div className="flex flex-col justify-center p-6 md:p-10">
+                <div className="mb-3 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em]">
+                  <span className="text-brand">{lead.category}</span>
+                  <span className="font-medium normal-case tracking-normal text-muted-foreground">
+                    {formatDate(lead.date)}
+                  </span>
                 </div>
-                <div className="p-4 flex-1 flex flex-col">
-                  <div className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">
-                    {formatDate(item.date)}
-                  </div>
-                  <h3 className="font-display font-semibold text-ink text-sm leading-snug line-clamp-2 group-hover:text-brand transition-colors">
-                    {item.title}
-                  </h3>
-                  <div className="mt-auto pt-3">
-                    <span className="text-xs font-medium text-brand inline-flex items-center gap-0.5">
-                      Read more
-                      <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                <h3 className="font-display text-2xl font-bold leading-[1.1] tracking-tight text-ink text-balance line-clamp-3 transition-colors duration-300 group-hover:text-brand md:text-4xl">
+                  {lead.title}
+                </h3>
+                {lead.excerpt && (
+                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground line-clamp-3 md:text-base">
+                    {lead.excerpt}
+                  </p>
+                )}
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+                  Read article
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          </Reveal>
+
+          {/* ── Secondary stories — count-aware row (no void) ── */}
+          {secondaries.length > 0 && (
+            <Reveal delay={0.1}>
+              <div className={`mt-5 grid grid-cols-1 gap-5 ${secCols}`}>
+                {secondaries.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={articleHref(item.id)}
+                    aria-label={item.title}
+                    className="group relative flex h-full flex-col overflow-hidden border border-border bg-card transition-colors duration-300 hover:border-ink/20"
+                  >
+                    <TopWipe />
+
+                    {/* Image top — intrinsic ratio (never collapses) */}
+                    <div className="relative aspect-[16/9] w-full shrink-0 bg-stone">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        className="object-cover"
+                      />
+                    </div>
+
+                    {/* Text */}
+                    <div className="flex flex-1 flex-col p-5">
+                      <div className="flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.16em]">
+                        <span className="text-brand">{item.category}</span>
+                        <span className="font-medium normal-case tracking-normal text-muted-foreground">
+                          {formatDate(item.date)}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 font-display text-base font-bold leading-snug text-ink line-clamp-3 transition-colors duration-300 group-hover:text-brand md:text-lg">
+                        {item.title}
+                      </h3>
+                      {item.excerpt && (
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-2">
+                          {item.excerpt}
+                        </p>
+                      )}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </Reveal>
+          )}
         </div>
       </div>
     </section>

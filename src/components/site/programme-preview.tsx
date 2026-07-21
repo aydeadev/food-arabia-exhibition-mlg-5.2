@@ -12,6 +12,15 @@ import {
 } from "lucide-react";
 import { programmeThemes, programmeFormats, siteConfig } from "@/lib/content";
 import { useUI } from "@/components/site/ui-provider";
+import { Reveal } from "./reveal";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+
+const SMOOTH = "cubic-bezier(0.22,1,0.36,1)";
 
 export function ProgrammePreview() {
   const { openModal } = useUI();
@@ -20,204 +29,265 @@ export function ProgrammePreview() {
   return (
     <section
       id="programme"
-      className="py-20 md:py-28 bg-background scroll-mt-32"
+      className="scroll-mt-32 bg-background py-20 md:py-28"
     >
-      <div className="mx-auto max-w-frame container-px">
-        {/* Section heading — left-aligned */}
-        <div className="max-w-2xl mb-10">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="h-px w-8 bg-brand" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
-              Conference Programme
-            </span>
+      <div className="container-px mx-auto max-w-frame">
+        {/* Heading */}
+        <Reveal>
+          <div className="mb-10 max-w-2xl">
+            <div className="mb-3 flex items-center gap-2">
+              <span className="h-px w-8 bg-brand" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+                Conference Programme
+              </span>
+            </div>
+            <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-tight text-ink text-balance md:text-4xl lg:text-[2.75rem]">
+              Ten themes shaping the future of food
+            </h2>
           </div>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-ink leading-[1.08] text-balance">
-            Ten themes shaping the future of food
-          </h2>
-        </div>
+        </Reveal>
 
-        {/* Full-width 16:9 video player — pointy corners, bg-ink */}
-        <div
-          className="relative group cursor-pointer"
-          onClick={() => setVideoOpen(true)}
-          role="button"
-          aria-label="Play conference film preview"
-        >
-          <div className="relative aspect-video overflow-hidden bg-ink">
-            <Image
-              src="/images/experiences/conference.png"
-              alt="Food Arabia Conference Programme"
-              fill
-              sizes="100vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-ink/20" />
+        {/* Full-width video poster — clean at rest; control reveals on hover */}
+        <Reveal>
+          <div
+            className="group relative cursor-pointer"
+            onClick={() => setVideoOpen(true)}
+            role="button"
+            tabIndex={0}
+            aria-label="Play conference film preview"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setVideoOpen(true);
+              }
+            }}
+          >
+            <div className="relative aspect-video overflow-hidden bg-ink">
+              <Image
+                src="/images/experiences/conference.png"
+                alt="Food Arabia Conference Programme"
+                fill
+                sizes="100vw"
+                className="object-cover"
+              />
 
-            {/* Play button with pulse-ring */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="relative">
-                <span className="absolute inset-0 rounded-full bg-brand/60 animate-pulse-ring" />
-                <div className="relative flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-full bg-brand text-white shadow-2xl transition-transform duration-300 group-hover:scale-110">
-                  <Play className="h-7 w-7 md:h-8 md:w-8 fill-white ml-0.5" />
+              {/* Rest gradient (always visible — caption + cue legibility) */}
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-ink/30"
+                aria-hidden
+              />
+              {/* Hover gradient — crossfades in via opacity (smooth both ways) */}
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/55 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                style={{ transitionTimingFunction: SMOOTH }}
+                aria-hidden
+              />
+
+              {/* Center play control — HIDDEN at rest, reveals on hover (red, on-family) */}
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <span
+                  className="flex h-16 w-16 scale-95 items-center justify-center bg-brand text-white opacity-0 shadow-xl transition-all duration-500 group-hover:scale-100 group-hover:opacity-100 md:h-20 md:w-20"
+                  style={{ transitionTimingFunction: SMOOTH }}
+                >
+                  <Play className="ml-0.5 h-6 w-6 fill-white md:h-7 md:w-7" />
+                </span>
+              </div>
+
+              {/* Bottom row — caption (left) + quiet play cue (right, the rest-state affordance) */}
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-8">
+                <div>
+                  <div className="mb-1 text-[10px] uppercase tracking-[0.2em] text-white/70">
+                    Food Arabia 2026
+                  </div>
+                  <div className="font-display text-lg font-bold text-white md:text-2xl">
+                    Conference highlights
+                  </div>
+                </div>
+                <span aria-hidden className="inline-flex shrink-0 items-center gap-2.5">
+                  <span
+                    className="flex h-9 w-9 items-center justify-center border border-white/60 text-white transition-colors duration-500 group-hover:border-brand group-hover:bg-brand"
+                    style={{ transitionTimingFunction: SMOOTH }}
+                  >
+                    <Play className="ml-0.5 h-3.5 w-3.5 fill-white" />
+                  </span>
+                  <span className="hidden text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80 transition-colors duration-500 group-hover:text-white sm:inline">
+                    Watch the film
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Two columns below the video */}
+        <Reveal delay={0.1}>
+          <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-12">
+            {/* Left — description + static theme tags (hairline-only, read as tags not buttons) */}
+            <div>
+              <p className="mb-6 text-sm leading-relaxed text-muted-foreground md:text-base">
+                Bringing together international experts, industry leaders, and
+                policymakers across food safety, halal, AI, and sustainable
+                agriculture. A multi-day programme of keynotes, panels, and
+                technical workshops.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {programmeThemes.slice(0, 6).map((theme) => (
+                  <span
+                    key={theme.id}
+                    className="border border-border px-3 py-1.5 text-xs font-medium text-ink/70"
+                  >
+                    {theme.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Right — meta + CTA */}
+            <div className="md:border-l md:border-border md:pl-12">
+              <div className="mb-6 flex flex-col gap-3">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Calendar className="h-4 w-4 flex-shrink-0 text-brand" />
+                  <span>{siteConfig.eventDate}</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Clock className="h-4 w-4 flex-shrink-0 text-brand" />
+                  <span>{siteConfig.openingHours}</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Mic2 className="h-4 w-4 flex-shrink-0 text-brand" />
+                  <span>{programmeFormats.length} session formats</span>
                 </div>
               </div>
-            </div>
-
-            {/* Bottom overlay text */}
-            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-              <div className="text-[10px] uppercase tracking-[0.2em] text-white/70 mb-1">
-                Food Arabia 2026
-              </div>
-              <div className="font-display text-lg md:text-2xl font-bold text-white">
-                Conference highlights
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 2-column layout below video */}
-        <div className="mt-10 grid md:grid-cols-2 gap-8 md:gap-12">
-          {/* Left — description + 6 theme chips (pointy) */}
-          <div>
-            <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-6">
-              Bringing together international experts, industry leaders, and
-              policymakers across food safety, halal, AI, and sustainable
-              agriculture. A multi-day programme of keynotes, panels, and
-              technical workshops.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {programmeThemes.slice(0, 6).map((theme) => (
-                <button
-                  key={theme.id}
-                  onClick={() => openModal("programme")}
-                  className="border border-border bg-card px-3 py-1.5 text-xs font-medium text-ink/70 hover:border-brand hover:text-brand transition-colors"
-                >
-                  {theme.name}
-                </button>
-              ))}
+              <button
+                onClick={() => openModal("programme")}
+                className="group inline-flex items-center gap-2 bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+              >
+                View Full Programme
+                <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                  <ArrowUpRight className="absolute h-4 w-4 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </button>
             </div>
           </div>
-
-          {/* Right — meta row with left border divider + button */}
-          <div className="md:border-l md:border-border md:pl-12">
-            <div className="flex flex-col gap-3 mb-6">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Calendar className="h-4 w-4 text-brand flex-shrink-0" />
-                <span>{siteConfig.eventDate}</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Clock className="h-4 w-4 text-brand flex-shrink-0" />
-                <span>{siteConfig.openingHours}</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Mic2 className="h-4 w-4 text-brand flex-shrink-0" />
-                <span>{programmeFormats.length} session formats</span>
-              </div>
-            </div>
-            <button
-              onClick={() => openModal("programme")}
-              className="group inline-flex items-center gap-2 bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark transition-colors"
-            >
-              View Full Programme
-              <span className="relative inline-flex h-5 w-5 items-center justify-center">
-                <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
-            </button>
-          </div>
-        </div>
+        </Reveal>
       </div>
 
-      {/* Video modal — "Conference film coming soon" + Register CTA */}
-      {videoOpen && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/90 backdrop-blur-sm p-4"
-          onClick={() => setVideoOpen(false)}
+      {/* Video modal — shared Dialog (Esc + scroll-lock + focus-trap) */}
+      <Dialog open={videoOpen} onOpenChange={setVideoOpen}>
+        <DialogContent
+          showCloseButton={false}
+          className="!rounded-none !p-0 overflow-hidden border-ink/40 bg-ink sm:!max-w-4xl"
         >
-          <button
-            className="absolute top-5 right-5 text-white/70 hover:text-white transition-colors"
-            onClick={() => setVideoOpen(false)}
-            aria-label="Close"
-          >
-            <X className="h-6 w-6" />
-          </button>
-          <div
-            className="relative w-full max-w-4xl aspect-video overflow-hidden bg-ink"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="relative aspect-video w-full overflow-hidden bg-ink">
             <Image
               src="/images/experiences/conference.png"
-              alt="Conference film preview"
+              alt=""
               fill
+              sizes="(max-width: 640px) 100vw, 896px"
               className="object-cover"
-              sizes="100vw"
             />
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
-              <p className="font-display text-xl md:text-2xl font-bold text-white mb-2">
+            <div className="absolute inset-0 bg-ink/60" aria-hidden />
+
+            <button
+              onClick={() => setVideoOpen(false)}
+              aria-label="Close"
+              className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center bg-ink/40 text-white backdrop-blur-sm transition-colors hover:bg-brand"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+              <DialogTitle className="font-display text-xl font-bold text-white md:text-2xl">
                 Conference film coming soon
-              </p>
-              <p className="text-sm text-white/70 max-w-md mb-6">
+              </DialogTitle>
+              <DialogDescription className="mt-2 max-w-md text-sm text-white/70">
                 The official Food Arabia conference film is in production.
                 Register to be notified when it is released.
-              </p>
+              </DialogDescription>
               <button
                 onClick={() => {
                   setVideoOpen(false);
                   openModal("visitor");
                 }}
-                className="group inline-flex items-center gap-2 bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-white/90 transition-colors"
+                className="group mt-6 inline-flex items-center gap-2 bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white/90"
               >
                 Register for updates
                 <span className="relative inline-flex h-5 w-5 items-center justify-center">
-                  <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="absolute h-4 w-4 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
               </button>
             </div>
           </div>
-        </div>
-      )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
 
-// Full-width brochure download banner
+// Full-width brochure download banner — brand panel + real white logo (no photo)
 export function BrochureBanner() {
   const { openModal } = useUI();
   return (
-    <section className="relative w-full overflow-hidden">
-      <div className="relative h-[240px] md:h-[280px]">
-        {/* Background image */}
-        <Image
-          src="/images/event-film.png"
-          alt="Food Arabia brochure"
-          fill
-          sizes="100vw"
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/40" />
+    <section className="relative w-full overflow-hidden bg-ink">
+      {/* Brand-red glow on the right (echoes the stats dark beat) */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 80% at 85% 50%, rgba(192,0,0,0.30), transparent 70%)",
+        }}
+        aria-hidden
+      />
+      {/* Top hairline accent (ties this dark band to the stats dark band) */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, rgba(192,0,0,0.5), transparent)",
+        }}
+        aria-hidden
+      />
 
-        {/* Content */}
-        <div className="relative h-full flex items-center">
-          <div className="mx-auto max-w-frame container-px w-full">
-            <div className="max-w-xl">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand mb-2">
-                Event Brochure
+      <div className="relative z-10 h-[240px] md:h-[280px]">
+        <div className="container-px mx-auto flex h-full max-w-frame items-center">
+          <Reveal className="w-full">
+            <div className="flex w-full flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-10">
+              {/* Left — copy + CTA */}
+              <div className="max-w-xl">
+                <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+                  Event Brochure
+                </div>
+                <h2 className="mb-4 font-display text-2xl font-bold leading-tight text-white text-balance md:text-3xl">
+                  Your gateway to MENA&apos;s expansive food &amp; beverage markets
+                </h2>
+                <button
+                  onClick={() => openModal("brochure")}
+                  className="group inline-flex items-center gap-2 bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+                >
+                  Download Event Brochure
+                  <span className="relative inline-flex h-5 w-5 items-center justify-center">
+                    <ArrowUpRight className="absolute h-4 w-4 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </button>
               </div>
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-white leading-tight text-balance mb-4">
-                Your gateway to MENA&apos;s expansive food &amp; beverage markets
-              </h2>
-              <button
-                onClick={() => openModal("brochure")}
-                className="group inline-flex items-center gap-2 bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark transition-colors"
-              >
-                Download Event Brochure
-                <span className="relative inline-flex h-5 w-5 items-center justify-center">
-                  <ArrowUpRight className="h-4 w-4 absolute transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
-              </button>
+
+              {/* Right — real white logo + label (desktop only) */}
+              <div className="hidden shrink-0 items-center md:flex md:border-l md:border-white/15 md:pl-10 lg:pl-14">
+                <div className="flex flex-col items-center text-center">
+                  <Image
+                    src="/food-arabia-logo-white.png"
+                    alt="Food Arabia Exhibition"
+                    width={320}
+                    height={186}
+                    className="h-auto w-[150px] lg:w-[180px]"
+                  />
+                  <span className="mt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">
+                    Exhibition 2026
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

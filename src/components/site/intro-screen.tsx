@@ -38,6 +38,7 @@ export function IntroScreen() {
     <>
       <div
         id="fa-intro"
+        suppressHydrationWarning 
         style={{
           position: "fixed",
           inset: 0,

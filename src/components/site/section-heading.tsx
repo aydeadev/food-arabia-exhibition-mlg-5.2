@@ -1,6 +1,4 @@
-"use client";
-
-import * as React from "react";
+import { Reveal } from "./reveal";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
@@ -8,63 +6,46 @@ interface SectionHeadingProps {
   title: string;
   description?: string;
   align?: "left" | "center";
-  dark?: boolean;
   className?: string;
 }
 
+/**
+ * SectionHeading — Standardized editorial heading block.
+ * Creates consistent hierarchy and rhythm across all pages.
+ */
 export function SectionHeading({
   eyebrow,
   title,
   description,
-  align = "center",
-  dark = false,
+  align = "left",
   className,
 }: SectionHeadingProps) {
   return (
     <div
       className={cn(
         "max-w-3xl",
-        align === "center" ? "mx-auto text-center" : "text-left",
+        align === "center" && "mx-auto text-center",
         className
       )}
     >
       {eyebrow && (
-        <div
-          className={cn(
-            "flex items-center gap-2 mb-3",
-            align === "center" && "justify-center"
-          )}
-        >
-          <span className="h-px w-8 bg-brand" />
-          <span
-            className={cn(
-              "text-[11px] font-semibold uppercase tracking-[0.18em] text-brand"
-            )}
-          >
-            {eyebrow}
-          </span>
-          {align === "center" && <span className="h-px w-8 bg-brand" />}
-        </div>
+        <Reveal>
+          <p className="eyebrow mb-4">{eyebrow}</p>
+        </Reveal>
       )}
-      <h2
-        className={cn(
-          "font-display font-bold tracking-tight text-balance",
-          dark ? "text-white" : "text-ink",
-          "text-3xl md:text-4xl lg:text-[2.75rem] leading-[1.08]"
-        )}
-      >
-        {title}
-      </h2>
+      
+      <Reveal delay={0.1}>
+        <h2 className="text-3xl font-bold leading-tight md:text-4xl lg:text-[2.75rem]">
+          {title}
+        </h2>
+      </Reveal>
+      
       {description && (
-        <p
-          className={cn(
-            "mt-4 text-base md:text-lg leading-relaxed text-pretty",
-            dark ? "text-white/70" : "text-muted-foreground",
-            align === "center" && "mx-auto"
-          )}
-        >
-          {description}
-        </p>
+        <Reveal delay={0.2}>
+          <p className="mt-5 text-base leading-relaxed md:text-lg">
+            {description}
+          </p>
+        </Reveal>
       )}
     </div>
   );

@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { proofStats } from "@/lib/content";
+import { Reveal } from "./reveal";
 
 function AnimatedNumber({ value }: { value: string }) {
   const ref = React.useRef<HTMLSpanElement>(null);
@@ -63,13 +64,28 @@ const swapImages = [
 
 export function ProofStats() {
   const [activeImage, setActiveImage] = React.useState(0);
+  const intervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Start (or restart) the rotation — used on mount and after manual dot clicks
+  const startRotation = React.useCallback(() => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    intervalRef.current = setInterval(() => {
+      setActiveImage((i) => (i + 1) % swapImages.length);
+    }, 4000);
+  }, []);
 
   React.useEffect(() => {
-    const id = setInterval(() => {
-      setActiveImage((i) => (i + 1) % swapImages.length);
-    }, 3000);
-    return () => clearInterval(id);
-  }, []);
+    startRotation();
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [startRotation]);
+
+  // Manual selection resets the timer so the image doesn't swap right after clicking
+  const handleDotClick = (i: number) => {
+    setActiveImage(i);
+    startRotation();
+  };
 
   return (
     <section className="relative py-20 md:py-28 bg-ink text-white overflow-hidden">
@@ -95,74 +111,86 @@ export function ProofStats() {
         <div className="mx-auto max-w-6xl">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Left — media (pointy corners, fades into background on right) */}
-            <div className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden">
-                {swapImages.map((img, i) => (
-                  <Image
-                    key={i}
-                    src={img.src}
-                    alt={img.label}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className={`object-cover transition-opacity duration-1000 ${
-                      i === activeImage ? "opacity-100" : "opacity-0"
-                    }`}
+            <Reveal>
+              <div className="relative">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  {swapImages.map((img, i) => (
+                    <Image
+                      key={i}
+                      src={img.src}
+                      alt={img.label}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className={`object-cover transition-opacity duration-1000 ${
+                        i === activeImage ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  ))}
+                  {/* Fade into background on the right side */}
+                  <div
+                    className="absolute inset-y-0 right-0 w-1/3 pointer-events-none"
+                    style={{
+                      background: "linear-gradient(to right, transparent, #14130F)",
+                    }}
+                    aria-hidden
                   />
-                ))}
-                {/* Fade into background on the right side */}
-                <div
-                  className="absolute inset-y-0 right-0 w-1/3 pointer-events-none"
-                  style={{
-                    background: "linear-gradient(to right, transparent, #14130F)",
-                  }}
-                  aria-hidden
-                />
+                </div>
+                {/* Indicator dots */}
+                <div className="flex justify-center gap-2 mt-4">
+                  {swapImages.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => handleDotClick(i)}
+                      className={`h-1.5 rounded-full transition-all ${
+                        i === activeImage ? "w-8 bg-brand" : "w-1.5 bg-white/30"
+                      }`}
+                      aria-label={`View image ${i + 1}`}
+                    />
+                  ))}
+                </div>
               </div>
-              {/* Indicator dots */}
-              <div className="flex justify-center gap-2 mt-4">
-                {swapImages.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setActiveImage(i)}
-                    className={`h-1.5 rounded-full transition-all ${
-                      i === activeImage ? "w-8 bg-brand" : "w-1.5 bg-white/30"
-                    }`}
-                    aria-label={`View image ${i + 1}`}
-                  />
-                ))}
-              </div>
-            </div>
+            </Reveal>
 
             {/* Right — stats */}
             <div>
-              <div className="flex items-center gap-2 mb-3">
-                <span className="h-px w-8 bg-brand" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
-                  Expected at the 2026 edition
-                </span>
-              </div>
-              <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-balance mb-2">
-                A focused trade audience and international exhibition floor
-              </h2>
-              <p className="text-sm text-white/55 mb-8 max-w-md">
-                Figures below are organiser targets for the inaugural edition.
-              </p>
+              <Reveal delay={0.1}>
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="h-px w-8 bg-brand" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+                    Expected at the 2026 edition
+                  </span>
+                </div>
+              </Reveal>
 
-              <div className="grid grid-cols-2 gap-px bg-white/10 overflow-hidden border border-white/10">
-                {proofStats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="bg-ink p-5 md:p-6 hover:bg-brand/5 transition-colors"
-                  >
-                    <div className="font-display text-3xl md:text-4xl font-bold text-white tracking-tight">
-                      <AnimatedNumber value={stat.value} />
+              <Reveal delay={0.15}>
+                <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-balance mb-2">
+                  A focused trade audience and international exhibition floor
+                </h2>
+              </Reveal>
+
+              <Reveal delay={0.2}>
+                <p className="text-sm text-white/55 mb-8 max-w-md">
+                  Figures below are organiser targets for the inaugural edition.
+                </p>
+              </Reveal>
+
+              <Reveal delay={0.25}>
+                <div className="grid grid-cols-2 gap-px bg-white/10 overflow-hidden border border-white/10">
+                  {proofStats.map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="bg-ink p-5 md:p-6 hover:bg-brand/5 transition-colors"
+                    >
+                      <div className="font-display text-3xl md:text-4xl font-bold text-white tracking-tight">
+                        <AnimatedNumber value={stat.value} />
+                      </div>
+                      <div className="mt-2 text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">
+                        {stat.label}
+                      </div>
                     </div>
-                    <div className="mt-2 text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>
