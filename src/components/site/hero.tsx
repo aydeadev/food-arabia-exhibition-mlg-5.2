@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { useReducedMotion } from "framer-motion";
 import { siteConfig } from "@/lib/content";
 
 const rotatingPhrases = [
@@ -35,6 +36,7 @@ export function Hero() {
   const countdown = useCountdown(siteConfig.eventDateISO);
   const [phraseIndex, setPhraseIndex] = React.useState(0);
   const [mounted, setMounted] = React.useState(false);
+  const reduce = useReducedMotion();
 
   React.useEffect(() => {
     setMounted(true);
@@ -53,12 +55,7 @@ export function Hero() {
       id="top"
       className="relative min-h-[100svh] w-full overflow-hidden bg-ink flex flex-col"
     >
-      {/* Slow zoom keyframe — self-contained, no globals edit needed */}
       <style>{`
-        @keyframes hero-zoom {
-          from { transform: scale(1); }
-          to { transform: scale(1.06); }
-        }
         @keyframes scroll-line {
           0% { transform: scaleY(0); transform-origin: top; }
           45% { transform: scaleY(1); transform-origin: top; }
@@ -67,33 +64,36 @@ export function Hero() {
         }
       `}</style>
 
-      {/* ─── Background Media ─── */}
+      {/* ─── Background Media: ambient video (static poster for reduced motion) ─── */}
       <div className="absolute inset-0">
-        {/*
-          VIDEO-READY: When client provides video, replace the <Image> below with:
+        {reduce ? (
+          <Image
+            src="/images/hero-exhibition.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        ) : (
           <video
-            autoPlay muted loop playsInline
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/images/hero-exhibition.png"
             className="h-full w-full object-cover"
-            style={{ animation: "hero-zoom 25s ease-in-out infinite alternate" }}
+            aria-hidden
           >
             <source src="/videos/hero.mp4" type="video/mp4" />
           </video>
-        */}
-        <Image
-          src="/images/hero-exhibition.png"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-          style={{ animation: "hero-zoom 25s ease-in-out infinite alternate" }}
-        />
-        {/* Overlay — refined gradient for better bottom contrast */}
+        )}
+        {/* Overlay — tuned for a moving backdrop */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(20,19,15,0.45) 0%, rgba(20,19,15,0.5) 40%, rgba(20,19,15,0.75) 75%, rgba(20,19,15,0.9) 100%)",
+              "linear-gradient(180deg, rgba(20,19,15,0.5) 0%, rgba(20,19,15,0.55) 40%, rgba(20,19,15,0.78) 75%, rgba(20,19,15,0.92) 100%)",
           }}
           aria-hidden
         />
@@ -101,7 +101,6 @@ export function Hero() {
 
       {/* ─── Center: Logo + Rotating Phrases ─── */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6">
-        {/* Logo — gentle rise entrance (no scale) */}
         <div
           className="mb-10 transition-all duration-1000"
           style={{
@@ -119,7 +118,6 @@ export function Hero() {
           />
         </div>
 
-        {/* Rotating phrases */}
         <div className="relative h-[100px] md:h-[140px] w-full max-w-4xl flex items-center justify-center">
           {rotatingPhrases.map((phrase, i) => {
             const isActive = i === phraseIndex;
@@ -140,7 +138,8 @@ export function Hero() {
                     : isPrev
                       ? "translateY(-24px)"
                       : "translateY(24px)",
-                  transition: "opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1)",
+                  transition:
+                    "opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1)",
                 }}
               >
                 {phrase}
@@ -154,11 +153,9 @@ export function Hero() {
       <div className="relative z-10 pb-10 md:pb-12">
         <div className="px-6 lg:px-10">
           <div className="mx-auto max-w-4xl">
-            {/* Subtle hairline separator */}
             <div className="h-px w-full bg-white/10 mb-8" />
 
             <div className="grid grid-cols-3 items-center gap-4">
-              {/* Left — date */}
               <div className="text-right">
                 <div className="text-[10px] uppercase tracking-[0.2em] text-white/50 mb-1">
                   Date
@@ -168,7 +165,6 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* Center — countdown */}
               <div className="flex items-center justify-center gap-2 md:gap-3">
                 {[
                   { label: "Days", value: countdown.days },
@@ -194,7 +190,6 @@ export function Hero() {
                 ))}
               </div>
 
-              {/* Right — venue */}
               <div className="text-left">
                 <div className="text-[10px] uppercase tracking-[0.2em] text-white/50 mb-1">
                   Venue
@@ -205,7 +200,6 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Scroll indicator — minimal animated line */}
             <div className="flex justify-center mt-10">
               <div
                 className="w-px h-8 bg-white/30"

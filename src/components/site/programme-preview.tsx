@@ -9,6 +9,9 @@ import {
   Calendar,
   Clock,
   Mic2,
+  Volume2,
+  VolumeX,
+  RotateCcw,
 } from "lucide-react";
 import { programmeThemes, programmeFormats, siteConfig } from "@/lib/content";
 import { useUI } from "@/components/site/ui-provider";
@@ -17,7 +20,6 @@ import {
   Dialog,
   DialogContent,
   DialogTitle,
-  DialogDescription,
 } from "@/components/ui/dialog";
 
 const SMOOTH = "cubic-bezier(0.22,1,0.36,1)";
@@ -26,11 +28,57 @@ export function ProgrammePreview() {
   const { openModal } = useUI();
   const [videoOpen, setVideoOpen] = React.useState(false);
 
+  // Two-clip player state
+  const v1Ref = React.useRef<HTMLVideoElement>(null);
+  const v2Ref = React.useRef<HTMLVideoElement>(null);
+  const [seg, setSeg] = React.useState<1 | 2>(1);
+  const [done, setDone] = React.useState(false);
+  const [muted, setMuted] = React.useState(true);
+
+  // Start clip 1 when the modal opens
+  React.useEffect(() => {
+    if (!videoOpen) return;
+    const v1 = v1Ref.current;
+    const v2 = v2Ref.current;
+    if (!v1 || !v2) return;
+    v1.muted = muted;
+    v2.muted = muted;
+    v1.currentTime = 0;
+    v2.currentTime = 0;
+    setSeg(1);
+    setDone(false);
+    v1.play()?.catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [videoOpen]);
+
+  // Keep both clips in sync with the mute toggle
+  React.useEffect(() => {
+    if (v1Ref.current) v1Ref.current.muted = muted;
+    if (v2Ref.current) v2Ref.current.muted = muted;
+  }, [muted]);
+
+  const activeVideo = () => (seg === 1 ? v1Ref.current : v2Ref.current);
+
+  const togglePlay = () => {
+    const v = activeVideo();
+    if (!v || done) return;
+    if (v.paused) v.play()?.catch(() => {});
+    else v.pause();
+  };
+
+  const replay = () => {
+    const v1 = v1Ref.current;
+    const v2 = v2Ref.current;
+    if (!v1 || !v2) return;
+    v1.currentTime = 0;
+    v2.currentTime = 0;
+    setDone(false);
+    setSeg(1);
+    v1.play()?.catch(() => {});
+  };
+
   return (
-    <section
-      id="programme"
-      className="scroll-mt-32 bg-background py-20 md:py-28"
-    >
+    <section id="programme" className="scroll-mt-32 bg-background py-20 md:py-28">
       <div className="container-px mx-auto max-w-frame">
         {/* Heading */}
         <Reveal>
@@ -54,7 +102,7 @@ export function ProgrammePreview() {
             onClick={() => setVideoOpen(true)}
             role="button"
             tabIndex={0}
-            aria-label="Play conference film preview"
+            aria-label="Play exhibition walkthrough film"
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
@@ -70,20 +118,15 @@ export function ProgrammePreview() {
                 sizes="100vw"
                 className="object-cover"
               />
-
-              {/* Rest gradient (always visible — caption + cue legibility) */}
               <div
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-ink/30"
                 aria-hidden
               />
-              {/* Hover gradient — crossfades in via opacity (smooth both ways) */}
               <div
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/55 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                 style={{ transitionTimingFunction: SMOOTH }}
                 aria-hidden
               />
-
-              {/* Center play control — HIDDEN at rest, reveals on hover (red, on-family) */}
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <span
                   className="flex h-16 w-16 scale-95 items-center justify-center bg-brand text-white opacity-0 shadow-xl transition-all duration-500 group-hover:scale-100 group-hover:opacity-100 md:h-20 md:w-20"
@@ -92,15 +135,13 @@ export function ProgrammePreview() {
                   <Play className="ml-0.5 h-6 w-6 fill-white md:h-7 md:w-7" />
                 </span>
               </div>
-
-              {/* Bottom row — caption (left) + quiet play cue (right, the rest-state affordance) */}
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-8">
                 <div>
                   <div className="mb-1 text-[10px] uppercase tracking-[0.2em] text-white/70">
                     Food Arabia 2026
                   </div>
                   <div className="font-display text-lg font-bold text-white md:text-2xl">
-                    Conference highlights
+                    Exhibition walkthrough
                   </div>
                 </div>
                 <span aria-hidden className="inline-flex shrink-0 items-center gap-2.5">
@@ -122,7 +163,6 @@ export function ProgrammePreview() {
         {/* Two columns below the video */}
         <Reveal delay={0.1}>
           <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-12">
-            {/* Left — description + static theme tags (hairline-only, read as tags not buttons) */}
             <div>
               <p className="mb-6 text-sm leading-relaxed text-muted-foreground md:text-base">
                 Bringing together international experts, industry leaders, and
@@ -142,7 +182,6 @@ export function ProgrammePreview() {
               </div>
             </div>
 
-            {/* Right — meta + CTA */}
             <div className="md:border-l md:border-border md:pl-12">
               <div className="mb-6 flex flex-col gap-3">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -172,51 +211,101 @@ export function ProgrammePreview() {
         </Reveal>
       </div>
 
-      {/* Video modal — shared Dialog (Esc + scroll-lock + focus-trap) */}
+      {/* Film modal — real two-clip player */}
       <Dialog open={videoOpen} onOpenChange={setVideoOpen}>
         <DialogContent
           showCloseButton={false}
           className="!rounded-none !p-0 overflow-hidden border-ink/40 bg-ink sm:!max-w-4xl"
         >
-          <div className="relative aspect-video w-full overflow-hidden bg-ink">
-            <Image
-              src="/images/experiences/conference.png"
-              alt=""
-              fill
-              sizes="(max-width: 640px) 100vw, 896px"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-ink/60" aria-hidden />
+          <DialogTitle className="sr-only">Exhibition walkthrough film</DialogTitle>
 
-            <button
-              onClick={() => setVideoOpen(false)}
-              aria-label="Close"
-              className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center bg-ink/40 text-white backdrop-blur-sm transition-colors hover:bg-brand"
+          <div
+            className="relative aspect-video w-full cursor-pointer overflow-hidden bg-ink"
+            onClick={togglePlay}
+          >
+            {/* Clip 1 */}
+            <video
+              ref={v1Ref}
+              muted
+              playsInline
+              preload="auto"
+              onEnded={() => {
+                setSeg(2);
+                v2Ref.current?.play()?.catch(() => {});
+              }}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+                seg === 1 ? "opacity-100" : "opacity-0"
+              }`}
             >
-              <X className="h-4 w-4" />
-            </button>
+              <source src="/videos/programme-1.mp4" type="video/mp4" />
+            </video>
+            {/* Clip 2 (continues clip 1) */}
+            <video
+              ref={v2Ref}
+              muted
+              playsInline
+              preload="auto"
+              onEnded={() => setDone(true)}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+                seg === 2 ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <source src="/videos/programme-2.mp4" type="video/mp4" />
+            </video>
 
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-              <DialogTitle className="font-display text-xl font-bold text-white md:text-2xl">
-                Conference film coming soon
-              </DialogTitle>
-              <DialogDescription className="mt-2 max-w-md text-sm text-white/70">
-                The official Food Arabia conference film is in production.
-                Register to be notified when it is released.
-              </DialogDescription>
+            {/* Top scrim for controls */}
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ink/60 to-transparent"
+              aria-hidden
+            />
+
+            {/* Controls: mute + close */}
+            <div className="absolute right-3 top-3 z-20 flex gap-2">
               <button
-                onClick={() => {
-                  setVideoOpen(false);
-                  openModal("visitor");
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setMuted((m) => !m);
                 }}
-                className="group mt-6 inline-flex items-center gap-2 bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white/90"
+                aria-label={muted ? "Unmute" : "Mute"}
+                className="flex h-9 w-9 items-center justify-center bg-ink/40 text-white backdrop-blur-sm transition-colors hover:bg-brand"
               >
-                Register for updates
-                <span className="relative inline-flex h-5 w-5 items-center justify-center">
-                  <ArrowUpRight className="absolute h-4 w-4 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
+                {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              </button>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setVideoOpen(false);
+                }}
+                aria-label="Close"
+                className="flex h-9 w-9 items-center justify-center bg-ink/40 text-white backdrop-blur-sm transition-colors hover:bg-brand"
+              >
+                <X className="h-4 w-4" />
               </button>
             </div>
+
+            {/* Caption */}
+            <div className="pointer-events-none absolute bottom-3 left-4 z-10 text-[10px] uppercase tracking-[0.2em] text-white/70">
+              Food Arabia 2026 · Exhibition walkthrough
+            </div>
+
+            {/* Replay overlay when the film finishes */}
+            {done && (
+              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-ink/50">
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    replay();
+                  }}
+                  className="group flex h-16 w-16 items-center justify-center bg-brand text-white shadow-xl transition-transform duration-300 hover:scale-105 md:h-20 md:w-20"
+                  aria-label="Replay film"
+                >
+                  <RotateCcw className="h-6 w-6 md:h-7 md:w-7" />
+                </button>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">
+                  Replay walkthrough
+                </span>
+              </div>
+            )}
           </div>
         </DialogContent>
       </Dialog>
@@ -229,7 +318,6 @@ export function BrochureBanner() {
   const { openModal } = useUI();
   return (
     <section className="relative w-full overflow-hidden bg-ink">
-      {/* Brand-red glow on the right (echoes the stats dark beat) */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -238,7 +326,6 @@ export function BrochureBanner() {
         }}
         aria-hidden
       />
-      {/* Top hairline accent (ties this dark band to the stats dark band) */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px"
         style={{
@@ -252,7 +339,6 @@ export function BrochureBanner() {
         <div className="container-px mx-auto flex h-full max-w-frame items-center">
           <Reveal className="w-full">
             <div className="flex w-full flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-10">
-              {/* Left — copy + CTA */}
               <div className="max-w-xl">
                 <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
                   Event Brochure
@@ -271,7 +357,6 @@ export function BrochureBanner() {
                 </button>
               </div>
 
-              {/* Right — real white logo + label (desktop only) */}
               <div className="hidden shrink-0 items-center md:flex md:border-l md:border-white/15 md:pl-10 lg:pl-14">
                 <div className="flex flex-col items-center text-center">
                   <Image

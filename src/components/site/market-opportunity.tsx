@@ -44,12 +44,13 @@ export function MarketOpportunity() {
             <figure className="mt-12 md:mt-16">
               <div className="relative aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden bg-stone">
                 {/* TEMP: reuses hero image until the Images batch supplies a context-correct wide shot */}
-                <Image
-                  src="/images/hero-exhibition.png"
-                  alt="Food Arabia exhibition floor — international sourcing and meetings"
+               <Image
+                  src="/images/market-opportunity.png"
+                  alt="Food Arabia exhibition hall in Algeria — international pavilions and trade floor"
                   fill
                   sizes="(max-width: 1024px) 100vw, 1152px"
                   className="object-cover"
+                  style={{ objectPosition: "35% center" }}
                 />
               </div>
               <figcaption className="mt-3 flex items-center justify-between gap-4 border-t border-border pt-3">
